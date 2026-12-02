@@ -139,3 +139,28 @@ for N in [Float64]
     in_big_set(v) = v[1] < -4.0
     @test count(in_big_set, weighted_pts) > count(in_big_set, unweighted_pts)
 end
+
+# uniform sampling on the unit sphere (Muller's method)
+@static if isdefined(@__MODULE__, :Distributions)
+    for N in [Float64, Float32]
+        for n in 1:3
+            D = Vector{Vector{N}}(undef, 10)
+            res = LazySets._sample_unit_nsphere_muller!(D, n, 10)
+            @test res === D
+            @test all(d -> d isa Vector{N} && length(d) == n, D)
+            # points lie on the unit sphere (‖d‖ = 1)
+            # (`sum(abs2, d)` = ‖d‖^2; avoids `sqrt` because `sqrt(1) = 1`)
+            @test all(d -> isapprox(sum(abs2, d), one(N); atol=sqrt(eps(N))), D)
+        end
+
+        # fixing seed gives same results
+        D1 = Vector{Vector{N}}(undef, 5)
+        D2 = Vector{Vector{N}}(undef, 5)
+        LazySets._sample_unit_nsphere_muller!(D1, 2, 5; seed=1234)
+        LazySets._sample_unit_nsphere_muller!(D2, 2, 5; seed=1234)
+        @test D1 == D2
+    end
+else
+    D = Vector{Vector{Float64}}(undef, 1)
+    @test_throws AssertionError LazySets._sample_unit_nsphere_muller!(D, 2, 1)
+end
