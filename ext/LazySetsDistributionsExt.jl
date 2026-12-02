@@ -1,6 +1,6 @@
 module LazySetsDistributionsExt
 
-using Distributions: Normal, UnivariateDistribution
+using Distributions: Normal, Uniform, UnivariateDistribution
 using Random: AbstractRNG, GLOBAL_RNG
 using ReachabilityBase.Distribution: reseed!
 import LazySets: RejectionSampler, _sample_unit_nsphere_muller!
@@ -48,16 +48,33 @@ where ``α := \\sqrt{z₁² + z₂² + … + z_n²}``, is uniform over ``S^n``.
 function _sample_unit_nsphere_muller!(D::Vector{Vector{N}}, n::Int, p::Int;
                                       rng::AbstractRNG=GLOBAL_RNG,
                                       seed::Union{Int,Nothing}=nothing) where {N}
+    return _sample_unit_muller!(D, n, p, false, rng, seed)
+end
+
+# Muller's method of normalized Gaussians; samples from the unit sphere, or from
+# the unit ball if `ball` is `true` (by additionally scaling with `r^(1/n)` for
+# uniform `r ∈ [0, 1]`)
+function _sample_unit_muller!(D::Vector{Vector{N}}, n::Int, p::Int, ball::Bool,
+                              rng::AbstractRNG, seed::Union{Int,Nothing}) where {N}
     rng = reseed!(rng, seed)
-    Zdims = [Normal() for _ in 1:n] # normal distributions for each dimension
-    v = Vector{N}(undef, n) # sample direction
+    ND = Normal()
+    if ball
+        UD = Uniform()
+        one_over_n = one(N) / n
+    end
+    d = Vector{N}(undef, n)  # sample direction
     @inbounds for j in 1:p
         α = zero(N)
         for i in 1:n
-            v[i] = rand(rng, Zdims[i])
-            α += v[i]^2
+            d[i] = rand(rng, ND)
+            α += d[i]^2
         end
-        D[j] = v ./ sqrt(α)
+        if ball
+            r = rand(rng, UD)
+            D[j] = d .* (r^one_over_n / sqrt(α))
+        else
+            D[j] = d ./ sqrt(α)
+        end
     end
     return D
 end
