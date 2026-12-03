@@ -389,16 +389,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
     else
         @test !(@inferred isdisjoint(U, U))
     end
-    @static if VERSION >= v"1.11"
-        @test_broken @inferred isdisjoint(U, U, true)  # TODO make this type-stable (witness)
-    end
-    res, w = isdisjoint(U, U, true)
+    @inferred ((Y, Z) -> isdisjoint(Y, Z, true))(U, U)  # `Bool` witness flag works and is type-stable
+    res, w = @inferred isdisjoint(U, U, Val(true))
     @test !res && w isa Vector{N} && w ∈ U
     @test (@inferred isdisjoint(U, E)) && (@inferred isdisjoint(E, U))
-    @static if VERSION >= v"1.12"
-        @test_broken @inferred isdisjoint(U, Pe)  # TODO make this type-stable (witness)
-    end
-    @test isdisjoint(U, Pe) && isdisjoint(Pe, U)
+    @test (@inferred isdisjoint(U, Pe)) && (@inferred isdisjoint(Pe, U))
     for (res, w) in (isdisjoint(U, E, true), isdisjoint(E, U, true),
                      isdisjoint(U, Pe, true), isdisjoint(Pe, U, true))
         @test res && w isa Vector{N} && isempty(w)

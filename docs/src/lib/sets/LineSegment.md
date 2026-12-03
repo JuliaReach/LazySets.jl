@@ -105,7 +105,7 @@ CurrentModule = LazySets.LineSegmentModule
 ```
 ```@docs
 intersection(::LineSegment, ::LineSegment)
-isdisjoint(::LineSegment, ::LineSegment, ::Bool=false)
+isdisjoint(::LineSegment, ::LineSegment, ::Val{W}=Val(false)) where {W}
 ```
 
 ```@meta

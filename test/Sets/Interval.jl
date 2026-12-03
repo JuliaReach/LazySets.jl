@@ -514,8 +514,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     Y = Interval(N(3), N(4))
     for (Z, W) in ((X, Y), (Y, X))
         @test @inferred isdisjoint(Z, W)
-        @test_broken @inferred isdisjoint(Z, W, true)  # TODO make this type-stable (witness)
-        res, w = isdisjoint(Z, W, true)
+        @inferred ((Y, Z) -> isdisjoint(Y, Z, true))(Z, W)  # `Bool` witness flag works and is type-stable
+        res, w = @inferred isdisjoint(Z, W, Val(true))
         @test res && w isa Vector{N} && isempty(w)
     end
     # overlapping

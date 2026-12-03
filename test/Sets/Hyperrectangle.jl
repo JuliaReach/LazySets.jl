@@ -647,10 +647,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # disjoint
     H2 = Hyperrectangle(N[4, 3], N[1, 1])
     for (H2a, H2b) in ((H, H2), (H2, H))
-        @test_broken @inferred isdisjoint(H2a, H2b)  # TODO make this type-stable (witness)
-        @test isdisjoint(H2a, H2b)
-        @test_broken @inferred isdisjoint(H2a, H2b, true)  # TODO make this type-stable (witness)
-        res, w = isdisjoint(H2a, H2b, true)
+        @test @inferred isdisjoint(H2a, H2b)
+        @inferred ((Y, Z) -> isdisjoint(Y, Z, true))(H2a, H2b)  # `Bool` witness flag works and is type-stable
+        res, w = @inferred isdisjoint(H2a, H2b, Val(true))
         @test res && w isa Vector{N} && isempty(w)
     end
     # overlapping

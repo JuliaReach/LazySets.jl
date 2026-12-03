@@ -474,15 +474,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # disjoint
     S2 = Singleton(N[3, 1])
     for (S2a, S2b) in ((S, S2), (S2, S))
-        if (N == Float64 && VERSION < v"1.12") || (N == Float32 && VERSION >= v"1.13-") ||
-           (N == Rational{Int} && VERSION < v"1.11")
-            @test @inferred isdisjoint(S2a, S2b)
-        else
-            @test_broken @inferred isdisjoint(S2a, S2b)  # TODO make this type-stable (witness)
-            @test isdisjoint(S2a, S2b)
-        end
-        @test_broken @inferred isdisjoint(S2a, S2b, true)  # TODO make this type-stable (witness)
-        res, w = isdisjoint(S2a, S2b, true)
+        @test @inferred isdisjoint(S2a, S2b)
+        @inferred ((Y, Z) -> isdisjoint(Y, Z, true))(S2a, S2b)  # `Bool` witness flag works and is type-stable
+        res, w = @inferred isdisjoint(S2a, S2b, Val(true))
         @test res && w isa Vector{N} && isempty(w)
     end
     # overlapping
