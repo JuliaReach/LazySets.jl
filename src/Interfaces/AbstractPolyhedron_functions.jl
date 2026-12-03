@@ -842,13 +842,18 @@ end
 
 # convenience function to invert the result of `isfeasible` while still including the witness result
 function _isinfeasible(constraints::AbstractVector{<:HalfSpace},
-                       witness::Bool=false; solver=nothing)
-    if witness
-        res, w = isfeasible(constraints, witness; solver=solver)
+                       ::Val{W}=Val(false); solver=nothing) where {W}
+    if W
+        res, w = isfeasible(constraints, true; solver=solver)
         return !res, w
     else
-        return !isfeasible(constraints, witness; solver=solver)
+        return !isfeasible(constraints, false; solver=solver)
     end
+end
+
+# TODO remove once `isdisjoint` passes a `Val`
+function _isinfeasible(constraints::AbstractVector{<:HalfSpace}, witness::Bool; solver=nothing)
+    return _isinfeasible(constraints, Val(witness); solver=solver)
 end
 
 function addconstraint! end

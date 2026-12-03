@@ -189,7 +189,13 @@ function _implementing_sets_unary!(dict, op, signature, index, type_args)
 end
 
 # if `condition` return `(result, N[])`, otherwise return `result`
-# where N is the common numeric type of X and Y
+# where `N` is the common numeric type of `X` and `Y`
+@inline function _witness_result_empty(::Val{true}, result, X, Y)
+    N = promote_type(eltype(X), eltype(Y))
+    return (result, N[])
+end
+@inline _witness_result_empty(::Val{false}, result, X, Y) = result
+# TODO `Bool` version; remove when not needed anymore
 @inline function _witness_result_empty(condition::Bool, result, X, Y)
     if condition
         N = promote_type(eltype(X), eltype(Y))
@@ -199,15 +205,26 @@ end
 end
 
 # if `condition` return `(result, N[])`, otherwise return `result`
+@inline _witness_result_empty(::Val{true}, result, N::Type) = (result, N[])
+@inline _witness_result_empty(::Val{false}, result, ::Type) = result
+# TODO `Bool` version; remove when not needed anymore
 @inline function _witness_result_empty(condition::Bool, result, N::Type)
     return condition ? (result, N[]) : result
 end
 
-# if `condition`
+# if `condition`:
 #    if `result`, return `(result, N[])`,
 #    if `!result`, return `(result, witnessFalse)`,
 # otherwise return `result`
-# where N is the common numeric type of X and Y
+# where `N` is the common numeric type of `X` and `Y`
+@inline function _witness_result_empty(condition::Val, result::Bool, X, Y, witnessFalse)
+    if result
+        return _witness_result_empty(condition, result, X, Y)
+    else
+        return _witness_result(condition, result, witnessFalse)
+    end
+end
+# TODO `Bool` version; remove when not needed anymore
 @inline function _witness_result_empty(condition::Bool, result::Bool, X, Y,
                                        witnessFalse)
     if result
@@ -218,6 +235,9 @@ end
 end
 
 # if `condition` return `(result, witness)`, otherwise return `result`
+@inline _witness_result(::Val{true}, result, witness) = (result, witness)
+@inline _witness_result(::Val{false}, result, witness) = result
+# TODO `Bool` version; remove when not needed anymore
 @inline function _witness_result(condition::Bool, result, witness)
     return condition ? (result, witness) : result
 end

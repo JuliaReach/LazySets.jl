@@ -116,8 +116,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # isempty
     @test !(@inferred isempty(U))
-    @test_broken @inferred isempty(U, true)  # TODO make this type-stable (witness)
-    res, w = isempty(U, true)
+    @inferred (Y -> isempty(Y, true))(U)  # `Bool` witness flag works and is type-stable
+    res, w = @inferred isempty(U, Val(true))
     @test !res && w isa Vector{N} && w ∈ U
 
     # isoperation

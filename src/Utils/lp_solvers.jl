@@ -82,6 +82,7 @@ function isfeasible(A::AbstractMatrix, b::AbstractVector, witness::Bool=false;
     end
     lp = linprog(obj, A, sense, b, lbounds, ubounds, solver)
     if is_lp_optimal(lp.status)
+        # TODO: witness should have element type N (type stability; e.g., for N = Float32)
         return witness ? (true, lp.sol) : true
     elseif is_lp_infeasible(lp.status)
         return _witness_result_empty(witness, false, N)
