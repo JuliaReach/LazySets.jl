@@ -531,7 +531,7 @@ CurrentModule = LazySets.API
 CurrentModule = LazySets
 ```
 ```@docs
-⊂(::LazySet, ::LazySet, ::Bool=false)
+⊂(::LazySet, ::LazySet, ::Val{W}=Val(false)) where {W}
 ```
 ```@meta
 CurrentModule = LazySets.API

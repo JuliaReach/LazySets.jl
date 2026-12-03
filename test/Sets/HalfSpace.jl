@@ -561,10 +561,15 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch H ⊂ H3
     # equivalent
     for X in (H, P)
-        @test_broken !(@inferred X ⊂ H)  # TODO make this type-stable (witness)
-        @test !(X ⊂ H)
-        @test_broken @inferred ⊂(X, H, true)  # TODO make this type-stable (witness)
-        res, w = ⊂(X, H, true)
+        @test !(@inferred X ⊂ H)
+        if N != Float64 && X isa HPolyhedron
+            # TODO the LP witness of `σ` is a `Vector{Float64}`
+            @test_broken @inferred ⊂(X, H, Val(true))
+            res, w = ⊂(X, H, Val(true))
+        else
+            @inferred ((Y, Z) -> ⊂(Y, Z, true))(X, H)  # `Bool` witness flag works and is type-stable
+            res, w = @inferred ⊂(X, H, Val(true))
+        end
         @test !res && w isa Vector{N} && isempty(w)
     end
     # no subset

@@ -694,10 +694,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # isstrictsubset
     @test_throws DimensionMismatch H ⊂ H3
     for X in (H, P)
-        @test_broken !(@inferred X ⊂ H)  # TODO make this type-stable (witness)
-        @test !(X ⊂ H)
-        @test_broken @inferred ⊂(X, H, true)  # TODO make this type-stable (witness)
-        res, w = ⊂(X, H, true)
+        @test !(@inferred X ⊂ H)
+        @inferred ((Y, Z) -> ⊂(Y, Z, true))(X, H)  # `Bool` witness flag works and is type-stable
+        res, w = @inferred ⊂(X, H, Val(true))
         @test !res && w isa Vector{N} && isempty(w)
     end
     H2 = Hyperrectangle(N[1, 2], N[1, 1])

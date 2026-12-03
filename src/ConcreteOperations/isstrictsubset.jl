@@ -1,15 +1,15 @@
 """
 # Extended help
 
-    ⊂(X::LazySet, Y::LazySet, [witness]::Bool=false)
+    ⊂(X::LazySet, Y::LazySet, [witness]::Val{W}=Val(false)) where {W}
 
 ### Algorithm
 
 The default implementation first checks inclusion of `X` in `Y` and then checks
 noninclusion of `Y` in `X`.
 """
-@validate function ⊂(X::LazySet, Y::LazySet, witness::Bool=false)
-    if witness
+@validate function ⊂(X::LazySet, Y::LazySet, witness::Val{W}=Val(false)) where {W}
+    if W
         N = promote_type(eltype(X), eltype(Y))
         res, w = ⊆(X, Y, witness)
         if res
@@ -26,10 +26,10 @@ noninclusion of `Y` in `X`.
     return (X ⊆ Y) && !(Y ⊆ X)
 end
 
-@validate function ⊂(∅::EmptySet, X::LazySet, witness::Bool=false)
+@validate function ⊂(∅::EmptySet, X::LazySet, witness::Val=Val(false))
     return _isstrictsubset_emptyset(∅, X, witness)
 end
 
-@validate function ⊂(X::LazySet, ∅::EmptySet, witness::Bool=false)
+@validate function ⊂(X::LazySet, ∅::EmptySet, witness::Val=Val(false))
     return _isstrictsubset_emptyset2(X, ∅, witness)
 end
