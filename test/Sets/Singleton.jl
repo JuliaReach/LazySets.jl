@@ -507,7 +507,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @inferred ((Y, Z) -> isequivalent(Y, Z, true))(S, S)  # `Bool` witness flag works and is type-stable
     res, w = @inferred isequivalent(S, S, Val(true))
     @test res && w isa Vector{N} && isempty(w)
-    @test_throws ArgumentError isequivalent(S, Singleton(N[3, 1]), true)  # TODO implement witness
+    S2 = Singleton(N[3, 1])
+    res, w = @inferred isequivalent(S, S2, Val(true))
+    @test !res && w isa Vector{N} && w ∈ S && w ∉ S2
 
     # isstrictsubset
     @test_throws DimensionMismatch S ⊂ S3
