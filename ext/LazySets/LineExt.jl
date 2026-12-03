@@ -22,6 +22,7 @@ function constraints_list(L::Line)
     p = L.p
     n = length(p)
     d = reshape(L.d, 1, n)
+    # TODO `nullspace` returns `Float64` vectors for `Rational` input, which fails below
     K = nullspace(d)
     m = size(K, 2)
     @assert m == n - 1 "expected $(n - 1) normal half-spaces, got $m"

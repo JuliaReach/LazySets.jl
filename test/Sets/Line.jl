@@ -55,6 +55,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # universality
     @test !isuniversal(l1)
+    @inferred (Y -> isuniversal(Y, true))(l1)  # `Bool` witness flag works and is type-stable
+    res, w = @inferred isuniversal(l1, Val(true))
+    @test !res && w isa Vector{N} && w ∉ l1
+    res, w = isuniversal(Line(N[0], N[1]), true)  # 1D line is universal
+    @test isuniversal(Line(N[0], N[1])) && res && w isa Vector{N} && isempty(w)
 
     # isempty
     @test !isempty(l1)

@@ -2,7 +2,7 @@ module LineModule
 
 using Reexport: @reexport
 
-using ..LazySets: AbstractPolyhedron, @validate, @validate_commutative
+using ..LazySets: AbstractPolyhedron, @validate, @validate_commutative, _witness_result_empty
 import LinearAlgebra
 using LinearAlgebra: dot
 using Random: AbstractRNG, GLOBAL_RNG

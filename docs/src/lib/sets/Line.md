@@ -33,7 +33,7 @@ isuniversal(::LazySet, ::Union{Val,Bool}=Val(false))
 CurrentModule = LazySets.LineModule
 ```
 ```@docs
-isuniversal(::Line; ::Bool=false)
+isuniversal(::Line, ::Val{W}=Val(false)) where {W}
 normalize(::Line{N}, ::Real=N(2)) where {N}
 normalize!(::Line{N}, ::Real=N(2)) where {N}
 ```
