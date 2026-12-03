@@ -842,12 +842,12 @@ end
 
 # convenience function to invert the result of `isfeasible` while still including the witness result
 function _isinfeasible(constraints::AbstractVector{<:HalfSpace},
-                       ::Val{W}=Val(false); solver=nothing) where {W}
+                       witness::Val{W}=Val(false); solver=nothing) where {W}
     if W
-        res, w = isfeasible(constraints, true; solver=solver)
+        res, w = isfeasible(constraints, witness; solver=solver)
         return !res, w
     else
-        return !isfeasible(constraints, false; solver=solver)
+        return !isfeasible(constraints, Val(false); solver=solver)  # `Val(false)` to help JET
     end
 end
 

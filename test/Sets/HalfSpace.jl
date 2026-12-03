@@ -156,11 +156,25 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # isfeasible
     clist = [H]
-    res, w = isfeasible(clist, true)
-    @test isfeasible(clist) && res && w ∈ clist[1]
+    @test @inferred isfeasible(clist)
+    A, b = tosimplehrep(clist)
+    @test @inferred isfeasible(A, b)
+    if N == Float64
+        @inferred (Y -> isfeasible(Y, true))(clist)  # `Bool` witness flag works and is type-stable
+        res, w = @inferred isfeasible(clist, Val(true))
+        @test res && w isa Vector{N} && w ∈ clist[1]
+        res, w = @inferred isfeasible(A, b, Val(true))
+        @test res && w isa Vector{N} && w ∈ clist[1]
+    else
+        # TODO the LP witness of `isfeasible` is a `Vector{Float64}`
+        @test_broken (@inferred isfeasible(clist, Val(true)); true)
+        res, w = isfeasible(clist, Val(true))
+        @test res && w ∈ clist[1]
+    end
     clist = [HalfSpace(N[1], N(0)), HalfSpace(N[-1], N(-1))]  # x <= 0 && x >= 1
-    res, w = isfeasible(clist, true)
-    @test !isfeasible(clist) && !res && w isa Vector{N} && isempty(w)
+    @test !(@inferred isfeasible(clist))
+    res, w = isfeasible(clist, Val(true))
+    @test !res && w isa Vector{N} && isempty(w)
 
     # isoperation
     @test !(@inferred isoperation(H))

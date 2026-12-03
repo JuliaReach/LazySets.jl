@@ -51,7 +51,7 @@ CurrentModule = LazySets.HalfSpaceModule
 complement(::HalfSpace)
 constrained_dimensions(::HalfSpace)
 constraints_list(::AbstractMatrix, ::AbstractVector)
-isfeasible(::AbstractVector{<:HalfSpace}, ::Bool=false)
+isfeasible(::AbstractVector{<:HalfSpace}, ::Val=Val(false))
 ```
 ```@meta
 CurrentModule = LazySets.API

@@ -39,7 +39,7 @@ implementing_sets
 ## Polyhedra
 
 ```@docs
-isfeasible(::AbstractMatrix, ::AbstractVector, ::Bool=false)
+isfeasible(::AbstractMatrix, ::AbstractVector, ::Val{W}=Val(false)) where {W}
 ```
 
 ## File formats
