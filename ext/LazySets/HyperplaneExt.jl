@@ -68,23 +68,23 @@ end
 
 function _isdisjoint_hyperplane_hyperplane(hp1::Hyperplane,
                                            hp2::Hyperplane,
-                                           witness::Bool=false)
+                                           witness::Val{W}=Val(false)) where {W}
     if isequivalent(hp1, hp2)
         res = false
-        if witness
+        if W
             w = an_element(hp1)
         end
     else
         cap = intersection(hp1, hp2)
         res = cap isa EmptySet
-        if !res && witness
+        if !res && W
             w = an_element(cap)
         end
     end
     if res
         return _witness_result_empty(witness, true, hp1, hp2)
     end
-    if witness
+    if W
         @assert @isdefined w
         return (false, w)
     else

@@ -851,11 +851,6 @@ function _isinfeasible(constraints::AbstractVector{<:HalfSpace},
     end
 end
 
-# TODO remove once `isdisjoint` passes a `Val`
-function _isinfeasible(constraints::AbstractVector{<:HalfSpace}, witness::Bool; solver=nothing)
-    return _isinfeasible(constraints, Val(witness); solver=solver)
-end
-
 function addconstraint! end
 
 @doc """

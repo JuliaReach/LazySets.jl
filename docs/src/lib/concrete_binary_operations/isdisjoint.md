@@ -88,13 +88,13 @@ CurrentModule = LazySets
 ```
 
 ```@docs
-isdisjoint(::LazySet, ::AbstractSingleton, ::Bool=false)
-isdisjoint(::AbstractZonotope, ::Hyperplane, ::Bool=false)
-isdisjoint(::LazySet, ::Hyperplane, ::Bool=false)
-isdisjoint(::LazySet, ::HalfSpace, ::Bool=false)
-isdisjoint(::AbstractPolyhedron, ::LazySet, ::Bool=false)
-isdisjoint(::Complement, ::LazySet, ::Bool=false)
-isdisjoint(::CartesianProductArray, ::AbstractPolyhedron, ::Bool=false)
-isdisjoint(::CartesianProductArray, ::CartesianProductArray, ::Bool=false)
-isdisjoint(::CartesianProductArray, ::AbstractHyperrectangle, ::Bool=false)
+isdisjoint(::LazySet, ::AbstractSingleton, ::Val=Val(false))
+isdisjoint(::AbstractZonotope, ::Hyperplane, ::Val=Val(false))
+isdisjoint(::LazySet, ::Hyperplane, ::Val=Val(false))
+isdisjoint(::LazySet, ::HalfSpace, ::Val=Val(false))
+isdisjoint(::AbstractPolyhedron, ::LazySet, ::Val=Val(false))
+isdisjoint(::Complement, ::LazySet, ::Val=Val(false))
+isdisjoint(::CartesianProductArray, ::AbstractPolyhedron, ::Val=Val(false))
+isdisjoint(::CartesianProductArray, ::CartesianProductArray, ::Val{W}=Val(false)) where {W}
+isdisjoint(::CartesianProductArray, ::AbstractHyperrectangle, ::Val{W}=Val(false)) where {W}
 ```

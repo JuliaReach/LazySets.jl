@@ -127,7 +127,7 @@ isdisjoint(::LazySet, ::LazySet)
 CurrentModule = LazySets
 ```
 ```@docs
-isdisjoint(::AbstractZonotope, ::AbstractZonotope, ::Bool=false)
+isdisjoint(::AbstractZonotope, ::AbstractZonotope, ::Val{W}=Val(false)) where {W}
 ```
 ```@meta
 CurrentModule = LazySets.API

@@ -1,7 +1,7 @@
 """
 # Extended help
 
-    isdisjoint(B1::Ball2, B2::Ball2, [witness]::Bool=false)
+    isdisjoint(B1::Ball2, B2::Ball2, [witness]::Val{W}=Val(false)) where {W}
 
 ### Algorithm
 
@@ -15,13 +15,13 @@ choose `B1` for the smaller ball) as follows.
   In other words, the witness is the point in the smaller ball that is closest
   to the center of the bigger ball.
 """
-@validate function isdisjoint(B1::Ball2, B2::Ball2, witness::Bool=false)
+@validate function isdisjoint(B1::Ball2, B2::Ball2, witness::Val{W}=Val(false)) where {W}
     center_diff_normed = norm(center(B2) - center(B1), 2)
     empty_intersection = center_diff_normed > B1.radius + B2.radius
 
     if empty_intersection
         return _witness_result_empty(witness, true, B1, B2)
-    elseif !witness
+    elseif !W
         return false
     end
 

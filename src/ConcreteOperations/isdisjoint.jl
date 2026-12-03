@@ -1,7 +1,7 @@
 """
 # Extended help
 
-    isdisjoint(X::LazySet, Y::LazySet, [witness]::Bool=false)
+    isdisjoint(X::LazySet, Y::LazySet, [witness]::Val=Val(false))
 
 ### Algorithm
 
@@ -10,20 +10,20 @@ This is a fallback implementation that computes the concrete intersection,
 
 A witness is constructed using the `an_element` implementation of the result.
 """
-@validate function isdisjoint(X::LazySet, Y::LazySet, witness::Bool=false)
+@validate function isdisjoint(X::LazySet, Y::LazySet, witness::Val=Val(false))
     if _isdisjoint_convex_sufficient(X, Y)
         return _witness_result_empty(witness, true, X, Y)
     end
     return _isdisjoint_general(X, Y, witness)
 end
 
-function _isdisjoint_general(X::LazySet, Y::LazySet, witness::Bool=false)
+function _isdisjoint_general(X::LazySet, Y::LazySet, witness::Val{W}=Val(false)) where {W}
     cap = intersection(X, Y)
     empty_intersection = isempty(cap)
     if empty_intersection
         return _witness_result_empty(witness, true, X, Y)
     end
-    return witness ? (false, an_element(cap)) : false
+    return W ? (false, an_element(cap)) : false
 end
 
 # quick sufficient check that tries to find a separating hyperplane
@@ -39,7 +39,7 @@ end
 # Extended help
 
     isdisjoint(H1::AbstractHyperrectangle, H2::AbstractHyperrectangle,
-               [witness]::Bool=false)
+               [witness]::Val{W}=Val(false)) where {W}
 
 ### Algorithm
 
@@ -52,7 +52,7 @@ In other words, the witness is the point in `H1` that is closest to the center
 of `H2`.
 """
 @validate function isdisjoint(H1::AbstractHyperrectangle, H2::AbstractHyperrectangle,
-                              witness::Bool=false)
+                              witness::Val{W}=Val(false)) where {W}
     empty_intersection = false
     center_diff = center(H2) - center(H1)
     @inbounds for i in eachindex(center_diff)
@@ -65,7 +65,7 @@ of `H2`.
 
     if empty_intersection
         return _witness_result_empty(witness, true, H1, H2)
-    elseif !witness
+    elseif !W
         return false
     end
 
@@ -85,7 +85,7 @@ of `H2`.
 end
 
 @validate function isdisjoint(S1::AbstractSingleton, S2::AbstractSingleton,
-                              witness::Bool=false)
+                              witness::Val=Val(false))
     s1 = center(S1)
     empty_intersection = !_isapprox(s1, center(S2))
     return _witness_result_empty(witness, empty_intersection, S1, S2, s1)
@@ -93,7 +93,7 @@ end
 
 # common code for singletons
 function _isdisjoint_singleton(S::AbstractSingleton, X::LazySet,
-                               witness::Bool=false)
+                               witness::Val=Val(false))
     s = center(S)
     empty_intersection = s ∉ X
     return _witness_result_empty(witness, empty_intersection, S, X, s)
@@ -102,21 +102,21 @@ end
 """
 # Extended help
 
-    isdisjoint(X::LazySet, S::AbstractSingleton, [witness]::Bool=false)
+    isdisjoint(X::LazySet, S::AbstractSingleton, [witness]::Val=Val(false))
 
 ### Algorithm
 
 Let ``S = \\{s\\}``. Then ``S ∩ X = ∅`` iff ``s ∉ X``.
 """
 @validate_commutative function isdisjoint(X::LazySet, S::AbstractSingleton,
-                                          witness::Bool=false)
+                                          witness::Val=Val(false))
     return _isdisjoint_singleton(S, X, witness)
 end
 
 """
 # Extended help
 
-    isdisjoint(Z::AbstractZonotope, H::Hyperplane, [witness]::Bool=false)
+    isdisjoint(Z::AbstractZonotope, H::Hyperplane, [witness]::Val=Val(false))
 
 ### Algorithm
 
@@ -128,27 +128,22 @@ For witness production we fall back to a less efficient implementation for
 general sets as the first argument.
 """
 @validate_commutative function isdisjoint(Z::AbstractZonotope, H::Hyperplane,
-                                          witness::Bool=false)
+                                          witness::Val=Val(false))
     return _isdisjoint_zonotope_hyperplane(Z, H, witness)
 end
 
 @validate_commutative function isdisjoint(Z::AbstractZonotope, H::Line2D,
-                                          witness::Bool=false)
+                                          witness::Val=Val(false))
     return _isdisjoint_zonotope_hyperplane(Z, H, witness)
 end
 
 function _isdisjoint_zonotope_hyperplane(Z::AbstractZonotope,
                                          H::Union{Hyperplane,Line2D},
-                                         witness::Bool=false)
-    if witness
-        return _isdisjoint(Z, H, Val(true))
-    else
-        return _isdisjoint(Z, H, Val(false))
+                                         witness::Val{W}=Val(false)) where {W}
+    if W
+        return _isdisjoint_hyperplane(H, Z, witness)
     end
-end
 
-function _isdisjoint(Z::AbstractZonotope, H::Union{Hyperplane,Line2D},
-                     ::Val{false})
     c, G = center(Z), genmat(Z)
     v = H.b - dot(H.a, c)
 
@@ -158,16 +153,11 @@ function _isdisjoint(Z::AbstractZonotope, H::Union{Hyperplane,Line2D},
     return !_geq(v, -asum) || !_leq(v, asum)
 end
 
-function _isdisjoint(Z::AbstractZonotope, H::Union{Hyperplane,Line2D},
-                     ::Val{true})
-    return _isdisjoint_hyperplane(H, Z, true)
-end
-
 """
 # Extended help
 
     isdisjoint(Z1::AbstractZonotope, Z2::AbstractZonotope,
-               [witness]::Bool=false; [solver]=nothing)
+               [witness]::Val{W}=Val(false); [solver]=nothing) where {W}
 
 ### Input
 
@@ -183,7 +173,7 @@ are the center and generators of zonotope `Zi` and ``Z(c, g)`` represents the
 zonotope with center ``c`` and generators ``g``.
 """
 @validate function isdisjoint(Z1::AbstractZonotope, Z2::AbstractZonotope,
-                              witness::Bool=false; solver=nothing)
+                              witness::Val{W}=Val(false); solver=nothing) where {W}
     if _isdisjoint_convex_sufficient(Z1, Z2)
         return _witness_result_empty(witness, true, Z1, Z2)
     end
@@ -197,7 +187,7 @@ zonotope with center ``c`` and generators ``g``.
     result = !res_in
     if result
         return _witness_result_empty(witness, true, N)
-    elseif witness
+    elseif W
         p1 = ngens(Z1)
         p2 = ngens(Z2)
         # optimization: iterate over the smaller number of generators
@@ -224,7 +214,8 @@ zonotope with center ``c`` and generators ``g``.
     end
 end
 
-function _isdisjoint_hyperplane(hp::Union{Hyperplane,Line2D}, X::LazySet, witness::Bool=false)
+function _isdisjoint_hyperplane(hp::Union{Hyperplane,Line2D}, X::LazySet,
+                                witness::Val{W}=Val(false)) where {W}
     @assert isconvex(X) "this implementation requires a convex set"
 
     normal_hp = hp.a
@@ -235,7 +226,7 @@ function _isdisjoint_hyperplane(hp::Union{Hyperplane,Line2D}, X::LazySet, witnes
     else
         empty_intersection = true
     end
-    if !witness || empty_intersection
+    if !W || empty_intersection
         return _witness_result_empty(witness, empty_intersection, hp, X)
     end
     # compute witness
@@ -252,7 +243,7 @@ end
 """
 # Extended help
 
-    isdisjoint(X::LazySet, hp::Hyperplane, [witness]::Bool=false)
+    isdisjoint(X::LazySet, hp::Hyperplane, [witness]::Val=Val(false))
 
 ### Notes
 
@@ -274,16 +265,16 @@ We follow
 [this algorithm](https://en.wikipedia.org/wiki/Line%E2%80%93plane_intersection#Algebraic_form)
 for the line-hyperplane intersection.
 """
-@validate_commutative function isdisjoint(X::LazySet, hp::Hyperplane, witness::Bool=false)
+@validate_commutative function isdisjoint(X::LazySet, hp::Hyperplane, witness::Val=Val(false))
     return _isdisjoint_hyperplane(hp, X, witness)
 end
 
-@validate_commutative function isdisjoint(X::LazySet, L::Line2D, witness::Bool=false)
+@validate_commutative function isdisjoint(X::LazySet, L::Line2D, witness::Val=Val(false))
     return _isdisjoint_hyperplane(L, X, witness)
 end
 
-function _isdisjoint_halfspace(hs::HalfSpace, X::LazySet, witness::Bool=false)
-    if !witness
+function _isdisjoint_halfspace(hs::HalfSpace, X::LazySet, witness::Val{W}=Val(false)) where {W}
+    if !W
         return !_leq(-ρ(-hs.a, X), hs.b)
     end
 
@@ -296,7 +287,7 @@ end
 """
 # Extended help
 
-    isdisjoint(X::LazySet, hs::HalfSpace, [witness]::Bool=false)
+    isdisjoint(X::LazySet, hs::HalfSpace, [witness]::Val=Val(false))
 
 ### Algorithm
 
@@ -308,14 +299,14 @@ For compact set `X`, we equivalently have that the support vector in the
 negative direction ``-a`` is contained in the half-space: ``σ(-a) ∈ hs``.
 The support vector is thus also a witness if the sets are not disjoint.
 """
-@validate_commutative function isdisjoint(X::LazySet, hs::HalfSpace, witness::Bool=false)
+@validate_commutative function isdisjoint(X::LazySet, hs::HalfSpace, witness::Val=Val(false))
     return _isdisjoint_halfspace(hs, X, witness)
 end
 
 """
 # Extended help
 
-    isdisjoint(P::AbstractPolyhedron, X::LazySet, [witness]::Bool=false;
+    isdisjoint(P::AbstractPolyhedron, X::LazySet, [witness]::Val=Val(false);
                [solver]=nothing, [algorithm]="exact")
 
 ### Input
@@ -335,7 +326,7 @@ For `solver == nothing`, we fall back to `default_lp_solver(N)`.
 
 ### Algorithm
 
-For `algorithm == "exact"`, see [`isempty(P::HPoly, ::Bool)`](@ref).
+For `algorithm == "exact"`, see [`isempty`](@ref isempty(::LazySet, ::Val=Val(false))).
 
 For `algorithm == "sufficient"`, we rely on the intersection check between the
 set `X` and each constraint in `P`.
@@ -345,15 +336,15 @@ intersection is empty. On the other hand, if the algorithm returns `true`, then
 it is guaranteed that the intersection is empty.
 """
 @validate_commutative function isdisjoint(P::AbstractPolyhedron, X::LazySet,
-                                          witness::Bool=false; solver=nothing,
+                                          witness::Val=Val(false); solver=nothing,
                                           algorithm="exact")
     return _isdisjoint_polyhedron(P, X, witness; solver=solver,
                                   algorithm=algorithm)
 end
 
 function _isdisjoint_polyhedron(P::AbstractPolyhedron, X::LazySet,
-                                witness::Bool=false; solver=nothing,
-                                algorithm="exact")
+                                witness::Val{W}=Val(false); solver=nothing,
+                                algorithm="exact") where {W}
     N = promote_type(eltype(P), eltype(X))
     if algorithm == "sufficient"
         # sufficient check for empty intersection using half-space checks
@@ -362,7 +353,7 @@ function _isdisjoint_polyhedron(P::AbstractPolyhedron, X::LazySet,
                 return _witness_result_empty(witness, true, N)
             end
         end
-        if witness
+        if W
             throw(ArgumentError("witness production is not supported yet"))
         end
         return false
@@ -382,31 +373,32 @@ function _isdisjoint_polyhedron(P::AbstractPolyhedron, X::LazySet,
     end
 end
 
-@validate function isdisjoint(U1::UnionSet, U2::UnionSet, witness::Bool=false)
+@validate function isdisjoint(U1::UnionSet, U2::UnionSet, witness::Val=Val(false))
     return _isdisjoint_union(U1, U2, witness)
 end
 
-@validate_commutative function isdisjoint(U::UnionSet, X::LazySet, witness::Bool=false)
+@validate_commutative function isdisjoint(U::UnionSet, X::LazySet, witness::Val=Val(false))
     return _isdisjoint_union(U, X, witness)
 end
 
-@validate function isdisjoint(U1::UnionSetArray, U2::UnionSetArray, witness::Bool=false)
+@validate function isdisjoint(U1::UnionSetArray, U2::UnionSetArray, witness::Val=Val(false))
     return _isdisjoint_union(U1, U2, witness)
 end
 
-@validate_commutative function isdisjoint(U::UnionSetArray, X::LazySet, witness::Bool=false)
+@validate_commutative function isdisjoint(U::UnionSetArray, X::LazySet, witness::Val=Val(false))
     return _isdisjoint_union(U, X, witness)
 end
 
-function _isdisjoint_union(cup::Union{UnionSet,UnionSetArray}, X::LazySet, witness::Bool=false)
+function _isdisjoint_union(cup::Union{UnionSet,UnionSetArray}, X::LazySet,
+                           witness::Val{W}=Val(false)) where {W}
     for Y in cup
-        if witness
+        if W
             result, w = isdisjoint(Y, X, witness)
         else
             result = isdisjoint(Y, X, witness)
         end
         if !result
-            if witness
+            if W
                 @assert @isdefined w
                 return (false, w)
             else
@@ -418,18 +410,18 @@ function _isdisjoint_union(cup::Union{UnionSet,UnionSetArray}, X::LazySet, witne
     return _witness_result_empty(witness, true, N)
 end
 
-@validate_commutative function isdisjoint(U::Universe, X::LazySet, witness::Bool=false)
+@validate_commutative function isdisjoint(U::Universe, X::LazySet, witness::Val=Val(false))
     return _isdisjoint_universe(U, X, witness)
 end
 
-@validate function isdisjoint(C1::Complement, C2::Complement, witness::Bool=false)
+@validate function isdisjoint(C1::Complement, C2::Complement, witness::Val=Val(false))
     return _isdisjoint_general(C1, C2, witness)
 end
 
 """
 # Extended help
 
-    isdisjoint(C::Complement, X::LazySet, [witness]::Bool=false)
+    isdisjoint(C::Complement, X::LazySet, [witness]::Val=Val(false))
 
 ### Algorithm
 
@@ -439,19 +431,19 @@ We fall back to `X ⊆ C.X`, which can be justified as follows:
     X ∩ Y^C = ∅ ⟺ X ⊆ Y
 ```
 """
-@validate_commutative function isdisjoint(C::Complement, X::LazySet, witness::Bool=false)
+@validate_commutative function isdisjoint(C::Complement, X::LazySet, witness::Val=Val(false))
     return _isdisjoint_complement(C, X, witness)
 end
 
-function _isdisjoint_complement(C, X, witness)
-    return ⊆(X, C.X, witness)
+function _isdisjoint_complement(C, X, witness::Val{W}) where {W}
+    return ⊆(X, C.X, W)  # TODO pass `witness` once `issubset` takes a `Val`
 end
 
 """
 # Extended help
 
     isdisjoint(cpa::CartesianProductArray, P::AbstractPolyhedron,
-               [witness]::Bool=false)
+               [witness]::Val=Val(false))
 
 ### Notes
 
@@ -467,7 +459,7 @@ Then we project `cpa` to those blocks and convert the result to an `HPolytope`
 Finally we determine whether `Q` and the projected `P` intersect.
 """
 @validate_commutative function isdisjoint(cpa::CartesianProductArray,
-                                          P::AbstractPolyhedron, witness::Bool=false)
+                                          P::AbstractPolyhedron, witness::Val=Val(false))
     return _isdisjoint_cpa_polyhedron(cpa, P, witness)
 end
 
@@ -485,7 +477,7 @@ end
 # Extended help
 
     isdisjoint(X::CartesianProductArray, Y::CartesianProductArray,
-               [witness]::Bool=false)
+               [witness]::Val{W}=Val(false)) where {W}
 
 ### Notes
 
@@ -495,7 +487,7 @@ same block structure.
 Witness production is currently not supported.
 """
 @validate function isdisjoint(X::CartesianProductArray, Y::CartesianProductArray,
-                              witness::Bool=false)
+                              witness::Val{W}=Val(false)) where {W}
     @assert same_block_structure(array(X), array(Y)) "block structure has to " *
                                                      "be identical"
 
@@ -504,7 +496,7 @@ Witness production is currently not supported.
             return _witness_result_empty(witness, true, X, Y)
         end
     end
-    if witness
+    if W
         throw(ArgumentError("witness production is not supported yet"))
     else
         return false
@@ -515,7 +507,7 @@ end
 # Extended help
 
     isdisjoint(cpa::CartesianProductArray, H::AbstractHyperrectangle,
-               [witness]::Bool=false)
+               [witness]::Val{W}=Val(false)) where {W}
 
 ### Algorithm
 
@@ -525,9 +517,9 @@ We perform these checks sequentially.
 """
 @validate_commutative function isdisjoint(cpa::CartesianProductArray,
                                           H::AbstractHyperrectangle,
-                                          witness::Bool=false)
+                                          witness::Val{W}=Val(false)) where {W}
     N = promote_type(eltype(cpa), eltype(H))
-    if witness
+    if W
         w = zeros(N, dim(H))
     end
     n = dim(H)
@@ -537,7 +529,7 @@ We perform these checks sequentially.
         block = block_start:(block_start + ni - 1)
         Hi = project(H, block, Hyperrectangle, n)
         res = isdisjoint(bi, Hi, witness)
-        if witness
+        if W
             @assert @isdefined w
             if res[1]
                 return (true, N[])
@@ -549,7 +541,7 @@ We perform these checks sequentially.
         end
         block_start += ni
     end
-    if witness
+    if W
         @assert @isdefined w
         return (false, w)
     else
@@ -557,7 +549,7 @@ We perform these checks sequentially.
     end
 end
 
-@validate_commutative function isdisjoint(∅::EmptySet, X::LazySet, witness::Bool=false)
+@validate_commutative function isdisjoint(∅::EmptySet, X::LazySet, witness::Val=Val(false))
     return _isdisjoint_emptyset(∅, X, witness)
 end
 
@@ -585,7 +577,7 @@ end
 
 # See [WetzlingerKBA23; Proposition 8](@citet).
 @validate_commutative function isdisjoint(Z::AbstractZonotope, P::AbstractPolyhedron,
-                                          witness::Bool=false; solver=nothing)
+                                          witness::Val{W}=Val(false); solver=nothing) where {W}
     n = dim(Z)
     if n <= 2
         # this implementation is slower for low-dimensional sets
@@ -623,7 +615,7 @@ end
 
     if disjoint
         return _witness_result_empty(witness, true, Z, P)
-    elseif witness
+    elseif W
         w = lp.sol[1:n]
         return (false, w)
     else
@@ -639,70 +631,71 @@ for T in (:AbstractPolyhedron, :AbstractZonotope, :AbstractHyperrectangle,
           :Hyperplane, :Line2D, :HalfSpace, :CartesianProductArray, :UnionSet,
           :UnionSetArray)
     @eval @validate_commutative function isdisjoint(X::($T), S::AbstractSingleton,
-                                                    witness::Bool=false)
+                                                    witness::Val=Val(false))
         return _isdisjoint_singleton(S, X, witness)
     end
 end
 
 for T in (:Hyperplane, :Line2D)
     @eval @validate_commutative function isdisjoint(X::AbstractPolyhedron, Y::$(T),
-                                                    witness::Bool=false)
+                                                    witness::Val=Val(false))
         return _isdisjoint_hyperplane(Y, X, witness)
     end
 end
 
-@validate_commutative function isdisjoint(hp::Hyperplane, L::Line2D, witness::Bool=false)
+@validate_commutative function isdisjoint(hp::Hyperplane, L::Line2D, witness::Val=Val(false))
     return _isdisjoint_hyperplane_hyperplane(hp, L, witness)
 end
 
 for T in (:AbstractPolyhedron, :AbstractZonotope, :Hyperplane, :Line2D, :CartesianProductArray)
-    @eval @validate_commutative function isdisjoint(X::($T), H::HalfSpace, witness::Bool=false)
+    @eval @validate_commutative function isdisjoint(X::($T), H::HalfSpace, witness::Val=Val(false))
         return _isdisjoint_halfspace(H, X, witness)
     end
 end
 
-@validate function isdisjoint(X::AbstractPolyhedron, P::AbstractPolyhedron, witness::Bool=false;
-                              solver=nothing, algorithm="exact")
+@validate function isdisjoint(X::AbstractPolyhedron, P::AbstractPolyhedron,
+                              witness::Val=Val(false); solver=nothing,
+                              algorithm="exact")
     return _isdisjoint_polyhedron(P, X, witness)
 end
 
 for TU in (:UnionSet, :UnionSetArray)
     for T in (:AbstractPolyhedron, :Hyperplane, :Line2D, :HalfSpace)
-        @eval @validate_commutative function isdisjoint(U::($TU), X::($T), witness::Bool=false)
+        @eval @validate_commutative function isdisjoint(U::($TU), X::($T), witness::Val=Val(false))
             return _isdisjoint_union(U, X, witness)
         end
     end
 end
 
-@validate_commutative function isdisjoint(U1::UnionSet, U2::UnionSetArray, witness::Bool=false)
+@validate_commutative function isdisjoint(U1::UnionSet, U2::UnionSetArray, witness::Val=Val(false))
     return _isdisjoint_union(U1, U2, witness)
 end
 
 for T in (:AbstractPolyhedron, :AbstractZonotope, :AbstractSingleton,
           :HalfSpace, :Hyperplane, :Line2D, :CartesianProductArray, :UnionSet,
           :UnionSetArray, :Complement)
-    @eval @validate_commutative function isdisjoint(U::Universe, X::($T), witness::Bool=false)
+    @eval @validate_commutative function isdisjoint(U::Universe, X::($T), witness::Val=Val(false))
         return _isdisjoint_universe(U, X, witness)
     end
 end
 
 for T in (:AbstractPolyhedron, :AbstractSingleton, :UnionSet, :UnionSetArray,
           :Hyperplane, :Line2D, :HalfSpace)
-    @eval @validate_commutative function isdisjoint(C::Complement, X::($T), witness::Bool=false)
+    @eval @validate_commutative function isdisjoint(C::Complement, X::($T), witness::Val=Val(false))
         return _isdisjoint_complement(C, X, witness)
     end
 end
 
 for T in (:Hyperplane, :Line2D)
     @eval @validate_commutative function isdisjoint(cpa::CartesianProductArray, X::($T),
-                                                    witness::Bool=false)
+                                                    witness::Val=Val(false))
         return _isdisjoint_cpa_polyhedron(cpa, X, witness)
     end
 end
 
 for T in (:AbstractPolyhedron, :AbstractSingleton, :HalfSpace, :Hyperplane,
           :Line2D, :Universe, :Complement, :UnionSet, :UnionSetArray)
-    @eval @validate_commutative function isdisjoint(∅::EmptySet, X::($T), witness::Bool=false)
+    @eval @validate_commutative function isdisjoint(∅::EmptySet, X::($T), witness::Val=Val(false))
         return _isdisjoint_emptyset(∅, X, witness)
     end
 end
