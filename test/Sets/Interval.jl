@@ -552,6 +552,10 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test @inferred isequivalent(X, X)
     @test !(@inferred isequivalent(X, Interval(N(1), N(2))))
     @test (@inferred isequivalent(X, B)) && @inferred isequivalent(B, X)
+    @inferred ((Y, Z) -> isequivalent(Y, Z, true))(X, X)  # `Bool` witness flag works and is type-stable
+    res, w = @inferred isequivalent(X, X, Val(true))
+    @test res && w isa Vector{N} && isempty(w)
+    @test_throws ArgumentError isequivalent(X, Interval(N(1), N(2)), Val(true))  # TODO implement witness
 
     # isstrictsubset
     @test_throws DimensionMismatch X ⊂ S2
