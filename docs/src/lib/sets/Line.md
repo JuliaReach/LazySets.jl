@@ -27,7 +27,7 @@ direction(::Line)
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
-isuniversal(::LazySet; ::Bool=false)
+isuniversal(::LazySet, ::Union{Val,Bool}=Val(false))
 ```
 ```@meta
 CurrentModule = LazySets.LineModule

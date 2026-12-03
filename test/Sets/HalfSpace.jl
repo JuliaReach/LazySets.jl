@@ -182,8 +182,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # isuniversal
     @test !(@inferred isuniversal(H))
-    @test_broken @inferred isuniversal(H, true)  # TODO make this type-stable (witness)
-    res, w = isuniversal(H, true)
+    @inferred (Y -> isuniversal(Y, true))(H)  # `Bool` witness flag works and is type-stable
+    res, w = @inferred isuniversal(H, Val(true))
     @test !res && w isa Vector{N} && w ∉ H
 
     # is_tighter_same_dir_2D

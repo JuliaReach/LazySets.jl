@@ -165,7 +165,7 @@ Inherited from [`AbstractPolyhedron`](@ref):
 * [`isbounded`](@ref isbounded(::AbstractPolyhedron))
 * [`ispolyhedral`](@ref ispolyhedral(::AbstractPolyhedron))
 * [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{AbstractPolyhedron}))
-* [`isuniversal`](@ref isuniversal(::AbstractPolyhedron, ::Bool=false))
+* [`isuniversal`](@ref isuniversal(::AbstractPolyhedron, ::Val{W}=Val(false)) where {W})
 * [`low`](@ref low(::AbstractPolyhedron))
 * [`low`](@ref low(::AbstractPolyhedron, ::Int))
 * [`vertices_list`](@ref vertices_list(::AbstractPolyhedron, ::Bool=false))

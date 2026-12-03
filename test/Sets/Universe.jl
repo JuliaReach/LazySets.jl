@@ -140,8 +140,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # isuniversal
     @test @inferred isuniversal(U)
-    @test_broken @inferred isuniversal(U, true)  # TODO make this type-stable (witness)
-    res, w = isuniversal(U, true)
+    @inferred (Y -> isuniversal(Y, true))(U)  # `Bool` witness flag works and is type-stable
+    res, w = @inferred isuniversal(U, Val(true))
     @test res && w isa Vector{N} && isempty(w)
 
     # low

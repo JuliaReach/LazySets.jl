@@ -56,7 +56,7 @@ isuniversal(::LazySet)
 CurrentModule = LazySets.HyperplaneModule
 ```
 ```@docs
-isuniversal(::Hyperplane, ::Bool=false)
+isuniversal(::Hyperplane, ::Val{W}=Val(false)) where {W}
 ```
 ```@meta
 CurrentModule = LazySets

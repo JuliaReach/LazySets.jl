@@ -48,7 +48,7 @@ isuniversal(::LazySet)
 CurrentModule = LazySets
 ```
 ```@docs
-isuniversal(::AbstractPolytope, ::Bool=false)
+isuniversal(::AbstractPolytope, ::Val{W}=Val(false)) where {W}
 ```
 ```@meta
 CurrentModule = LazySets.API

@@ -194,6 +194,6 @@ Inherited from [`AbstractPolyhedron`](@ref):
 Inherited from [`AbstractPolytope`](@ref):
 * [`constrained_dimensions`](@ref constrained_dimensions(::AbstractPolytope))
 * [`isboundedtype`](@ref isboundedtype(::Type{AbstractPolytope}))
-* [`isuniversal`](@ref isuniversal(::AbstractPolytope, ::Bool=false))
+* [`isuniversal`](@ref isuniversal(::AbstractPolytope, ::Val{W}=Val(false)) where {W})
 * [`volume`](@ref volume(::AbstractPolytope))
 * [`issubset`](@ref issubset(::AbstractPolytope, ::AbstractPolyhedron))

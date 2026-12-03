@@ -45,7 +45,7 @@ isuniversal(::LazySet)
 CurrentModule = LazySets
 ```
 ```@docs
-isuniversal(::AbstractPolyhedron, ::Bool=false)
+isuniversal(::AbstractPolyhedron, ::Val{W}=Val(false)) where {W}
 vertices_list(::AbstractPolyhedron)
 ```
 ```@meta

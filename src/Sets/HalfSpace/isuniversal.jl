@@ -1,19 +1,14 @@
 """
 # Extended help
 
-    isuniversal(hs::HalfSpace, [witness]::Bool=false)
+    isuniversal(hs::HalfSpace, [witness]::Val{W}=Val(false)) where {W}
 
 ### Algorithm
 
 Witness production works analogously to `an_element`.
 """
-function isuniversal(hs::HalfSpace, witness::Bool=false)
-    if witness
-        v = _non_element_halfspace(hs.a, hs.b)
-        return (false, v)
-    else
-        return false
-    end
+function isuniversal(hs::HalfSpace, ::Val{W}=Val(false)) where {W}
+    return W ? (false, _non_element_halfspace(hs.a, hs.b)) : false
 end
 
 function _non_element_halfspace(a, b)

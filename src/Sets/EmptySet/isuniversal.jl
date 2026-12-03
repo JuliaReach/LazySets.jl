@@ -1,7 +1,3 @@
-function isuniversal(∅::EmptySet{N}, witness::Bool=false) where {N}
-    if witness
-        return (false, zeros(N, dim(∅)))
-    else
-        return false
-    end
+function isuniversal(∅::EmptySet{N}, ::Val{W}=Val(false)) where {N,W}
+    return W ? (false, zeros(N, dim(∅))) : false
 end

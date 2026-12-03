@@ -27,7 +27,7 @@ end
 """
 # Extended help
 
-    isuniversal(P::AbstractPolyhedron, [witness]::Bool=false)
+    isuniversal(P::AbstractPolyhedron, [witness]::Val{W}=Val(false)) where {W}
 
 ### Algorithm
 
@@ -36,12 +36,12 @@ end
 A witness is produced using `isuniversal(H)` where `H` is the first linear
 constraint of `P`.
 """
-function isuniversal(P::AbstractPolyhedron, witness::Bool=false)
+function isuniversal(P::AbstractPolyhedron, witness::Val{W}=Val(false)) where {W}
     c = constraints(P)
     if isempty(c)
         return _witness_result_empty(witness, true, eltype(P))
     else
-        return witness ? isuniversal(first(c), true) : false
+        return W ? isuniversal(first(c), witness) : false
     end
 end
 

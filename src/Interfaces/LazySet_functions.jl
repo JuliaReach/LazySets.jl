@@ -1286,6 +1286,11 @@ end
     return isempty(X, Val(witness); kwargs...)
 end
 
+# convenience method with `Bool` witness flag (converted to `Val` for type-stability)
+@inline function isuniversal(X::LazySet, witness::Bool)
+    return isuniversal(X, Val(witness))
+end
+
 function _isempty_polyhedron(P::LazySet, witness::Val=Val(false);
                              use_polyhedra_interface::Bool=false,
                              solver=nothing, backend=nothing)

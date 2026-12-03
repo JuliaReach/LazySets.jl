@@ -71,7 +71,7 @@ isuniversal(::LazySet)
 CurrentModule = LazySets
 ```
 ```@docs
-isuniversal(::AbstractCentrallySymmetric, ::Bool=false)
+isuniversal(::AbstractCentrallySymmetric, ::Val{W}=Val(false)) where {W}
 ```
 
 ```@meta

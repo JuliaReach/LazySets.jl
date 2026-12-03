@@ -152,7 +152,7 @@ Inherited from [`AbstractPolyhedron`](@ref):
 * [`high`](@ref high(::AbstractPolyhedron, ::Int))
 * [`ispolyhedral`](@ref ispolyhedral(::AbstractPolyhedron))
 * [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{AbstractPolyhedron}))
-* [`isuniversal`](@ref isuniversal(::AbstractPolyhedron, ::Bool=false))
+* [`isuniversal`](@ref isuniversal(::AbstractPolyhedron, ::Val{W}=Val(false)) where {W})
 * [`low`](@ref low(::AbstractPolyhedron))
 * [`low`](@ref low(::AbstractPolyhedron, ::Int))
 * [`project`](@ref project(::AbstractPolyhedron, ::AbstractVector{Int}))
