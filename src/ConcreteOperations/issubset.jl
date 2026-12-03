@@ -10,7 +10,7 @@ end
 """
 # Extended help
 
-    issubset(X::LazySet, Y::LazySet, witness::Bool=false)
+    issubset(X::LazySet, Y::LazySet, witness::Val=Val(false))
 
 ### Algorithm
 
@@ -18,7 +18,7 @@ The default implementation assumes that `Y` is polyhedral, i.e., that
 `constraints_list(Y)` is available, and checks inclusion of `X` in every
 constraint of `Y`.
 """
-@validate function issubset(X::LazySet, Y::LazySet, witness::Bool=false)
+@validate function issubset(X::LazySet, Y::LazySet, witness::Val=Val(false))
     if ispolyhedral(Y)
         return _issubset_constraints_list(X, Y, witness)
     else
@@ -30,32 +30,29 @@ end
 """
 # Extended help
 
-    issubset(S::LazySet, H::AbstractHyperrectangle, [witness]::Bool=false)
+    issubset(S::LazySet, H::AbstractHyperrectangle, [witness]::Val=Val(false))
 
 ### Algorithm
 
 ``S ⊆ H`` iff ``\\operatorname{ihull}(S) ⊆ H``, where  ``\\operatorname{ihull}``
 is the interval-hull operator.
 """
-@validate function issubset(S::LazySet, H::AbstractHyperrectangle, witness::Bool=false)
+@validate function issubset(S::LazySet, H::AbstractHyperrectangle, witness::Val=Val(false))
     return _issubset_in_hyperrectangle(S, H, witness)
 end
 
-function _issubset_in_hyperrectangle(S, H, witness)
+function _issubset_in_hyperrectangle(S, H, witness::Val{W}) where {W}
     n = dim(S)
     N = promote_type(eltype(S), eltype(H))
     for i in 1:n
         lS, hS = extrema(S, i)
         lH, hH = extrema(H, i)
-        if !witness && (lS < lH || hS > hH)
-            return false
-        elseif lS < lH
-            # outside in negative direction
-            w = σ(SingleEntryVector(i, n, -one(N)), S)
-            return (false, w)
-        elseif hS > hH
-            # outside in positive direction
-            w = σ(SingleEntryVector(i, n, one(N)), S)
+        if lS < lH || hS > hH
+            if !W
+                return false
+            end
+            # outside in negative (-1) or positive (1) direction
+            w = σ(SingleEntryVector(i, n, lS < lH ? -one(N) : one(N)), S)
             return (false, w)
         end
     end
@@ -66,7 +63,7 @@ end
 # Extended help
 
     issubset(H1::AbstractHyperrectangle, H2::AbstractHyperrectangle,
-      [witness]::Bool=false)
+      [witness]::Val{W}=Val(false)) where {W}
 
 ### Algorithm
 
@@ -74,14 +71,14 @@ end
 ``r_1 - r_2 ≤ c_1 - c_2 ≤ -(r_1 - r_2)``, where ``≤`` is taken component-wise.
 """
 @validate function issubset(H1::AbstractHyperrectangle, H2::AbstractHyperrectangle,
-                            witness::Bool=false)
+                            witness::Val{W}=Val(false)) where {W}
     N = promote_type(eltype(H1), eltype(H2))
     @inbounds for i in 1:dim(H1)
         c_dist = center(H1, i) - center(H2, i)
         r_dist = radius_hyperrectangle(H1, i) - radius_hyperrectangle(H2, i)
         # check if c_dist is not in the interval [r_dist, -r_dist]
         if !_leq(r_dist, c_dist) || !_leq(c_dist, -r_dist)
-            if witness
+            if W
                 # compute a witness v
                 v = copy(center(H1))
                 if c_dist >= zero(N)
@@ -101,7 +98,7 @@ end
 """
 # Extended help
 
-    issubset(P::AbstractPolytope, S::LazySet, [witness]::Bool=false;
+    issubset(P::AbstractPolytope, S::LazySet, [witness]::Val=Val(false);
       [algorithm]="constraints")
 
 ### Input
@@ -124,7 +121,8 @@ end
 - `"vertices"`:
 Since ``S`` is convex, ``P ⊆ S`` iff ``v ∈ S`` for all vertices ``v`` of ``P``.
 """
-@validate function issubset(P::AbstractPolytope, S::LazySet, witness::Bool=false; algorithm=nothing)
+@validate function issubset(P::AbstractPolytope, S::LazySet, witness::Val=Val(false);
+                            algorithm=nothing)
     @assert isconvex(S) "this implementation requires a convex set"
 
     if isnothing(algorithm)
@@ -156,7 +154,7 @@ function _issubset_vertices_list(P, S, witness)
 end
 
 """
-    issubset(X::LazySet, P::AbstractPolyhedron, [witness]::Bool=false)
+    issubset(X::LazySet, P::AbstractPolyhedron, [witness]::Val=Val(false))
 
 Check whether a convex set is contained in a polyhedral set, and if not,
 optionally compute a witness.
@@ -165,7 +163,7 @@ optionally compute a witness.
 
 - `X` -- inner convex set
 - `P` -- outer polyhedral set
-- `witness` -- (optional, default: `false`) compute a witness if activated
+- `witness` -- (optional, default: `Val(false)`) compute a witness if activated
 
 ### Output
 
@@ -184,7 +182,7 @@ above check fails.
 
 See [WetzlingerKBA23; Proposition 7](@citet).
 """
-@validate function issubset(X::LazySet, P::AbstractPolyhedron, witness::Bool=false)
+@validate function issubset(X::LazySet, P::AbstractPolyhedron, witness::Val=Val(false))
     if !isconvextype(typeof(X))
         return _issubset_in_polyhedron_high(X, P, witness)
     end
@@ -193,26 +191,26 @@ end
 
 # S ⊆ P where P = ⟨Cx ≤ d⟩  iff  y ≤ d where y is the upper corner of box(C*S).
 # See [WetzlingerKBA23; Proposition 7](@citet).
-function _issubset_in_polyhedron_high(S::LazySet, P::LazySet, witness::Bool=false)
+function _issubset_in_polyhedron_high(S::LazySet, P::LazySet, witness::Val{W}=Val(false)) where {W}
     C, d = tosimplehrep(P)
     x = high(C * S)
     result = all(x .≤ d)
 
     if result
         return _witness_result_empty(witness, true, S, P)
-    elseif !witness
+    elseif !W
         return false
     end
     return throw(ArgumentError("witness production is not supported yet"))
 end
 
-@validate function issubset(Z::AbstractZonotope, P::AbstractPolyhedron, witness::Bool=false)
+@validate function issubset(Z::AbstractZonotope, P::AbstractPolyhedron, witness::Val=Val(false))
     return _issubset_zonotope_in_polyhedron(Z, P, witness)
 end
 
 # See [WetzlingerKBA23; Proposition 7](@citet).
 function _issubset_zonotope_in_polyhedron(Z::AbstractZonotope, P::LazySet,
-                                          witness::Bool=false)
+                                          witness::Val{W}=Val(false)) where {W}
     # corner case: no generator
     if ngens(Z) == 0
         c = center(Z)
@@ -229,7 +227,7 @@ function _issubset_zonotope_in_polyhedron(Z::AbstractZonotope, P::LazySet,
 
     if result
         return _witness_result_empty(witness, true, Z, P)
-    elseif !witness
+    elseif !W
         return false
     end
     # fall back to default algorithm for witness production
@@ -238,26 +236,26 @@ function _issubset_zonotope_in_polyhedron(Z::AbstractZonotope, P::LazySet,
 end
 
 # for documentation see
-# ⊆(X::LazySet, P::AbstractPolyhedron, witness::Bool=false)
-function _issubset_constraints_list(S::LazySet, P::LazySet, witness::Bool=false)
+# ⊆(X::LazySet, P::AbstractPolyhedron, witness::Val{W}=Val(false)) where {W}
+function _issubset_constraints_list(S::LazySet, P::LazySet, witness::Val{W}=Val(false)) where {W}
     @assert ispolyhedral(P) "this inclusion check requires a polyhedral set " *
                             "on the right-hand side"
 
     @inbounds for H in constraints_list(P)
         if !_leq(ρ(H.a, S), H.b)
-            return witness ? (false, σ(H.a, S)) : false
+            return W ? (false, σ(H.a, S)) : false
         end
     end
     return _witness_result_empty(witness, true, S, P)
 end
 
-@validate function issubset(S1::AbstractSingleton, S2::AbstractSingleton, witness::Bool=false)
+@validate function issubset(S1::AbstractSingleton, S2::AbstractSingleton, witness::Val=Val(false))
     s1 = center(S1)
     result = _isapprox(s1, center(S2))
     return _witness_result_empty(witness, result, S1, S2, s1)
 end
 
-@validate function issubset(S::AbstractSingleton, X::LazySet, witness::Bool=false)
+@validate function issubset(S::AbstractSingleton, X::LazySet, witness::Val=Val(false))
     return _issubset_singleton(S, X, witness)
 end
 
@@ -267,11 +265,12 @@ function _issubset_singleton(S, X, witness)
     return _witness_result_empty(witness, result, S, X, s)
 end
 
-@validate function issubset(B::Union{Ball2,Ballp}, S::AbstractSingleton, witness::Bool=false)
+@validate function issubset(B::Union{Ball2,Ballp}, S::AbstractSingleton,
+                            witness::Val{W}=Val(false)) where {W}
     result = isapproxzero(B.radius) && _isapprox(B.center, center(S))
     if result
         return _witness_result_empty(witness, true, B, S)
-    elseif !witness
+    elseif !W
         return false
     end
 
@@ -288,31 +287,31 @@ end
 """
 # Extended help
 
-    issubset(L::LineSegment, S::LazySet, witness::Bool=false)
+    issubset(L::LineSegment, S::LazySet, witness::Val=Val(false))
 
 ### Algorithm
 
 Since ``S`` is convex, ``L ⊆ S`` iff ``p ∈ S`` and ``q ∈ S``, where ``p, q`` are
 the end points of ``L``.
 """
-@validate function issubset(L::LineSegment, S::LazySet, witness::Bool=false)
+@validate function issubset(L::LineSegment, S::LazySet, witness::Val=Val(false))
     @assert isconvex(S) "this implementation requires a convex set"
 
     return _issubset_line_segment(L, S, witness)
 end
 
 # requires convexity of S
-function _issubset_line_segment(L, S, witness)
+function _issubset_line_segment(L, S, witness::Val{W}) where {W}
     p_in_S = L.p ∈ S
     result = p_in_S && L.q ∈ S
     if result
         return _witness_result_empty(witness, true, L, S)
     end
-    return witness ? (false, p_in_S ? L.q : L.p) : false
+    return W ? (false, p_in_S ? L.q : L.p) : false
 end
 
 """
-    issubset(X::Interval, U::UnionSet, [witness]::Bool=false)
+    issubset(X::Interval, U::UnionSet, [witness]::Val=Val(false))
 
 Check whether an interval is contained in the union of two convex sets.
 
@@ -335,10 +334,10 @@ Since these are equivalent to intervals, we convert to `Interval`s.
 Let ``U = Y ∪ Z `` where ``Y`` and ``Z`` are intervals and assume that the lower
 bound of ``Y`` is to the left of ``Z``.
 If the lower bound of ``X`` is to the left of ``Y``, we have a counterexample.
-Otherwise we compute the set difference ``W = X \\ Y`` and check whether
-``W ⊆ Z`` holds.
+Otherwise we compute the set difference ``D = X \\ Y`` and check whether
+``D ⊆ Z`` holds.
 """
-@validate function issubset(X::Interval, U::UnionSet, witness::Bool=false)
+@validate function issubset(X::Interval, U::UnionSet, witness::Val=Val(false))
     @assert isconvex(first(U)) && isconvex(second(U)) "this implementation requires a union of " *
                                                       "convex sets"
 
@@ -347,35 +346,33 @@ Otherwise we compute the set difference ``W = X \\ Y`` and check whether
 end
 
 @validate function issubset(X::Interval, U::UnionSet{N,<:Interval,<:Interval},
-                            witness::Bool=false) where {N}
+                            witness::Val=Val(false)) where {N}
     return _issubset_interval(X, first(U), second(U), witness)
 end
 
 function _issubset_interval(X::Interval{N}, Y::Interval, Z::Interval,
-                            witness) where {N}
+                            witness::Val{W}) where {N,W}
     if _min(Y) > _min(Z)
-        W = Z
-        Z = Y
-        Y = W
+        Y, Z = Z, Y
     end
     # a is on the left of b
     if _min(X) < _min(Y)
-        return witness ? (false, low(X)) : false
+        return W ? (false, low(X)) : false
     end
-    W = difference(X, Y)
-    if W ⊆ Z
+    D = difference(X, Y)
+    if D ⊆ Z
         return _witness_result_empty(witness, true, N)
-    elseif !witness
+    elseif !W
         return false
     end
 
     # compute witness
-    @assert W isa Interval "at this point the difference must be of type Interval"
-    w = _min(Z) > _min(W) ? [(_min(W) + _min(Z)) / 2] : high(W)
+    @assert D isa Interval "at this point the difference must be of type Interval"
+    w = _min(Z) > _min(D) ? [(_min(D) + _min(Z)) / 2] : high(D)
     return (false, w)
 end
 
-@validate function issubset(X::Interval, U::UnionSetArray, witness::Bool=false)
+@validate function issubset(X::Interval, U::UnionSetArray, witness::Val=Val(false))
     V = _get_interval_array_copy(U)
     return _issubset_interval!(X, V, witness)
 end
@@ -421,7 +418,7 @@ function _get_interval_array_copy(U::UnionSetArray{N,<:Interval}) where {N}
     return copy(array(U))
 end
 
-function _issubset_interval!(X::Interval{N}, intervals, witness) where {N}
+function _issubset_interval!(X::Interval{N}, intervals, witness::Val{W}) where {N,W}
     # sort intervals by lower bound
     sort!(intervals; lt=(x, y) -> low(x, 1) <= low(y, 1))
 
@@ -430,7 +427,7 @@ function _issubset_interval!(X::Interval{N}, intervals, witness) where {N}
         if low(Y, 1) > low(X, 1)
             # lowest point of x is not contained
             # witness is the point in the middle
-            return witness ? (false, [(low(X, 1) + low(Y, 1)) / 2]) : false
+            return W ? (false, [(low(X, 1) + low(Y, 1)) / 2]) : false
         end
         X = difference(X, Y)
         if isempty(X)
@@ -438,13 +435,13 @@ function _issubset_interval!(X::Interval{N}, intervals, witness) where {N}
         end
     end
 
-    return witness ? (false, center(X)) : false
+    return W ? (false, center(X)) : false
 end
 
 """
 # Extended help
 
-    issubset(X::LazySet{N}, U::UnionSetArray, witness::Bool=false;
+    issubset(X::LazySet{N}, U::UnionSetArray, witness::Val=Val(false);
       filter_redundant_sets::Bool=true) where {N}
 
 ### Input
@@ -465,14 +462,14 @@ sets in `U`.
 The `filter_redundant_sets` option controls whether sets in `U` that do not
 intersect with `X` should be ignored.
 """
-@validate function issubset(X::LazySet, U::UnionSetArray, witness::Bool=false;
+@validate function issubset(X::LazySet, U::UnionSetArray, witness::Val=Val(false);
                             filter_redundant_sets::Bool=true)
     return _issubset_unionsetarray(X, U, witness;
                                    filter_redundant_sets=filter_redundant_sets)
 end
 
-function _issubset_unionsetarray(X, U, witness::Bool=false;
-                                 filter_redundant_sets::Bool=true)
+function _issubset_unionsetarray(X, U, witness::Val{W}=Val(false);
+                                 filter_redundant_sets::Bool=true) where {W}
     # heuristics (necessary check): is X contained in any set in U?
     for rhs in U
         if X ⊆ rhs
@@ -524,8 +521,9 @@ function _issubset_unionsetarray(X, U, witness::Bool=false;
         end
         if idx == 0
             # Y does not intersect with `sets`, except at shared facets
-            if witness
+            if W
                 # w = an_element(Y)  # does not work because w may be on shared facet
+                # TODO witness type cannot be inferred because the queue has abstract set types
                 w = _an_element_interior(Y)
                 return (false, w)
             else
@@ -563,57 +561,57 @@ function _isflat_sufficient(H::AbstractHyperrectangle)
     return isflat(H)
 end
 
-@validate function issubset(∅::EmptySet, X::LazySet, witness::Bool=false)
+@validate function issubset(∅::EmptySet, X::LazySet, witness::Val=Val(false))
     return _issubset_emptyset(∅, X, witness)
 end
 
 """
 # Extended help
 
-    issubset(X::LazySet, ∅::EmptySet, [witness]::Bool=false)
+    issubset(X::LazySet, ∅::EmptySet, [witness]::Val=Val(false))
 
 ### Algorithm
 
 We rely on `isempty(X)` for the emptiness check and on `an_element(X)` for
 witness production.
 """
-@validate function issubset(X::LazySet, ∅::EmptySet, witness::Bool=false)
+@validate function issubset(X::LazySet, ∅::EmptySet, witness::Val=Val(false))
     return _issubset_emptyset2(X, ∅, witness)
 end
 
 """
 # Extended help
 
-    issubset(U::UnionSet, X::LazySet, [witness]::Bool=false)
+    issubset(U::UnionSet, X::LazySet, [witness]::Val=Val(false))
 
 ### Notes
 
 This implementation assumes that the sets in the union `U` are convex.
 """
-@validate function issubset(U::UnionSet, X::LazySet, witness::Bool=false)
+@validate function issubset(U::UnionSet, X::LazySet, witness::Val=Val(false))
     return _issubset_union_in_set(U, X, witness)
 end
 
 """
 # Extended help
 
-    issubset(U::UnionSetArray, X::LazySet, [witness]::Bool=false)
+    issubset(U::UnionSetArray, X::LazySet, [witness]::Val=Val(false))
 
 ### Notes
 
 This implementation assumes that the sets in the union `U` are convex.
 """
-@validate function issubset(U::UnionSetArray, X::LazySet, witness::Bool=false)
+@validate function issubset(U::UnionSetArray, X::LazySet, witness::Val=Val(false))
     return _issubset_union_in_set(U, X, witness)
 end
 
 # check for each set in `sets` that they are included in X
 function _issubset_union_in_set(cup::Union{UnionSet,UnionSetArray}, X::LazySet{N},
-                                witness::Bool=false) where {N}
+                                witness::Val{W}=Val(false)) where {N,W}
     result = true
     v = N[]
     for Y in cup
-        if witness
+        if W
             result, v = ⊆(Y, X, witness)
         else
             result = ⊆(Y, X, witness)
@@ -628,24 +626,24 @@ end
 """
 # Extended help
 
-    issubset(U::Universe, X::LazySet, [witness]::Bool=false)
+    issubset(U::Universe, X::LazySet, [witness]::Val=Val(false))
 
 ### Algorithm
 
 We fall back to `isuniversal(X)`.
 """
-@validate function issubset(U::Universe, X::LazySet, witness::Bool=false)
+@validate function issubset(U::Universe, X::LazySet, witness::Val=Val(false))
     return _issubset_universe(U, X, witness)
 end
 
-@validate function issubset(X::LazySet, U::Universe, witness::Bool=false)
+@validate function issubset(X::LazySet, U::Universe, witness::Val=Val(false))
     return _issubset_universe2(X, U, witness)
 end
 
 """
 # Extended help
 
-    issubset(X::LazySet, C::Complement, [witness]::Bool=false)
+    issubset(X::LazySet, C::Complement, [witness]::Val=Val(false))
 
 ### Algorithm
 
@@ -655,15 +653,15 @@ We fall back to `isdisjoint(X, C.X)`, which can be justified as follows.
     X ⊆ Y^C ⟺ X ∩ Y = ∅
 ```
 """
-@validate function issubset(X::LazySet, C::Complement, witness::Bool=false)
+@validate function issubset(X::LazySet, C::Complement, witness::Val=Val(false))
     return isdisjoint(X, C.X, witness)
 end
 
 """
 # Extended help
 
-    issubset(X::CartesianProduct, Y::CartesianProduct, [witness]::Bool=false;
-      check_block_equality::Bool=true)
+    issubset(X::CartesianProduct, Y::CartesianProduct, [witness]::Val{W}=Val(false);
+      check_block_equality::Bool=true) where {W}
 
 ### Input
 
@@ -686,8 +684,8 @@ For witness production, we obtain a witness in one of the blocks.
 We then construct a high-dimensional witness by obtaining any point in the other
 blocks (using `an_element`) and concatenating these (lower-dimensional) points.
 """
-@validate function issubset(X::CartesianProduct, Y::CartesianProduct, witness::Bool=false;
-                            check_block_equality::Bool=true)
+@validate function issubset(X::CartesianProduct, Y::CartesianProduct, witness::Val{W}=Val(false);
+                            check_block_equality::Bool=true) where {W}
     n1 = dim(first(X))
     n2 = dim(second(X))
     if check_block_equality && (n1 != dim(first(Y)) || n2 != dim(second(Y)))
@@ -696,9 +694,9 @@ blocks (using `an_element`) and concatenating these (lower-dimensional) points.
 
     # check first block
     result = ⊆(first(X), first(Y), witness)
-    if !witness && !result
+    if !W && !result
         return false
-    elseif witness && !result[1]
+    elseif W && !result[1]
         # construct a witness
         w = vcat(result[2], an_element(second(X)))
         return (false, w)
@@ -706,9 +704,9 @@ blocks (using `an_element`) and concatenating these (lower-dimensional) points.
 
     # check second block
     result = ⊆(second(X), second(Y), witness)
-    if !witness && !result
+    if !W && !result
         return false
-    elseif witness && !result[1]
+    elseif W && !result[1]
         # construct a witness
         w = vcat(an_element(first(X)), result[2])
         return (false, w)
@@ -719,8 +717,8 @@ end
 """
 # Extended help
 
-    issubset(X::CartesianProductArray, Y::CartesianProductArray, [witness]::Bool=false;
-      check_block_equality::Bool=true)
+    issubset(X::CartesianProductArray, Y::CartesianProductArray, [witness]::Val{W}=Val(false);
+      check_block_equality::Bool=true) where {W}
 
 ### Input
 
@@ -744,19 +742,20 @@ We then construct a high-dimensional witness by obtaining any point in the other
 blocks (using `an_element`) and concatenating these (lower-dimensional) points.
 """
 @validate function issubset(X::CartesianProductArray, Y::CartesianProductArray,
-                            witness::Bool=false; check_block_equality::Bool=true)
+                            witness::Val{W}=Val(false); check_block_equality::Bool=true) where {W}
     aX = array(X)
     aY = array(Y)
     if check_block_equality && !same_block_structure(aX, aY)
+        # TODO not type-stable: witness type may not be `Vector{N}` as below (e.g., `SparseVector`)
         return _issubset_constraints_list(X, Y, witness)
     end
 
     N = promote_type(eltype(X), eltype(Y))
     for i in eachindex(aX)
         result = ⊆(aX[i], aY[i], witness)
-        if !witness && !result
+        if !W && !result
             return false
-        elseif witness && !result[1]
+        elseif W && !result[1]
             # construct a witness
             w = Vector{N}(undef, dim(X))
             k = 1
@@ -775,13 +774,15 @@ end
 """
 # Extended help
 
-    issubset(Z::AbstractZonotope, H::AbstractHyperrectangle, [witness]::Bool=false)
+    issubset(Z::AbstractZonotope, H::AbstractHyperrectangle,
+             [witness]::Val{W}=Val(false)) where {W}
 
 ### Algorithm
 
 The algorithm is based on [MitchellBB19; Lemma 3.1](@citet).
 """
-@validate function issubset(Z::AbstractZonotope, H::AbstractHyperrectangle, witness::Bool=false)
+@validate function issubset(Z::AbstractZonotope, H::AbstractHyperrectangle,
+                            witness::Val{W}=Val(false)) where {W}
     # TODO is this implementation really more efficient than `_issubset_in_hyperrectangle`?
     #      if yes, part of the code could still be shared
     c = center(Z)
@@ -796,14 +797,14 @@ The algorithm is based on [MitchellBB19; Lemma 3.1](@citet).
         ubound = c[i] + aux
         lbound = c[i] - aux
         if !_leq(ubound, high(H, i))
-            if witness
+            if W
                 # outside in positive direction
                 w = σ(SingleEntryVector(i, n, one(N)), Z)
                 return (false, w)
             end
             return false
         elseif !_geq(lbound, low(H, i))
-            if witness
+            if W
                 # outside in negative direction
                 w = σ(SingleEntryVector(i, n, -one(N)), Z)
                 return (false, w)
@@ -840,57 +841,57 @@ end
 # disambiguation #
 # ============== #
 
-@validate function issubset(P::AbstractPolytope, H::AbstractHyperrectangle, witness::Bool=false)
+@validate function issubset(P::AbstractPolytope, H::AbstractHyperrectangle, witness::Val=Val(false))
     return _issubset_in_hyperrectangle(P, H, witness)
 end
 
 for T in (:AbstractPolytope, :AbstractHyperrectangle, :LineSegment)
-    @eval @validate function issubset(X::($T), P::AbstractPolyhedron, witness::Bool=false)
+    @eval @validate function issubset(X::($T), P::AbstractPolyhedron, witness::Val=Val(false))
         return _issubset_constraints_list(X, P, witness)
     end
 end
 
 for T in (:AbstractHyperrectangle, :AbstractPolyhedron, :UnionSetArray, :Complement)
-    @eval @validate function issubset(X::AbstractSingleton, Y::($T), witness::Bool=false)
+    @eval @validate function issubset(X::AbstractSingleton, Y::($T), witness::Val=Val(false))
         return _issubset_singleton(X, Y, witness)
     end
 end
 
-@validate function issubset(L::LineSegment, H::AbstractHyperrectangle, witness::Bool=false)
+@validate function issubset(L::LineSegment, H::AbstractHyperrectangle, witness::Val=Val(false))
     return _issubset_line_segment(L, H, witness)
 end
 
 @validate function issubset(X::Interval, U::UnionSetArray{N,<:AbstractHyperrectangle},
-                            witness::Bool=false) where {N}
+                            witness::Val=Val(false)) where {N}
     V = _get_interval_array_copy(U)
     return _issubset_interval!(X, V, witness)
 end
 
-@validate function issubset(X::LineSegment, U::UnionSetArray, witness::Bool=false)
+@validate function issubset(X::LineSegment, U::UnionSetArray, witness::Val=Val(false))
     return _issubset_unionsetarray(X, U, witness)
 end
 
 # with additional kwarg
-@validate function issubset(X::AbstractPolytope, U::UnionSetArray, witness::Bool=false;
+@validate function issubset(X::AbstractPolytope, U::UnionSetArray, witness::Val=Val(false);
                             algorithm=nothing)
     return _issubset_unionsetarray(X, U, witness)
 end
 
 for T in (:AbstractPolyhedron, :AbstractHyperrectangle, :Complement, :UnionSet, :UnionSetArray)
-    @eval @validate function issubset(∅::EmptySet, X::($T), witness::Bool=false)
+    @eval @validate function issubset(∅::EmptySet, X::($T), witness::Val=Val(false))
         return _issubset_emptyset(∅, X, witness)
     end
 end
 
 for T in (:AbstractPolytope, :UnionSet, :UnionSetArray, :AbstractSingleton, :LineSegment)
-    @eval @validate function issubset(X::($T), ∅::EmptySet, witness::Bool=false)
+    @eval @validate function issubset(X::($T), ∅::EmptySet, witness::Val=Val(false))
         return _issubset_emptyset2(X, ∅, witness)
     end
 end
 
 for TU in (:UnionSet, :UnionSetArray)
     for T in (:AbstractHyperrectangle, :AbstractPolyhedron, :UnionSet, :UnionSetArray)
-        @eval @validate function issubset(U::($TU), X::($T), witness::Bool=false)
+        @eval @validate function issubset(U::($TU), X::($T), witness::Val=Val(false))
             return _issubset_union_in_set(U, X, witness)
         end
     end
@@ -898,20 +899,20 @@ end
 
 for T in (:AbstractPolyhedron, :AbstractPolytope, :AbstractHyperrectangle,
           :AbstractSingleton, :EmptySet, :UnionSetArray, :Complement)
-    @eval @validate function issubset(U::Universe, X::($T), witness::Bool=false)
+    @eval @validate function issubset(U::Universe, X::($T), witness::Val=Val(false))
         return _issubset_universe(U, X, witness)
     end
 end
 
 for T in (:AbstractPolytope, :AbstractZonotope, :AbstractHyperrectangle,
           :AbstractSingleton, :LineSegment, :EmptySet, :UnionSet, :UnionSetArray)
-    @eval @validate function issubset(X::($T), U::Universe, witness::Bool=false)
+    @eval @validate function issubset(X::($T), U::Universe, witness::Val=Val(false))
         return _issubset_universe2(X, U, witness)
     end
 end
 
 for T in (:AbstractPolytope, :LineSegment, :UnionSet, :UnionSetArray)
-    @eval @validate function issubset(X::($T), C::Complement, witness::Bool=false)
+    @eval @validate function issubset(X::($T), C::Complement, witness::Val=Val(false))
         return isdisjoint(X, C.X, witness)
     end
 end

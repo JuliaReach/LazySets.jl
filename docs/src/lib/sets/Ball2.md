@@ -125,13 +125,13 @@ isdisjoint(::Ball2, ::Ball2, ::Val{W}=Val(false)) where {W}
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
-issubset(::LazySet, ::LazySet, ::Bool=false)
+issubset(::LazySet, ::LazySet, ::Union{Val,Bool}=Val(false))
 ```
 ```@meta
 CurrentModule = LazySets.Ball2Module
 ```
 ```@docs
-issubset(::Ball2, ::Ball2, ::Bool=false)
+issubset(::Ball2, ::Ball2, ::Val{W}=Val(false)) where {W}
 ```
 
 ```@meta

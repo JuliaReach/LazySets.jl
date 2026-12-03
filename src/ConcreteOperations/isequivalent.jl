@@ -59,7 +59,7 @@ end
 end
 
 @validate_commutative function isequivalent(∅::EmptySet, X::LazySet, witness::Bool=false)
-    return _issubset_emptyset2(X, ∅, witness)
+    return _issubset_emptyset2(X, ∅, Val(witness))  # TODO pass `witness` once `isequivalent` takes a `Val`
 end
 
 @validate_commutative function isequivalent(U::Universe, X::LazySet, witness::Bool=false)

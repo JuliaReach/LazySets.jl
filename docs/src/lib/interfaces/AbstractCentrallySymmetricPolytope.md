@@ -117,7 +117,7 @@ Inherited from [`AbstractPolytope`](@ref):
 * [`isbounded`](@ref isbounded(::AbstractPolytope))
 * [`isboundedtype`](@ref isboundedtype(::Type{AbstractPolytope}))
 * [`volume`](@ref volume(::AbstractPolytope))
-* [`issubset`](@ref issubset(::AbstractPolytope, ::LazySet, ::Bool=false))
+* [`issubset`](@ref issubset(::AbstractPolytope, ::LazySet, ::Val=Val(false)))
 * [`minkowski_sum`](@ref minkowski_sum(::AbstractPolytope, ::AbstractPolytope))
 
 ## Implementations

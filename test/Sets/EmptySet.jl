@@ -432,22 +432,20 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # issubset
     @test_throws DimensionMismatch E ⊆ E3
-    @test_broken @inferred ⊆(E, E, true)  # TODO make this type-stable (witness)
+    @inferred ((Y, Z) -> ⊆(Y, Z, true))(E, E)  # `Bool` witness flag works and is type-stable
+    @inferred ⊆(E, E, Val(true))
     for X in (E, B, Pnc)
         @test @inferred E ⊆ X
-        res, w = ⊆(E, X, true)
+        res, w = @inferred ⊆(E, X, Val(true))
         @test res && w isa Vector{N} && isempty(w)
     end
     for X in (B, Pnc)
         @test @inferred X ⊈ E
-        res, w = ⊆(X, E, true)
+        res, w = @inferred ⊆(X, E, Val(true))
         @test !res && w isa Vector{N} && w ∈ X && w ∉ E
     end
-    @static if VERSION >= v"1.12"
-        @test_broken @inferred Pe ⊆ E  # TODO make this type-stable (witness)
-    end
-    @test Pe ⊆ E
-    res, w = ⊆(Pe, E, true)
+    @test @inferred Pe ⊆ E
+    res, w = @inferred ⊆(Pe, E, Val(true))
     @test res && w isa Vector{N} && isempty(w)
 
     # linear_combination

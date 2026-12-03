@@ -72,7 +72,7 @@ issubset(::LazySet, ::LazySet)
 CurrentModule = LazySets
 ```
 ```@docs
-issubset(::AbstractPolytope, ::LazySet, ::Bool=false)
+issubset(::AbstractPolytope, ::LazySet, ::Val=Val(false))
 ```
 
 ```@meta

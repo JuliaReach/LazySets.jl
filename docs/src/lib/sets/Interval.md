@@ -170,7 +170,7 @@ Undocumented implementations:
 * [`isapprox`](@ref isapprox(::LazySet, ::LazySet))
 * [`isequivalent`](@ref isequivalent(::LazySet, ::LazySet))
 * [`⊂`](@ref ⊂(::LazySet, ::LazySet))
-* [`issubset`](@ref issubset(::LazySet, ::LazySet, ::Bool=false))
+* [`issubset`](@ref issubset(::LazySet, ::LazySet, ::Union{Val,Bool}=Val(false)))
 * [`minkowski_sum`](@ref minkowski_sum(::LazySet, ::LazySet))
 
 ```@meta

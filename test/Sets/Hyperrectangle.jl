@@ -687,8 +687,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # isequivalent
     @test_throws DimensionMismatch isequivalent(H, H3)
-    @test_broken @inferred isequivalent(H, H)  # TODO make this type-stable (witness)
-    @test isequivalent(H, H)
+    @test @inferred isequivalent(H, H)
     @test !isequivalent(H, Hyperrectangle(N[1, 2], N[1, 1]))
     @test isequivalent(H, P) && isequivalent(P, H)
 
@@ -713,10 +712,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # issubset
     @test_throws DimensionMismatch H ⊆ H3
     for X in (H, P, Hyperrectangle(N[1, -1], N[2, 3]))
-        @test_broken @inferred H ⊆ X  # TODO make this type-stable (witness)
-        @test H ⊆ X
-        @test_broken @inferred ⊆(H, X, true)  # TODO make this type-stable (witness)
-        res, w = ⊆(H, X, true)
+        @test @inferred H ⊆ X
+        @inferred ((Y, Z) -> ⊆(Y, Z, true))(H, X)  # `Bool` witness flag works and is type-stable
+        res, w = @inferred ⊆(H, X, Val(true))
         @test res && w isa Vector{N} && w == N[]
     end
     H2 = Hyperrectangle(N[3, 0], N[1, 1])

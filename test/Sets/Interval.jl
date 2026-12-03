@@ -551,8 +551,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch isequivalent(S2, X)
     @test @inferred isequivalent(X, X)
     @test !(@inferred isequivalent(X, Interval(N(1), N(2))))
-    @test_broken @inferred isequivalent(X, B)  # TODO make this type-stable (witness)
-    @test isequivalent(X, B) && isequivalent(B, X)
+    @test (@inferred isequivalent(X, B)) && @inferred isequivalent(B, X)
 
     # isstrictsubset
     @test_throws DimensionMismatch X ⊂ S2
@@ -578,10 +577,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch X ⊆ S2
     @test_throws DimensionMismatch S2 ⊆ X
     for Y in (X, B)
-        @test_broken @inferred X ⊆ Y  # TODO make this type-stable (witness)
-        @test X ⊆ Y
-        @test_broken @inferred ⊆(X, Y, true)  # TODO make this type-stable (witness)
-        res, w = ⊆(X, Y, true)
+        @test @inferred X ⊆ Y
+        @inferred ((Y, Z) -> ⊆(Y, Z, true))(X, Y)  # `Bool` witness flag works and is type-stable
+        res, w = @inferred ⊆(X, Y, Val(true))
         @test res && w isa Vector{N} && w == N[]
     end
     for Y in (Interval(N(0), N(1)), Interval(N(1), N(3)))
