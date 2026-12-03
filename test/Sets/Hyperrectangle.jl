@@ -688,11 +688,15 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # isequivalent
     @test_throws DimensionMismatch isequivalent(H, H3)
     @test @inferred isequivalent(H, H)
-    @test !isequivalent(H, Hyperrectangle(N[1, 2], N[1, 1]))
+    H2 = Hyperrectangle(N[1, 2], N[1, 1])
+    @test !isequivalent(H, H2)
     @test isequivalent(H, P) && isequivalent(P, H)
     res, w = @inferred isequivalent(H, P, Val(true))
     @test res && w isa Vector{N} && isempty(w)
-    @test_throws ArgumentError isequivalent(H, Hyperrectangle(N[1, 2], N[1, 1]), Val(true))  # TODO implement witness
+    for (X, Y) in ((H, H2), (H2, H))
+        res, w = isequivalent(X, Y, Val(true))
+        @test !res && w isa Vector{N} && (w ∈ X) != (w ∈ Y)
+    end
 
     # isstrictsubset
     @test_throws DimensionMismatch H ⊂ H3
@@ -702,7 +706,6 @@ for N in @tN([Float64, Float32, Rational{Int}])
         res, w = @inferred ⊂(X, H, Val(true))
         @test !res && w isa Vector{N} && isempty(w)
     end
-    H2 = Hyperrectangle(N[1, 2], N[1, 1])
     @test !(H2 ⊂ H)
     res, w = ⊂(H2, H, true)
     @test !res && w isa Vector{N} && w ∈ H2 && w ∉ H
