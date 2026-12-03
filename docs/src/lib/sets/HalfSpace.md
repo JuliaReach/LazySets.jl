@@ -57,13 +57,13 @@ isfeasible(::AbstractVector{<:HalfSpace}, ::Bool=false)
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
-isuniversal(::LazySet, ::Bool=false)
+isuniversal(::LazySet, ::Union{Val,Bool}=Val(false))
 ```
 ```@meta
 CurrentModule = LazySets.HalfSpaceModule
 ```
 ```@docs
-isuniversal(::HalfSpace, ::Bool=false)
+isuniversal(::HalfSpace, ::Val{W}=Val(false)) where {W}
 normalize(::HalfSpace{N}, p::Real=N(2)) where {N}
 ```
 ```@meta

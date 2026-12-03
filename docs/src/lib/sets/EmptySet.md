@@ -70,7 +70,7 @@ CurrentModule = LazySets.API
 * [`isboundedtype`](@ref isboundedtype(::Type{LazySet}))
 * [`isempty`](@ref isempty(::LazySet))
 * [`isoperationtype`](@ref isoperationtype(::Type{LazySet}))
-* [`isuniversal`](@ref isuniversal(::LazySet, ::Bool=false))
+* [`isuniversal`](@ref isuniversal(::LazySet, ::Union{Val,Bool}=Val(false)))
 * [`low`](@ref low(::LazySet))
 * [`low`](@ref low(::LazySet, ::Int))
 * [`norm`](@ref norm(::LazySet, ::Real=Inf))

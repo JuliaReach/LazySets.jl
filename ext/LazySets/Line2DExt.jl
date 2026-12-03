@@ -19,19 +19,14 @@ end
 """
 # Extended help
 
-    isuniversal(L::Line2D, [witness]::Bool=false)
+    isuniversal(L::Line2D, [witness]::Val{W}=Val(false)) where {W}
 
 ### Algorithm
 
 Witness production falls back to `isuniversal(::Hyperplane)`.
 """
-function isuniversal(L::Line2D, witness::Bool=false)
-    if witness
-        v = _non_element_halfspace(L.a, L.b)
-        return (false, v)
-    else
-        return false
-    end
+function isuniversal(L::Line2D, ::Val{W}=Val(false)) where {W}
+    return W ? (false, _non_element_halfspace(L.a, L.b)) : false
 end
 
 function _linear_map_hrep_helper(M::AbstractMatrix{N}, P::Line2D{N},

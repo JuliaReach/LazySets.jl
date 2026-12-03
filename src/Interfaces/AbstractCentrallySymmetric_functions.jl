@@ -33,15 +33,15 @@ for T in Base.uniontypes(ACS)  # NOTE: this is an internal function
         """
         # Extended help
 
-            isuniversal(S::$($T), [witness]::Bool=false)
+            isuniversal(S::$($T), [witness]::Val{W}=Val(false)) where {W}
 
         ### Algorithm
 
         A witness is obtained by computing the support vector in direction
         `d = [1, 0, …, 0]` and adding `d` on top.
         """
-        function isuniversal(S::$T, witness::Bool=false)
-            if witness
+        function isuniversal(S::$T, ::Val{W}=Val(false)) where {W}
+            if W
                 N = eltype(S)
                 d = SingleEntryVector{N}(1, dim(S))
                 w = σ(d, S) + d

@@ -58,21 +58,21 @@ end
 """
 # Extended help
 
-    isuniversal(P::AbstractPolytope, [witness]::Bool=false)
+    isuniversal(P::AbstractPolytope, [witness]::Val{W}=Val(false)) where {W}
 
 ### Algorithm
 
 A witness is produced using `isuniversal(H)` where `H` is the first linear
 constraint of `P`.
 """
-function isuniversal(P::AbstractPolytope, witness::Bool=false)
-    if witness
+function isuniversal(P::AbstractPolytope, witness::Val{W}=Val(false)) where {W}
+    if W
         constraints = constraints_list(P)
         if isempty(constraints)
             # special case for polytopes without constraints
             throw(ArgumentError("illegal polytope without constraints"))
         end
-        return isuniversal(constraints[1], true)
+        return isuniversal(constraints[1], witness)
     else
         return false
     end
