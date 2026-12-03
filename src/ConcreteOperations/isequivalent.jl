@@ -1,7 +1,11 @@
 """
 # Extended help
 
-    isequivalent(X::LazySet, Y::LazySet)
+    isequivalent(X::LazySet, Y::LazySet, [witness]::Val{W}=Val(false)) where {W}
+
+### Notes
+
+Witness production is not supported yet.
 
 ### Algorithm
 
@@ -23,52 +27,74 @@ julia> isequivalent(X, Y)
 true
 ```
 """
-@validate function isequivalent(X::LazySet, Y::LazySet)
+@validate function isequivalent(X::LazySet, Y::LazySet, witness::Val{W}=Val(false)) where {W}
     if X ≈ Y
-        return true
+        return _witness_result_empty(witness, true, X, Y)
     end
     if isempty(X)
-        return isempty(Y)
+        result = isempty(Y)
     elseif isempty(Y)
-        return false
+        result = false
+    else
+        result = _isequivalent_inclusion(X, Y)
     end
-    return _isequivalent_inclusion(X, Y)
+    if W && !result
+        throw(ArgumentError("witness production is not supported yet"))  # TODO implement witness
+    end
+    return _witness_result_empty(witness, result, X, Y)
 end
 
 function _isequivalent_inclusion(X::LazySet, Y::LazySet)
     return X ⊆ Y && Y ⊆ X
 end
 
-@validate_commutative function isequivalent(S::AbstractSingleton, Z::AbstractZonotope)
-    return _isapprox(center(Z), center(S)) && all(isapproxzero, genmat(Z))
+@validate_commutative function isequivalent(S::AbstractSingleton, Z::AbstractZonotope,
+                                            witness::Val{W}=Val(false)) where {W}
+    result = _isapprox(center(Z), center(S)) && all(isapproxzero, genmat(Z))
+    if W && !result
+        throw(ArgumentError("witness production is not supported yet"))  # TODO implement witness
+    end
+    return _witness_result_empty(witness, result, S, Z)
 end
 
-@validate_commutative function isequivalent(S::AbstractSingleton, H::AbstractHyperrectangle)
+@validate_commutative function isequivalent(S::AbstractSingleton, H::AbstractHyperrectangle,
+                                            witness::Val{W}=Val(false)) where {W}
     @assert dim(S) == dim(H) "incompatible dimensions"
 
+    result = true
     @inbounds for i in 1:dim(S)
         if !(_isapprox(center(H, i), center(S, i)) && isapproxzero(radius_hyperrectangle(H, i)))
-            return false
+            result = false
+            break
         end
     end
-    return true
+    if W && !result
+        throw(ArgumentError("witness production is not supported yet"))  # TODO implement witness
+    end
+    return _witness_result_empty(witness, result, S, H)
 end
 
-@validate function isequivalent(S1::AbstractSingleton, S2::AbstractSingleton)
-    return _isapprox(center(S1), center(S2))
+@validate function isequivalent(S1::AbstractSingleton, S2::AbstractSingleton,
+                                witness::Val{W}=Val(false)) where {W}
+    result = _isapprox(center(S1), center(S2))
+    if W && !result
+        throw(ArgumentError("witness production is not supported yet"))  # TODO implement witness
+    end
+    return _witness_result_empty(witness, result, S1, S2)
 end
 
-@validate_commutative function isequivalent(∅::EmptySet, X::LazySet, witness::Bool=false)
-    return _issubset_emptyset2(X, ∅, Val(witness))  # TODO pass `witness` once `isequivalent` takes a `Val`
+@validate_commutative function isequivalent(∅::EmptySet, X::LazySet, witness::Val=Val(false))
+    return _issubset_emptyset2(X, ∅, witness)
 end
 
-@validate_commutative function isequivalent(U::Universe, X::LazySet, witness::Bool=false)
+@validate_commutative function isequivalent(U::Universe, X::LazySet, witness::Val=Val(false))
     return isuniversal(X, witness)
 end
 
 # disambiguation
-@validate_commutative function isequivalent(U::Universe, ∅::EmptySet, witness::Bool=false)
-    if witness
+@validate_commutative function isequivalent(U::Universe, ∅::EmptySet,
+                                            witness::Val{W}=Val(false)) where {W}
+    if W
         return (false, an_element(U))
     end
     return false

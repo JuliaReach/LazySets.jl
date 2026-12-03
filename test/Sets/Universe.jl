@@ -411,15 +411,13 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # isequivalent
     @test_throws DimensionMismatch isequivalent(U, U3)
     @test @inferred isequivalent(U, U)
-    @test_broken @inferred isequivalent(U, U, true)  # TODO make this type-stable (witness)
-    res, w = isequivalent(U, U, true)
+    @inferred ((Y, Z) -> isequivalent(Y, Z, true))(U, U)  # `Bool` witness flag works and is type-stable
+    res, w = @inferred isequivalent(U, U, Val(true))
     @test res && w isa Vector{N} && isempty(w)
-    @test_broken @inferred isequivalent(U, B)  # TODO make this type-stable (witness)
-    @test_broken @inferred isequivalent(B, U)  # TODO make this type-stable (witness)
-    @test !isequivalent(U, B) && !isequivalent(B, U)
+    @test !(@inferred isequivalent(U, B)) && !(@inferred isequivalent(B, U))
     for (X, Y) in ((U, B), (B, U))
-        @test_broken @inferred isequivalent(X, Y, true)  # TODO make this type-stable (witness)
-        res, w = isequivalent(X, Y, true)
+        @inferred ((Y, Z) -> isequivalent(Y, Z, true))(X, Y)  # `Bool` witness flag works and is type-stable
+        res, w = @inferred isequivalent(X, Y, Val(true))
         @test !res && w isa Vector{N} && w ∈ U && w ∉ B
     end
 
