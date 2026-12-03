@@ -144,8 +144,14 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # isempty
     @test !(@inferred isempty(H))
-    @test_broken !(@inferred isempty(H, true))  # TODO make this type-stable (witness)
-    res, w = isempty(H, true)
+    if N == Float64
+        @inferred (Y -> isempty(Y, true))(H)  # `Bool` witness flag works and is type-stable
+        res, w = @inferred isempty(H, Val(true))
+    else
+        # TODO the LP witness of `isfeasible` is a `Vector{Float64}`
+        @test_broken (@inferred isempty(H, Val(true)); true)
+        res, w = isempty(H, Val(true))
+    end
     @test !res && w isa Vector{N} && w ∈ H
 
     # isfeasible

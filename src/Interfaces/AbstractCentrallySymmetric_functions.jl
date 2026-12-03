@@ -7,8 +7,8 @@ const ACS = Union{AbstractCentrallySymmetric,AbstractCentrallySymmetricPolytope}
     return length(center(S))
 end
 
-function isempty(X::ACS, witness::Bool=false)
-    return witness ? (false, an_element(X)) : false
+function isempty(X::ACS, ::Val{W}=Val(false)) where {W}
+    return W ? (false, an_element(X)) : false
 end
 
 @validate function center(S::ACS, i::Int)

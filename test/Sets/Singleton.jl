@@ -143,8 +143,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # isempty
     @test !(@inferred isempty(S))
-    @test_broken @inferred isempty(S, true)  # TODO make this type-stable (witness)
-    res, w = isempty(S, true)
+    @inferred (Y -> isempty(Y, true))(S)  # `Bool` witness flag works and is type-stable
+    res, w = @inferred isempty(S, Val(true))
     @test !res && w isa Vector{N} && w ∈ S
 
     # isflat

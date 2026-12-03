@@ -1,6 +1,3 @@
-function isempty(U::Universe, witness::Bool=false)
-    if witness
-        return (false, an_element(U))
-    end
-    return false
+function isempty(U::Universe, ::Val{W}=Val(false)) where {W}
+    return W ? (false, an_element(U)) : false
 end

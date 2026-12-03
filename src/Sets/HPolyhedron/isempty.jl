@@ -3,12 +3,12 @@
 #
 # the method also treats a corner case for problems with Rationals in LP solver
 function isempty(P::HPoly,
-                 witness::Bool=false;
+                 witness::Val{W}=Val(false);
                  use_polyhedra_interface::Bool=false,
                  solver=nothing,
-                 backend=nothing)
+                 backend=nothing) where {W}
     if length(constraints_list(P)) < 2
-        return witness ? (false, an_element(P)) : false
+        return W ? (false, an_element(P)) : false
     end
     return _isempty_polyhedron(P, witness;
                                use_polyhedra_interface=use_polyhedra_interface,
