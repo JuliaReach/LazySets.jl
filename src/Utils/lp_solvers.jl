@@ -47,8 +47,8 @@ function default_lp_solver_polyhedra(N; kwargs...)
 end
 
 """
-    isfeasible(A::AbstractMatrix, b::AbstractVector, [witness]::Bool=false;
-               [solver]=nothing)
+    isfeasible(A::AbstractMatrix, b::AbstractVector,
+               [witness]::Union{Val,Bool}=Val(false); [solver]=nothing)
 
 Check for feasibility of linear constraints given in matrix-vector form.
 
@@ -56,22 +56,29 @@ Check for feasibility of linear constraints given in matrix-vector form.
 
 - `A`       -- constraints matrix
 - `b`       -- constraints vector
-- `witness` -- (optional; default: `false`) flag for witness production
+- `witness` -- (optional; default: `Val(false)`) flag for witness production
+               (`Val(true)` or `true`)
 - `solver`  -- (optional; default: `nothing`) LP solver
 
 ### Output
 
-If `witness` is `false`, the result is a `Bool`.
+If the `witness` option is deactivated, the result is a `Bool`.
 
-If `witness` is `true`, the result is a pair `(res, w)` where `res` is a `Bool`
-and `w` is a witness point/vector.
+If the `witness` option is activated, the result is a pair `(res, w)` where
+`res` is a `Bool` and `w` is a witness point/vector.
+
+### Notes
+
+The output type depends on the `witness` option. Hence, for type stability, pass
+`witness` as a `Val`. A `Bool` is only type-stable if it is a constant that the
+compiler can propagate (e.g., a literal `true`).
 
 ### Algorithm
 
 This implementation solves the corresponding feasibility linear program.
 """
-function isfeasible(A::AbstractMatrix, b::AbstractVector, witness::Bool=false;
-                    solver=nothing)
+function isfeasible(A::AbstractMatrix, b::AbstractVector, witness::Val{W}=Val(false);
+                    solver=nothing) where {W}
     N = promote_type(eltype(A), eltype(b))
     # feasibility LP
     lbounds, ubounds = -Inf, Inf
@@ -83,9 +90,14 @@ function isfeasible(A::AbstractMatrix, b::AbstractVector, witness::Bool=false;
     lp = linprog(obj, A, sense, b, lbounds, ubounds, solver)
     if is_lp_optimal(lp.status)
         # TODO: witness should have element type N (type stability; e.g., for N = Float32)
-        return witness ? (true, lp.sol) : true
+        return W ? (true, lp.sol) : true
     elseif is_lp_infeasible(lp.status)
         return _witness_result_empty(witness, false, N)
     end
     return throw(ArgumentError("unexpected LP solver status: $(lp.status)"))
+end
+
+# convenience method with `Bool` witness flag (converted to `Val` for type-stability)
+@inline function isfeasible(A::AbstractMatrix, b::AbstractVector, witness::Bool; kwargs...)
+    return isfeasible(A, b, Val(witness); kwargs...)
 end
