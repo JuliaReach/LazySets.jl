@@ -319,11 +319,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws ArgumentError is_interior_point(v1, H; ε=N(0))
     @test_throws ArgumentError is_interior_point(v1, H; p=N(1 // 2))
     if N <: AbstractFloat
-        @test_broken @inferred is_interior_point(v1, H)  # TODO specialize or make this type-stable (witness)
-        @test is_interior_point(v1, H)
-        @test_broken !(@inferred is_interior_point(v2, H))  # TODO specialize or make this type-stable (witness)
-        @test !is_interior_point(v2, H)
-        @test_broken !(@inferred is_interior_point(v3, H))  # TODO specialize or make this type-stable (witness)
+        @test @inferred is_interior_point(v1, H)
+        @test !(@inferred is_interior_point(v2, H))
         @test_broken !is_interior_point(v3, H)  # TODO this should work
     else
         @test_throws ArgumentError is_interior_point(v1, H)
@@ -550,8 +547,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # isequivalent
     @test_throws DimensionMismatch isequivalent(H, H3)
-    @test_broken @inferred isequivalent(H, H)  # TODO make this type-stable (witness)
-    @test isequivalent(H, H)
+    @test @inferred isequivalent(H, H)
     @test !isequivalent(H, HalfSpace(N[-1, -2], N(-2)))
     @test isequivalent(H, P) && isequivalent(P, H)
 
@@ -581,10 +577,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
     H2 = HalfSpace(N[1, 2], N(4))
     @test_throws DimensionMismatch H ⊆ H3
     for X in (H, P, H2)
-        @test_broken @inferred H ⊆ X  # TODO make this type-stable (witness)
-        @test H ⊆ X
-        @test_broken @inferred ⊆(H, X, true)  # TODO make this type-stable (witness)
-        res, w = ⊆(H, X, true)
+        @test @inferred H ⊆ X
+        @inferred ((Y, Z) -> ⊆(Y, Z, true))(H, X)  # `Bool` witness flag works and is type-stable
+        res, w = @inferred ⊆(H, X, Val(true))
         @test res && w isa Vector{N} && w == N[]
     end
     H2 = H2 = HalfSpace(N[1, 2], N(0))

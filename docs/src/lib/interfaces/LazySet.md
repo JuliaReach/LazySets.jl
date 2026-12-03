@@ -543,7 +543,7 @@ issubset(::LazySet, ::LazySet)
 CurrentModule = LazySets
 ```
 ```@docs
-issubset(::LazySet, ::LazySet, ::Bool=false)
+issubset(::LazySet, ::LazySet, ::Val=Val(false))
 minkowski_difference(::LazySet, ::LazySet)
 minkowski_sum(::LazySet, ::LazySet)
 ```

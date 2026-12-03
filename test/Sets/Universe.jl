@@ -440,7 +440,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # issubset
     @test_throws DimensionMismatch U ⊆ U3
-    @test_broken @inferred ⊆(U, U, true)  # TODO make this type-stable (witness)
+    @inferred ((Y, Z) -> ⊆(Y, Z, true))(U, U)  # `Bool` witness flag works and is type-stable
+    @inferred ⊆(U, U, Val(true))
     for X in (U, B, Pnc)
         @test @inferred X ⊆ U
         res, w = ⊆(X, U, true)
@@ -453,12 +454,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     end
     U2 = Universe{N}(1)
     X = Line(N[0], N[1])
-    @static if v"1.12" <= VERSION < v"1.13-"
-        @test_broken @inferred U2 ⊆ X
-        @test U2 ⊆ X
-    else
-        @inferred U2 ⊆ X
-    end
+    @test @inferred U2 ⊆ X
     res, w = ⊆(U2, X, true)
     @test res && w isa Vector{N} && isempty(w)
 

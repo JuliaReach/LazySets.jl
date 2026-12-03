@@ -219,7 +219,7 @@ Inherited from [`AbstractPolytope`](@ref):
 * [`isbounded`](@ref isbounded(::AbstractPolytope))
 * [`isboundedtype`](@ref isboundedtype(::Type{AbstractPolytope}))
 * [`volume`](@ref volume(::AbstractPolytope))
-* [`issubset`](@ref issubset(::AbstractPolytope, ::LazySet, ::Bool=false))
+* [`issubset`](@ref issubset(::AbstractPolytope, ::LazySet, ::Val=Val(false)))
 
 Inherited from [`AbstractCentrallySymmetricPolytope`](@ref):
 * [`an_element`](@ref an_element(::AbstractCentrallySymmetricPolytope))

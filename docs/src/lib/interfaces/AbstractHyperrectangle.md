@@ -188,7 +188,7 @@ issubset(::LazySet, ::LazySet)
 CurrentModule = LazySets
 ```
 ```@docs
-issubset(::AbstractHyperrectangle, ::AbstractHyperrectangle, ::Bool=false)
+issubset(::AbstractHyperrectangle, ::AbstractHyperrectangle, ::Val{W}=Val(false)) where {W}
 ```
 ```@meta
 CurrentModule = LazySets.API
