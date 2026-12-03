@@ -1,13 +1,13 @@
-@validate function ⊂(X::Interval, Y::Interval, witness::Bool=false)
+@validate function ⊂(X::Interval, Y::Interval, witness::Val{W}=Val(false)) where {W}
     if _min(X) < _min(Y)
-        return witness ? (false, low(X)) : false
+        return W ? (false, low(X)) : false
     elseif _max(X) > _max(Y)
-        return witness ? (false, high(X)) : false
+        return W ? (false, high(X)) : false
     end
     if _min(X) > _min(Y)
-        return witness ? (true, low(Y)) : true
+        return W ? (true, low(Y)) : true
     elseif _max(Y) > _max(X)
-        return witness ? (true, high(Y)) : true
+        return W ? (true, high(Y)) : true
     end
     return _witness_result_empty(witness, false, X, Y)
 end

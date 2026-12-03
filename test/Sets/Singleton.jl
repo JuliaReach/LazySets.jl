@@ -508,8 +508,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # isstrictsubset
     @test_throws DimensionMismatch S ⊂ S3
     for X in (S, P)
-        @test_broken !(@inferred X ⊂ S)  # TODO make this type-stable (witness)
-        @test !(X ⊂ S)
+        @test !(@inferred X ⊂ S)
         res, w = ⊂(X, S, true)
         @test !res && w isa Vector{N} && isempty(w)
     end
