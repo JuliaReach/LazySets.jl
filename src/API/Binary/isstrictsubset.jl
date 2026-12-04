@@ -25,11 +25,6 @@ Strict inclusion is sometimes written as `⊊`. The following identity holds:
 ```math
     X ⊂ Y ⇔ X ⊆ Y ∧ Y ⊈ X
 ```
-
-### Algorithm
-
-The default implementation first checks inclusion of `X` in `Y` and then checks
-noninclusion of `Y` in `X`:
 """
 ⊂(::LazySet, ::LazySet, ::Bool=false)
 function ⊂ end
