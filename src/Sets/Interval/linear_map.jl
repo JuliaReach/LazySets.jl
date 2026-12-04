@@ -27,5 +27,7 @@ function _linear_map_interval(M::AbstractMatrix, X::Interval)
     return Interval(α * X.dat)
 end
 
+# COV_EXCL_START
 # see ext/LazySets/LazySetsIntervalExt.jl
 _linear_map_zonotope(M, X) = error()
+# COV_EXCL_STOP
