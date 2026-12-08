@@ -90,7 +90,7 @@ function convert(::Type{Vector{<:TaylorModelN}}, P::SparsePolynomialZonotope{N})
 
     vTM = Vector{TaylorModelN{r,N,N}}(undef, n)
     @inbounds for i in 1:n
-        coeffs = zeros(HomogeneousPolynomial{N}, poly_order)
+        coeffs = [HomogeneousPolynomial(zero(N), k) for k in 0:poly_order]
 
         # constant term
         coeffs[1] = c[i]
