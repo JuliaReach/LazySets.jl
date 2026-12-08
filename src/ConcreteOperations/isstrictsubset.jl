@@ -6,7 +6,7 @@
 ### Algorithm
 
 The default implementation first checks inclusion of `X` in `Y` and then checks
-inclusion of `Y` in `X`:
+noninclusion of `Y` in `X`.
 """
 @validate function ⊂(X::LazySet, Y::LazySet, witness::Bool=false)
     if witness

@@ -8,8 +8,7 @@
 ``I1 ∩ I2 = ∅`` iff there is a gap between the left-most point of the second
 interval and the right-most point of the first interval, or vice-versa.
 
-A witness is computed by taking the maximum over the left-most points of each
-interval, which is guaranteed to belong to the intersection.
+A witness is computed by taking the midpoint of the intersection.
 """
 @validate function isdisjoint(I1::Interval, I2::Interval, witness::Bool=false)
     if witness
