@@ -1,7 +1,7 @@
 # https://documenter.juliadocs.org/stable/man/hosting/#Cleaning-up-gh-pages
 name: Doc preview cleanup
 on:
-  pull_request_target:
+  pull_request:
     types: [closed]
   workflow_dispatch:
 jobs:
