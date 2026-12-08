@@ -90,19 +90,21 @@ function convert(::Type{Vector{<:TaylorModelN}}, P::SparsePolynomialZonotope{N})
 
     vTM = Vector{TaylorModelN{r,N,N}}(undef, n)
     @inbounds for i in 1:n
-        coeffs = zeros(HomogeneousPolynomial{N}, poly_order)
+        # `coeffs` stores polynomial terms; index i stores terms of order i+1
+        # (e.g., index 1 = constant term, index 2 = linear terms, etc.)
+        coeffs = [HomogeneousPolynomial(zero(N), k) for k in 0:poly_order]
 
-        # constant term
+        # constant term from c
         coeffs[1] = c[i]
 
-        # linear terms
+        # linear terms from GI
         for j in 1:q
             v = zeros(N, r)
             v[p + j] = GI[i, j]
             coeffs[2] += HomogeneousPolynomial(v, 1)
         end
 
-        # nonlinear terms
+        # linear and nonlinear terms from G & E
         # TODO can be faster if loop is restructured so that index j is
         # created for each dimension
         for j in 1:h
