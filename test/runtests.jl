@@ -46,9 +46,9 @@ Random.seed!(seed)
     # only load the packages (no symbols)
     import CDDLib, Distributions, ExponentialUtilities, Expokit, GeometryBasics,
            IntervalBoxes, IntervalConstraintProgramming, IntervalMatrices,
-           Ipopt, MiniQhull, Optim, PkgVersion, Polyhedra, RangeEnclosures, SCS,
-           SetProg, StaticArrays, SumOfSquares, SymEngine, Symbolics,
-           TaylorModels
+           Ipopt, MiniQhull, Optim, PkgVersion, Polyhedra, RangeEnclosures,
+           RecipesBase, SCS, SetProg, StaticArrays, SumOfSquares, SymEngine,
+           Symbolics, TaylorModels
 end
 
 # tests

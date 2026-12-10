@@ -1,4 +1,7 @@
 using LazySets, Test
+@static if isdefined(Main, :RecipesBase)
+    import RecipesBase
+end
 if !isdefined(@__MODULE__, Symbol("@tN"))
     macro tN(v)
         return v
@@ -40,9 +43,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # convex hull
     @test convex_hull(P) == VPolygon([N[0, 0], N[2, 0], N[2, 2], N[0, 2]])
 
-    # plot_recipe (only check for correct output type)
-    x, y = LazySets.plot_recipe(P)
-    @test x isa Vector{N} && y isa Vector{N}
+    @static if isdefined(Main, :RecipesBase)
+        # plot_recipe (only check for correct output type)
+        x, y = LazySets.plot_recipe(P)
+        @test x isa Vector{N} && y isa Vector{N}
+    end
 
     # membership
     P1 = Polygon([N[0, 0], N[2, 1], N[18 // 10, 12 // 10], N[1, 1], N[1 // 2, 3 // 2],

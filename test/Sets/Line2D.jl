@@ -104,10 +104,12 @@ for N in @tN([Float64, Float32, Rational{Int}])
     lm = linear_map(M, L)
     @test lm isa Line2D{N,Vector{N}}
     @test lm.a ≈ N[1 / 2, -2] && lm.b ≈ N(0)
-    # map to a single point
-    M = zeros(N, 2, 2)
-    lm = linear_map(M, L)
-    @test lm == Singleton(N[0, 0])
+    @static if isdefined(Main, :Polyhedra) && isdefined(Main, :CDDLib)
+        # map to a single point
+        M = zeros(N, 2, 2)
+        lm = linear_map(M, L)
+        @test lm == Singleton(N[0, 0])
+    end
 
     # projection
     L = Line2D(N[1, -1], N(0))  # x = y
