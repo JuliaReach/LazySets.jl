@@ -233,13 +233,13 @@ isconvextype(::Type{<:LazySet})
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
-isempty(::LazySet, ::Bool=false)
+isempty(::LazySet, ::Union{Val,Bool}=Val(false))
 ```
 ```@meta
 CurrentModule = LazySets
 ```
 ```@docs
-isempty(::LazySet, ::Bool=false)
+isempty(::LazySet, ::Val{W}=Val(false)) where {W}
 ```
 ```@meta
 CurrentModule = LazySets.API

@@ -226,8 +226,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # isempty
     @test !(@inferred isempty(H))
-    @test_broken @inferred isempty(H, true)  # TODO make this type-stable (witness)
-    res, w = isempty(H, true)
+    @inferred (Y -> isempty(Y, true))(H)  # `Bool` witness flag works and is type-stable
+    res, w = @inferred isempty(H, Val(true))
     @test !res && w isa Vector{N} && w ∈ H
 
     # isflat

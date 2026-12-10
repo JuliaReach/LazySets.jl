@@ -1232,13 +1232,12 @@ end
 """
 # Extended help
 
-    isempty(P::LazySet, witness::Bool=false;
+    isempty(P::LazySet, [witness]::Val{W}=Val(false);
             [use_polyhedra_interface]::Bool=false, [solver]=nothing,
-            [backend]=nothing)
+            [backend]=nothing) where {W}
 
 ### Input
 
-- `witness` -- (optional, default: `false`) compute a witness if activated
 - `use_polyhedra_interface` -- (optional, default: `false`) if `true`, we use
                the `Polyhedra` interface for the emptiness test
 - `solver`  -- (optional, default: `nothing`) LP-solver backend; uses
@@ -1264,15 +1263,15 @@ If `use_polyhedra_interface` is `true`, we call `isempty`.
 Otherwise, we set up the LP internally.
 """
 function isempty(P::LazySet,
-                 witness::Bool=false;
+                 witness::Val{W}=Val(false);
                  use_polyhedra_interface::Bool=false,
                  solver=nothing,
-                 backend=nothing)
+                 backend=nothing) where {W}
     @assert ispolyhedral(P) "this algorithm requires a polyhedral set"
     clist = constraints_list(P)
     if length(clist) < 2
         # catch corner case because of problems in LP solver for Rationals
-        return witness ? (false, an_element(P)) : false
+        return W ? (false, an_element(P)) : false
     end
     if use_polyhedra_interface
         return _isempty_polyhedron_polyhedra(P, witness; solver=solver,
@@ -1282,9 +1281,14 @@ function isempty(P::LazySet,
     end
 end
 
-function _isempty_polyhedron(P::LazySet{N}, witness::Bool=false;
+# convenience method with `Bool` witness flag (converted to `Val` for type-stability)
+@inline function isempty(X::LazySet, witness::Bool; kwargs...)
+    return isempty(X, Val(witness); kwargs...)
+end
+
+function _isempty_polyhedron(P::LazySet, witness::Val=Val(false);
                              use_polyhedra_interface::Bool=false,
-                             solver=nothing, backend=nothing) where {N}
+                             solver=nothing, backend=nothing)
     if use_polyhedra_interface
         return _isempty_polyhedron_polyhedra(P, witness; solver=solver,
                                              backend=backend)
@@ -1294,7 +1298,7 @@ function _isempty_polyhedron(P::LazySet{N}, witness::Bool=false;
 end
 
 # see ext/LazySetsPolyhedraExt.jl
-function _isempty_polyhedron_polyhedra(P, witness=false;
+function _isempty_polyhedron_polyhedra(P, witness=Val(false);
                                        solver=nothing, backend=nothing)
     mod = Base.get_extension(@__MODULE__, :LazySetsPolyhedraExt)
     require(mod, :Polyhedra; fun_name="isempty",

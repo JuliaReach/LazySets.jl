@@ -199,8 +199,8 @@ function _get_elimination_instance(N::Type{<:Number}, backend, elimination_metho
     return LinearMapElimination(backend, elimination_method)
 end
 
-function _isempty_polyhedron_polyhedra(P::LazySet{N}, witness::Bool=false;
-                                       solver=nothing, backend=nothing) where {N}
+function _isempty_polyhedron_polyhedra(P::LazySet{N}, witness::Val{W}=Val(false);
+                                       solver=nothing, backend=nothing) where {N,W}
     if isnothing(backend)
         backend = default_polyhedra_backend(P)
     end
@@ -213,7 +213,7 @@ function _isempty_polyhedron_polyhedra(P::LazySet{N}, witness::Bool=false;
 
     if result
         return _witness_result_empty(witness, true, N)
-    elseif witness
+    elseif W
         throw(ArgumentError("witness production is not supported yet"))
     else
         return false
