@@ -1,5 +1,7 @@
 using LazySets, Test
+using LinearAlgebra: dot
 using ReachabilityBase.Arrays: ispermutation
+using SparseArrays: SparseVector, sparsevec
 if !isdefined(@__MODULE__, Symbol("@tN"))
     macro tN(v)
         return v
@@ -55,6 +57,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # universality
     @test !isuniversal(l1)
+    res, w = isuniversal(l1, true)
 
     # isempty
     @test !isempty(l1)
@@ -84,17 +87,30 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test project(L, [1, 2]) == Line(N[1, 2], N[1, 0])
     @test project(L, [1, 3]) == Line(N[1, 3], N[1, 0])
     @test project(L, [2, 3]) == Singleton(N[2, 3])
-end
-
-for N in @tN([Float64, Float32])
-    # rand
-    @test rand(Line; N=N) isa Line{N}
 
     # constraints_list
     l = Line(N[0, 1], N[1, 0])
     @test ispermutation(constraints_list(l),
                         [HalfSpace(N[0, 1], N(1)),    # y <= 1
                          HalfSpace(N[0, -1], N(-1))]) # y >= 1
+    # 3D
+    l = Line(N[1, 2, 3], N[0, 2, -1])
+    clist = constraints_list(l)
+    @test clist isa Vector{HalfSpace{N,Vector{N}}} && length(clist) == 4
+    @test ispermutation(clist,
+                        [HalfSpace(N[2, 0, 0], N(2)), HalfSpace(N[-2, 0, 0], N(-2)),
+                         HalfSpace(N[0, 1, 2], N(8)), HalfSpace(N[0, -1, -2], N(-8))])
+    @test all(iszero(dot(c.a, l.d)) for c in clist)
+    @test isequivalent(HPolyhedron(clist), l)
+    # sparse
+    l = Line(sparsevec(N[1, 2, 3]), sparsevec(N[0, 2, -1]))
+    clist2 = constraints_list(l)
+    @test clist2 isa Vector{HalfSpace{N,SparseVector{N,Int}}} && clist == clist2
+end
+
+for N in @tN([Float64, Float32])
+    # rand
+    @test rand(Line; N=N) isa Line{N}
 
     # concrete linear map
     mirror = N[-1 0; 0 1]
