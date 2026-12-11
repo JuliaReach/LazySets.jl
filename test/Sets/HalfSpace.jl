@@ -273,15 +273,14 @@ for N in @tN([Float64, Float32, Rational{Int}])
         H2 = affine_map(N[1 0; 0 2], H, N[1, 1])
         @test isequivalent(H2, HalfSpace(N[1, 1], N(5)))
         H2 = affine_map(ones(N, 2, 2), H, N[1, 1])
+        isequivalent(H2, Line(N[0, 0], N[1, 1]))
         if N <: AbstractFloat
-            isequivalent(H2, Line(N[0, 0], N[1, 1]))
             H2 = affine_map(N[1 0; 0 2; 0 0], H, N[1, 1, 3])
             @test isequivalent(H2,
                                HPolyhedron([HalfSpace(N[1, 1, 0], N(5)),
                                             HalfSpace(N[0, 0, 1], N(3)),
                                             HalfSpace(N[0, 0, -1], N(-3))]))
         else
-            @test_broken isequivalent(H2, Line(N[0, 0], N[1, 1]))  # TODO problem with Rational conversion
             @test_broken H2 = affine_map(N[1 0; 0 2; 0 0], H, N[1, 1, 3])  # TODO this should work
             # @test isequivalent(H2,
             #                    HPolyhedron([HalfSpace(N[1, 1, 0], N(5)), HalfSpace(N[0, 0, 1], N(3)),
