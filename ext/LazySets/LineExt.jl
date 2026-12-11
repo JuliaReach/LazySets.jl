@@ -5,7 +5,6 @@ using LazySets.HalfSpaceModule: HalfSpace
 using LazySets.LineModule: Line
 using LazySets.SingletonModule: Singleton
 using LazySets.UniverseModule: Universe
-using LinearAlgebra: nullspace
 import LazySets.API: constraints_list, project, linear_map
 
 """
@@ -15,24 +14,37 @@ import LazySets.API: constraints_list, project, linear_map
 
 ### Output
 
-A list containing `2n-2` half-spaces whose intersection is `L`, where `n` is the
-ambient dimension of `L`.
+A list containing `2n-2` half-spaces, where `n` is the ambient dimension of `L`.
+The type of the output constraints' vectors resembles the input (e.g., a sparse
+`Line` representation yields sparse output constraints).
+
+### Algorithm
+
+Let `d` be the direction of `L` and choose a pivot index `k` with maximal
+`|d_k|` (hence `d_k ≠ 0`). For each `i ≠ k`, the vector
+`a_i = d_k e_i - d_i e_k` is orthogonal to `d`, and these `n-1` vectors are
+linearly independent. Hence `L` is the intersection of the hyperplanes
+`a_i ⋅ x = a_i ⋅ p`, each of which is represented by two half-spaces. This
+construction is exact (e.g., for rational numbers) and requires no matrix
+factorization.
 """
 function constraints_list(L::Line)
-    p = L.p
-    n = length(p)
-    d = reshape(L.d, 1, n)
-    K = nullspace(d)
-    m = size(K, 2)
-    @assert m == n - 1 "expected $(n - 1) normal half-spaces, got $m"
-
+    p, d = L.p, L.d
+    n = length(d)
     N, VN = _parameters(L)
-    out = Vector{HalfSpace{N,VN}}(undef, 2m)
+    _, k = findmax(abs, d)
+    dk = d[k]
+    out = Vector{HalfSpace{N,VN}}(undef, 2n - 2)
     idx = 1
-    @inbounds for Kj in eachcol(K)
-        b = dot(Kj, p)
-        out[idx] = HalfSpace(Kj, b)
-        out[idx + 1] = HalfSpace(-Kj, -b)
+    @inbounds for i in 1:n
+        i == k && continue
+        a = similar(d)
+        fill!(a, zero(N))
+        a[i] = dk
+        a[k] = -d[i]
+        b = dk * p[i] - d[i] * p[k]
+        out[idx] = HalfSpace(a, b)
+        out[idx + 1] = HalfSpace(-a, -b)
         idx += 2
     end
     return out
