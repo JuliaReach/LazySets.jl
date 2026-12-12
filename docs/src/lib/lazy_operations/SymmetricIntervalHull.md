@@ -6,10 +6,32 @@ CurrentModule = LazySets
 
 ```@docs
 SymmetricIntervalHull
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+center(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+center(::SymmetricIntervalHull)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+center(::LazySet, ::Int)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+center(::SymmetricIntervalHull, ::Int)
 dim(::SymmetricIntervalHull)
 σ(::AbstractVector, ::SymmetricIntervalHull)
-center(::SymmetricIntervalHull, ::Int)
-center(::SymmetricIntervalHull)
 radius_hyperrectangle(::SymmetricIntervalHull)
 radius_hyperrectangle(::SymmetricIntervalHull, ::Int)
 ```

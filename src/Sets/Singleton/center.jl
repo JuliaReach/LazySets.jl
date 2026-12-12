@@ -1,11 +1,7 @@
 """
+# Extended help
+
     center(S::Singleton)
-
-Return the center of a singleton.
-
-### Input
-
-- `S` -- singleton
 
 ### Output
 

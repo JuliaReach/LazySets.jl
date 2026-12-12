@@ -8,13 +8,24 @@ CurrentModule = LazySets
 
 ```@docs
 MinkowskiSum
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+center(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+center(::MinkowskiSum)
 swap(::MinkowskiSum)
 dim(::MinkowskiSum)
 ρ(::AbstractVector, ::MinkowskiSum)
 σ(::AbstractVector, ::MinkowskiSum)
 isbounded(::MinkowskiSum)
 isempty(::MinkowskiSum)
-center(::MinkowskiSum)
 constraints_list(::MinkowskiSum)
 in(::AbstractVector, ::MinkowskiSum{N,<:AbstractSingleton}) where {N}
 vertices_list(::MinkowskiSum)
@@ -31,13 +42,24 @@ Inherited from [`LazySet`](@ref):
 ```@docs
 MinkowskiSumArray
 MinkowskiSum!
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+center(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+center(::MinkowskiSumArray)
 dim(::MinkowskiSumArray)
 ρ(::AbstractVector, ::MinkowskiSumArray)
 σ(::AbstractVector, ::MinkowskiSumArray)
 isbounded(::MinkowskiSumArray)
 isempty(::MinkowskiSumArray)
 array(::MinkowskiSumArray)
-center(::MinkowskiSumArray)
 ```
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))

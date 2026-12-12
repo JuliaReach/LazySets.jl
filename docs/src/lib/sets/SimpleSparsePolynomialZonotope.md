@@ -171,7 +171,7 @@ Inherited from [`LazySet`](@ref):
 * [`minkowski_difference`](@ref minkowski_difference(::LazySet, ::LazySet))
 
 Inherited from [`AbstractPolynomialZonotope`](@ref):
-* [`center`](@ref center(::AbstractPolynomialZonotope, ::Int))
+* [`center`](@ref center(::LazySet, ::Int))
 * [`dim`](@ref dim(::AbstractPolynomialZonotope))
 * [`extrema`](@ref extrema(::AbstractPolynomialZonotope))
 * [`isbounded`](@ref isbounded(::AbstractPolynomialZonotope))

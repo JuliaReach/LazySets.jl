@@ -213,7 +213,7 @@ end
 
 ### Algorithm
 
-The implementation relies on the `center` method of the wrapped set.
+This implementation applies the affine map to the center of the wrapped set.
 """
 function center(am::AbstractAffineMap)
     return matrix(am) * center(set(am)) + vector(am)
