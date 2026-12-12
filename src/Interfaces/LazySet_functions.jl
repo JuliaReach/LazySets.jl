@@ -342,6 +342,11 @@ end
 
     convex_hull(X::LazySet; kwargs...)
 
+### Input
+
+- `kwargs` -- further keyword arguments passed to the convex-hull algorithm for a
+              list of points (see `convex_hull(::Vector{<:AbstractVector})`)
+
 ### Output
 
 The set `X` itself if its type indicates that it is convex, or a new set with

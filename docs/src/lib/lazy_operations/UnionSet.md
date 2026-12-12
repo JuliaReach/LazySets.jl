@@ -33,6 +33,7 @@ vertices_list(::UnionSet)
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`convex_hull`](@ref convex_hull(::LazySet))
 
 ## [``n``-ary set union (UnionSetArray)](@id def_UnionSetArray)
 
