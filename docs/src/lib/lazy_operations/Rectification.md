@@ -19,7 +19,6 @@ CurrentModule = LazySets
 ```@docs
 an_element(::Rectification)
 set(::Rectification)
-dim(::Rectification)
 σ(::AbstractVector, ::Rectification)
 σ(::AbstractVector, ::Rectification{N, <:AbstractHyperrectangle}) where {N}
 σ(::AbstractVector, ::Rectification{N, <:CartesianProduct}) where {N}
@@ -33,6 +32,7 @@ to_union_of_projections(::Rectification, ::Bool=false)
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`dim`](@ref dim(::LazySet))
 
 Inherited from [`LazySet`](@ref):
 

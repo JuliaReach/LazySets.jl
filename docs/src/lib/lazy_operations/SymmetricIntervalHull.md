@@ -30,7 +30,6 @@ CurrentModule = LazySets
 ```
 ```@docs
 center(::SymmetricIntervalHull, ::Int)
-dim(::SymmetricIntervalHull)
 σ(::AbstractVector, ::SymmetricIntervalHull)
 radius_hyperrectangle(::SymmetricIntervalHull)
 radius_hyperrectangle(::SymmetricIntervalHull, ::Int)
@@ -38,6 +37,7 @@ radius_hyperrectangle(::SymmetricIntervalHull, ::Int)
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`dim`](@ref dim(::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`diameter`](@ref diameter(::LazySet, ::Real))

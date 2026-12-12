@@ -58,7 +58,7 @@ Inherited from [`LazySet`](@ref):
 * [`reflect`](@ref reflect(::LazySet))
 
 Inherited from [`AbstractAffineMap`](@ref):
-* [`dim`](@ref dim(::AbstractAffineMap))
+* [`dim`](@ref dim(::LazySet))
 * [`isempty`](@ref isempty(::AbstractAffineMap))
 * [`isbounded`](@ref isbounded(::AbstractAffineMap))
 * [`vertices_list`](@ref vertices_list(::AbstractAffineMap))

@@ -23,7 +23,6 @@ CurrentModule = LazySets
 ```@docs
 center(::CartesianProduct)
 swap(::CartesianProduct)
-dim(::CartesianProduct)
 ρ(::AbstractVector, ::CartesianProduct)
 σ(::AbstractVector, ::CartesianProduct)
 isbounded(::CartesianProduct)
@@ -40,6 +39,7 @@ Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
 * [`constraints_list`](@ref constraints_list(::LazySet))
+* [`dim`](@ref dim(::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
@@ -67,6 +67,17 @@ CurrentModule = LazySets
 ```
 ```@docs
 center(::CartesianProductArray)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+dim(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 dim(::CartesianProductArray)
 ρ(::AbstractVector, ::CartesianProductArray)
 σ(::AbstractVector, ::CartesianProductArray)

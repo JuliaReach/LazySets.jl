@@ -30,7 +30,6 @@ CurrentModule = LazySets
 ```
 ```@docs
 constraints_list(::InverseLinearMap)
-dim(::InverseLinearMap)
 σ(::AbstractVector, ::InverseLinearMap)
 ρ(::AbstractVector, ::InverseLinearMap)
 in(::AbstractVector, ::InverseLinearMap)
@@ -40,6 +39,7 @@ linear_map(::AbstractMatrix, ::InverseLinearMap)
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`dim`](@ref dim(::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))

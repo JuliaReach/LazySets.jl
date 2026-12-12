@@ -33,7 +33,6 @@ CurrentModule = LazySets
 ```@docs
 constraints_list(::MinkowskiSum)
 swap(::MinkowskiSum)
-dim(::MinkowskiSum)
 ρ(::AbstractVector, ::MinkowskiSum)
 σ(::AbstractVector, ::MinkowskiSum)
 isbounded(::MinkowskiSum)
@@ -44,6 +43,7 @@ vertices_list(::MinkowskiSum)
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`dim`](@ref dim(::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
@@ -69,6 +69,17 @@ CurrentModule = LazySets
 ```
 ```@docs
 center(::MinkowskiSumArray)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+dim(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 dim(::MinkowskiSumArray)
 ρ(::AbstractVector, ::MinkowskiSumArray)
 σ(::AbstractVector, ::MinkowskiSumArray)
@@ -91,6 +102,17 @@ Inherited from [`LazySet`](@ref):
 
 ```@docs
 CachedMinkowskiSumArray
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+dim(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 dim(::CachedMinkowskiSumArray)
 σ(::AbstractVector, ::CachedMinkowskiSumArray)
 isbounded(::CachedMinkowskiSumArray)

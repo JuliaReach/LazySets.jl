@@ -176,5 +176,5 @@ Inherited from [`AbstractPolytope`](@ref):
 * [`issubset`](@ref issubset(::AbstractPolytope, ::AbstractPolyhedron))
 
 Inherited from [`AbstractPolygon`](@ref):
-* [`dim`](@ref dim(::AbstractPolygon))
+* [`dim`](@ref dim(::LazySet))
 * [`volume`](@ref volume(::AbstractPolygon))

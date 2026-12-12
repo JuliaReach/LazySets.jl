@@ -21,7 +21,6 @@ CurrentModule = LazySets
 ```@docs
 an_element(::UnionSet)
 swap(::UnionSet)
-dim(::UnionSet)
 σ(::AbstractVector, ::UnionSet; algorithm="support_vector")
 ρ(::AbstractVector, ::UnionSet)
 in(::AbstractVector, ::UnionSet)
@@ -34,6 +33,7 @@ Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
 * [`convex_hull`](@ref convex_hull(::LazySet))
+* [`dim`](@ref dim(::LazySet))
 
 ## [``n``-ary set union (UnionSetArray)](@id def_UnionSetArray)
 
@@ -52,6 +52,17 @@ CurrentModule = LazySets
 ```
 ```@docs
 an_element(::UnionSetArray)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+dim(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 dim(::UnionSetArray)
 array(::UnionSetArray)
 σ(::AbstractVector, ::UnionSetArray; algorithm="support_vector")

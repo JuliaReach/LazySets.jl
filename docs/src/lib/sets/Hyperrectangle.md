@@ -117,7 +117,7 @@ Inherited from [`AbstractPolytope`](@ref):
 
 Inherited from [`AbstractCentrallySymmetricPolytope`](@ref):
 * [`an_element`](@ref an_element(::AbstractCentrallySymmetricPolytope))
-* [`dim`](@ref dim(::AbstractCentrallySymmetricPolytope))
+* [`dim`](@ref dim(::LazySet))
 * [`isempty`](@ref isempty(::AbstractCentrallySymmetricPolytope))
 * [`isuniversal`](@ref isuniversal(::AbstractCentrallySymmetricPolytope))
 

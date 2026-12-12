@@ -129,7 +129,7 @@ Inherited from [`ConvexSet`](@ref):
 Inherited from [`AbstractCentrallySymmetric`](@ref):
 * [`an_element`](@ref an_element(::LazySet))
 * [`center`](@ref center(::LazySet, ::Int))
-* [`dim`](@ref dim(::AbstractCentrallySymmetric))
+* [`dim`](@ref dim(::LazySet))
 * [`extrema`](@ref extrema(::LazySet))
 * [`extrema`](@ref extrema(::LazySet, ::Int))
 * [`isbounded`](@ref isbounded(::LazySet))

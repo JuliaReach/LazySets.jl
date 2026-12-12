@@ -21,7 +21,6 @@ CurrentModule = LazySets
 ```
 ```@docs
 constraints_list(::Complement)
-dim(::Complement)
 in(::AbstractVector, ::Complement)
 isempty(::Complement)
 ```
@@ -29,3 +28,4 @@ isempty(::Complement)
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`dim`](@ref dim(::LazySet))

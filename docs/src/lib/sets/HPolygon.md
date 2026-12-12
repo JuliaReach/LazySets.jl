@@ -111,7 +111,7 @@ Inherited from [`AbstractPolytope`](@ref):
 * [`minkowski_sum`](@ref minkowski_sum(::AbstractPolytope, ::AbstractPolytope))
 
 Inherited from [`AbstractPolygon`](@ref):
-* [`dim`](@ref dim(::AbstractPolygon))
+* [`dim`](@ref dim(::LazySet))
 * [`volume`](@ref volume(::AbstractPolygon))
 
 Inherited from [`AbstractHPolygon`](@ref):

@@ -13,7 +13,7 @@ Undocumented implementations:
 * [`concretize`](@ref concretize(::LazySet))
 
 Inherited from [`AbstractAffineMap`](@ref):
-* [`dim`](@ref dim(::AbstractAffineMap))
+* [`dim`](@ref dim(::LazySet))
 * [`σ`](@ref σ(::AbstractVector, ::AbstractAffineMap))
 * [`ρ`](@ref ρ(::AbstractVector, ::AbstractAffineMap))
 * [`an_element`](@ref an_element(::AbstractAffineMap))

@@ -125,7 +125,7 @@ Inherited from [`LazySet`](@ref):
 Inherited from [`AbstractPolynomialZonotope`](@ref):
 * [`center`](@ref center(::LazySet, ::Int))
 * [`convex_hull`](@ref convex_hull(::LazySet))
-* [`dim`](@ref dim(::AbstractPolynomialZonotope))
+* [`dim`](@ref dim(::LazySet))
 * [`extrema`](@ref extrema(::AbstractPolynomialZonotope))
 * [`isbounded`](@ref isbounded(::AbstractPolynomialZonotope))
 * [`isboundedtype`](@ref isboundedtype(::Type{AbstractPolynomialZonotope}))
