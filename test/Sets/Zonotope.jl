@@ -586,8 +586,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     else
         @test_throws ArgumentError is_interior_point(N[0, 0], Z)
         @test is_interior_point(N[1, 2], Z; ε=1 // 100)
-        @test_broken !(@inferred is_interior_point(N[5, 8], Z; ε=1 // 100))  # TODO make this type-stable (witness)
-        @test !is_interior_point(N[5, 8], Z; ε=1 // 100)
+        @test !(@inferred is_interior_point(N[5, 8], Z; ε=1 // 100))
         @test !is_interior_point(N[3, 3], Z; ε=1 // 100)
         # incompatible numeric type
         @test_throws ArgumentError is_interior_point([0.0, 0.0], Z)
@@ -822,8 +821,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # isequivalent
     @test_throws DimensionMismatch isequivalent(Z, Z3)
-    @test_broken @inferred isequivalent(Z, Z)  # TODO make this type-stable (witness)
-    @test isequivalent(Z, Z)
+    @test @inferred isequivalent(Z, Z)
     @test !isequivalent(Z, Zonotope(N[1, 2], N[1 0; 0 1]))
     @test isequivalent(Z, P) && isequivalent(P, Z)
 
@@ -848,10 +846,15 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # issubset
     @test_throws DimensionMismatch Z ⊆ Z3
     for X in (Z, P)
-        @test_broken @inferred Z ⊆ X  # TODO make this type-stable (witness)
-        @test Z ⊆ X
-        @test_broken @inferred ⊆(Z, X, true)  # TODO make this type-stable (witness)
-        res, w = ⊆(Z, X, true)
+        @test @inferred Z ⊆ X
+        if (VERSION < v"1.11" || N == Float32) && X isa Zonotope
+            # TODO `constraints_list(::Zonotope{Float32})` is not type-stable
+            @test_broken @inferred ⊆(Z, X, Val(true))
+            res, w = ⊆(Z, X, Val(true))
+        else
+            @inferred ((Y, Z) -> ⊆(Y, Z, true))(Z, X)  # `Bool` witness flag works and is type-stable
+            res, w = @inferred ⊆(Z, X, Val(true))
+        end
         @test res && w isa Vector{N} && w == N[]
     end
     Z2 = Zonotope(N[3, 0], N[1 0; 0 1])

@@ -104,23 +104,23 @@ CurrentModule = LazySets
 ```
 
 ```@docs
-issubset(::LazySet, ::AbstractHyperrectangle, ::Bool=false)
-issubset(::AbstractPolytope, ::AbstractHyperrectangle, ::Bool=false)
+issubset(::LazySet, ::AbstractHyperrectangle, ::Val=Val(false))
+issubset(::AbstractPolytope, ::AbstractHyperrectangle, ::Val=Val(false))
 issubset(::AbstractZonotope, ::AbstractHyperrectangle)
-issubset(::LazySet, ::AbstractPolyhedron, ::Bool=false)
-issubset(::AbstractSingleton, ::AbstractHyperrectangle, ::Bool=false)
-issubset(::LineSegment, ::LazySet, ::Bool=false)
-issubset(::LineSegment, ::AbstractHyperrectangle, ::Bool=false)
-issubset(::Interval, ::UnionSet, ::Bool=false)
-issubset(::LazySet, ::EmptySet, ::Bool=false)
-issubset(::UnionSet, ::LazySet, ::Bool=false)
-issubset(::UnionSetArray, ::LazySet, ::Bool=false)
-issubset(::Universe, ::LazySet, ::Bool=false)
-issubset(::LazySet, ::Complement, ::Bool=false)
-issubset(::CartesianProduct, ::CartesianProduct, ::Bool=false)
-issubset(::CartesianProductArray, ::CartesianProductArray, ::Bool=false)
-issubset(::AbstractZonotope, ::AbstractHyperrectangle, ::Bool=false)
-issubset(::LazySet, ::UnionSetArray, ::Bool=false; ::Bool=true)
+issubset(::LazySet, ::AbstractPolyhedron, ::Val=Val(false))
+issubset(::AbstractSingleton, ::AbstractHyperrectangle, ::Val=Val(false))
+issubset(::LineSegment, ::LazySet, ::Val=Val(false))
+issubset(::LineSegment, ::AbstractHyperrectangle, ::Val=Val(false))
+issubset(::Interval, ::UnionSet, ::Val=Val(false))
+issubset(::LazySet, ::EmptySet, ::Val=Val(false))
+issubset(::UnionSet, ::LazySet, ::Val=Val(false))
+issubset(::UnionSetArray, ::LazySet, ::Val=Val(false))
+issubset(::Universe, ::LazySet, ::Val=Val(false))
+issubset(::LazySet, ::Complement, ::Val=Val(false))
+issubset(::CartesianProduct, ::CartesianProduct, ::Val{W}=Val(false)) where {W}
+issubset(::CartesianProductArray, ::CartesianProductArray, ::Val{W}=Val(false)) where {W}
+issubset(::AbstractZonotope, ::AbstractHyperrectangle, ::Val{W}=Val(false)) where {W}
+issubset(::LazySet, ::UnionSetArray, ::Val=Val(false); ::Bool=true)
 ```
 
 ## Strict subset check

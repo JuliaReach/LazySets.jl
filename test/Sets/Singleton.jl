@@ -503,8 +503,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch isequivalent(S, S3)
     @test @inferred isequivalent(S, S)
     @test !(@inferred isequivalent(S, Singleton(N[3, 1])))
-    @test_broken (@inferred isequivalent(S, P)) && @inferred isequivalent(P, S)  # TODO make this type-stable (witness)
-    @test isequivalent(S, P) && isequivalent(P, S)
+    @test (@inferred isequivalent(S, P)) && @inferred isequivalent(P, S)
 
     # isstrictsubset
     @test_throws DimensionMismatch S ⊂ S3
@@ -521,22 +520,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # issubset
     @test_throws DimensionMismatch S ⊆ S3
-    if (N == Float64 && VERSION < v"1.12") || (N == Float32 && VERSION >= v"1.13-") ||
-       (N == Rational{Int} && VERSION < v"1.11")
-        @test @inferred S ⊆ S
-    else
-        @test_broken @inferred S ⊆ S  # TODO make this type-stable (witness)
-        @test S ⊆ S
-    end
-    @test_broken @inferred ⊆(S, S, true)  # TODO make this type-stable (witness)
-    res, w = ⊆(S, S, true)
+    @test @inferred S ⊆ S
+    @inferred ((Y, Z) -> ⊆(Y, Z, true))(S, S)  # `Bool` witness flag works and is type-stable
+    res, w = @inferred ⊆(S, S, Val(true))
     @test res && w isa Vector{N} && w == N[]
-    @static if v"1.12" <= VERSION < v"1.13-"
-        @test_broken @inferred S ⊆ P
-        @test S ⊆ P
-    else
-        @test @inferred S ⊆ P
-    end
+    @test @inferred S ⊆ P
     res, w = ⊆(S, P, true)
     @test res && w isa Vector{N} && w == N[]
     S2 = Singleton(N[3, 1])

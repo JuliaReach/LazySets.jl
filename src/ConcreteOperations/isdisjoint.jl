@@ -435,8 +435,8 @@ We fall back to `X ⊆ C.X`, which can be justified as follows:
     return _isdisjoint_complement(C, X, witness)
 end
 
-function _isdisjoint_complement(C, X, witness::Val{W}) where {W}
-    return ⊆(X, C.X, W)  # TODO pass `witness` once `issubset` takes a `Val`
+function _isdisjoint_complement(C, X, witness::Val)
+    return ⊆(X, C.X, witness)
 end
 
 """
