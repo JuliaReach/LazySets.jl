@@ -383,7 +383,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     for X in (B, Pnc)
         @test (@inferred isdisjoint(E, X)) && @inferred isdisjoint(X, E)
     end
-    @test_broken @inferred isdisjoint(E, E, true)  # TODO make this type-stable (witness)
+    @inferred ((Y, Z) -> isdisjoint(Y, Z, true))(E, E)  # `Bool` witness flag works and is type-stable
+    @inferred isdisjoint(E, E, Val(true))
     for (res, w) in (isdisjoint(E, E, true), isdisjoint(E, B, true), isdisjoint(B, E, true),
                      isdisjoint(E, Pnc, true), isdisjoint(Pnc, E, true))
         @test res && w isa Vector{N} && isempty(w)

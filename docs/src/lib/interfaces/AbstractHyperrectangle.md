@@ -176,7 +176,7 @@ isdisjoint(::LazySet, ::LazySet)
 CurrentModule = LazySets
 ```
 ```@docs
-isdisjoint(::AbstractHyperrectangle, ::AbstractHyperrectangle, ::Bool=false)
+isdisjoint(::AbstractHyperrectangle, ::AbstractHyperrectangle, ::Val{W}=Val(false)) where {W}
 ```
 ```@meta
 CurrentModule = LazySets.API

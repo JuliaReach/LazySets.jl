@@ -113,13 +113,13 @@ translate!(::Ball2, ::AbstractVector)
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
-isdisjoint(::LazySet, ::LazySet, ::Bool=false)
+isdisjoint(::LazySet, ::LazySet, ::Union{Val,Bool}=Val(false))
 ```
 ```@meta
 CurrentModule = LazySets.Ball2Module
 ```
 ```@docs
-isdisjoint(::Ball2, ::Ball2, ::Bool=false)
+isdisjoint(::Ball2, ::Ball2, ::Val{W}=Val(false)) where {W}
 ```
 ```@meta
 CurrentModule = LazySets.API

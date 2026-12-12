@@ -152,7 +152,7 @@ isdisjoint(::LazySet, ::LazySet)
 CurrentModule = LazySets.HalfSpaceModule
 ```
 ```@docs
-isdisjoint(::HalfSpace, ::HalfSpace, ::Bool=false)
+isdisjoint(::HalfSpace, ::HalfSpace, ::Val{W}=Val(false)) where {W}
 ```
 
 ```@docs

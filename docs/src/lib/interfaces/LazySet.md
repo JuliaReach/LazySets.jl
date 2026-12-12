@@ -495,7 +495,7 @@ isdisjoint(::LazySet, ::LazySet)
 CurrentModule = LazySets
 ```
 ```@docs
-isdisjoint(::LazySet, ::LazySet, ::Bool=false)
+isdisjoint(::LazySet, ::LazySet, ::Val=Val(false))
 ```
 ```@meta
 CurrentModule = LazySets.API

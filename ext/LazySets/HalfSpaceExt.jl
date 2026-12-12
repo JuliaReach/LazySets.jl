@@ -159,7 +159,7 @@ end
 """
 # Extended help
 
-    isdisjoint(H1::HalfSpace, H2::HalfSpace, [witness]::Bool=false)
+    isdisjoint(H1::HalfSpace, H2::HalfSpace, [witness]::Val{W}=Val(false)) where {W}
 
 ### Algorithm
 
@@ -186,7 +186,7 @@ Then the result is a vector with one non-zero entry in dimension ``i``, defined
 as ``[0, …, 0, (b_1 + b_2)/(a_1[i] + a_2[i]), 0, …, 0]``.
 Such a dimension ``i`` always exists.
 """
-@validate function isdisjoint(H1::HalfSpace, H2::HalfSpace, witness::Bool=false)
+@validate function isdisjoint(H1::HalfSpace, H2::HalfSpace, witness::Val{W}=Val(false)) where {W}
     a1 = H1.a
     a2 = H2.a
     N = promote_type(eltype(H1), eltype(H2))
@@ -199,7 +199,7 @@ Such a dimension ``i`` always exists.
         # if `!empty_intersection`, x1 is a witness because both defining
         # hyperplanes are contained in each half-space
         return _witness_result_empty(witness, empty_intersection, H1, H2, x1)
-    elseif !witness
+    elseif !W
         return false
     end
     # compute witness

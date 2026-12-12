@@ -1,7 +1,7 @@
 """
 # Extended help
 
-    isdisjoint(L1::LineSegment, L2::LineSegment, [witness]::Bool=false)
+    isdisjoint(L1::LineSegment, L2::LineSegment, [witness]::Val{W}=Val(false)) where {W}
 
 ### Algorithm
 
@@ -13,7 +13,7 @@ collinear. In the latter case, we check membership of any of the end points in
 the other line segment. Otherwise the lines are not parallel, so we can solve an
 equation of the intersection point, if it exists.
 """
-@validate function isdisjoint(L1::LineSegment, L2::LineSegment, witness::Bool=false)
+@validate function isdisjoint(L1::LineSegment, L2::LineSegment, witness::Val{W}=Val(false)) where {W}
     r = L1.q - L1.p
     if all(isapproxzero, r)
         # first line segment is a point
@@ -38,12 +38,12 @@ equation of the intersection point, if it exists.
             # line segments are collinear
             if L1.p ∈ L2
                 empty_intersection = false
-                if witness
+                if W
                     v = L1.p
                 end
             elseif L1.q ∈ L2
                 empty_intersection = false
-                if witness
+                if W
                     v = L1.q
                 end
             else
@@ -61,12 +61,12 @@ equation of the intersection point, if it exists.
         else
             t = right_turn(p1p2, s) / u_denominator
             empty_intersection = t < 0 || t > 1
-            if witness
+            if W
                 v = L1.p + t * r
             end
         end
     end
-    if witness && !empty_intersection
+    if W && !empty_intersection
         @assert @isdefined v
         return (false, v)
     end

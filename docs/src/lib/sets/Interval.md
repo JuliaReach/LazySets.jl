@@ -112,13 +112,13 @@ difference(::Interval, ::Interval)
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
-isdisjoint(::LazySet, ::LazySet, ::Bool=false)
+isdisjoint(::LazySet, ::LazySet, ::Union{Val,Bool}=Val(false))
 ```
 ```@meta
 CurrentModule = LazySets.IntervalModule
 ```
 ```@docs
-isdisjoint(::Interval, ::Interval, ::Bool=false)
+isdisjoint(::Interval, ::Interval, ::Val=Val(false))
 ```
 ```@meta
 CurrentModule = LazySets.API

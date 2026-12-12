@@ -781,11 +781,10 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch isdisjoint(Z, Z3)
     # disjoint
     Z2 = Zonotope(N[2, -2], N[1 0; 0 1])
-    @test_broken @inferred isdisjoint(Z, Z2)  # TODO make this type-stable (witness)
-    @test isdisjoint(Z, Z2) && isdisjoint(Z2, Z)
+    @test (@inferred isdisjoint(Z, Z2)) && (@inferred isdisjoint(Z2, Z))
     for (Z2a, Z2b) in ((Z, Z2), (Z2, Z))
-        @test_broken @inferred isdisjoint(Z2a, Z2b, true)  # TODO make this type-stable (witness)
-        res, w = isdisjoint(Z2a, Z2b, true)
+        @inferred ((Y, Z) -> isdisjoint(Y, Z, true))(Z2a, Z2b)  # `Bool` witness flag works and is type-stable
+        res, w = @inferred isdisjoint(Z2a, Z2b, Val(true))
         @test res && w isa Vector{N} && isempty(w)
     end
     # overlapping
