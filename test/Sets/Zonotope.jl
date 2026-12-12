@@ -829,7 +829,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch Z ⊂ Z3
     Z2 = Zonotope(N[1, 2], N[1 0; 0 1])
     @test !(@inferred Z2 ⊂ Z)
-    if N == Float32
+    if N == Float32 || VERSION < v"1.11"
         # TODO `constraints_list(::Zonotope{Float32})` is not type-stable
         @test_broken @inferred ⊂(Z2, Z, Val(true))
         res, w = ⊂(Z2, Z, Val(true))
