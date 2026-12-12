@@ -174,6 +174,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # in-place modification
     msa = MinkowskiSumArray(LazySet{N}[])
+    @test dim(msa) == -1
     @test MinkowskiSum!(b1, b1) isa MinkowskiSum && length(array(msa)) == 0
     res = MinkowskiSum!(b1, msa)
     @test res isa MinkowskiSumArray && length(array(msa)) == 1
@@ -277,6 +278,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     z = ZeroSet{N}(2)
     msa = MinkowskiSumArray(LazySet{N}[])
     cms = CachedMinkowskiSumArray(LazySet{N}[])
+    @test dim(cms) == -1
     @test neutral(MinkowskiSum) == neutral(MinkowskiSumArray) ==
           neutral(CachedMinkowskiSumArray) == ZeroSet
     @test b1 + z == z + b1 == b1

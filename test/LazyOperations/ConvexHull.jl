@@ -149,6 +149,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # in-place modification
     cha = ConvexHullArray(LazySet{N}[])
+    @test dim(cha) == -1
     @test ConvexHull!(b1, b1) isa ConvexHull && length(array(cha)) == 0
     res = ConvexHull!(b1, cha)
     @test res isa ConvexHullArray && length(array(cha)) == 1

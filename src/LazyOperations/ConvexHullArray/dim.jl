@@ -5,8 +5,8 @@
 
 ### Output
 
-If the array is empty, the result is zero (0).
+If the array is empty, the result is ``-1``.
 """
 function dim(cha::ConvexHullArray)
-    return length(cha.array) == 0 ? 0 : dim(cha.array[1])
+    return isempty(cha.array) ? -1 : dim(cha.array[1])
 end

@@ -5,8 +5,8 @@
 
 ### Output
 
-If the array is empty, the result is zero (0).
+If the array is empty, the result is ``-1``.
 """
 function dim(cpa::CartesianProductArray)
-    return length(cpa.array) == 0 ? 0 : sum(dim(Xi) for Xi in cpa.array)
+    return isempty(cpa.array) ? -1 : sum(dim(Xi) for Xi in cpa.array)
 end

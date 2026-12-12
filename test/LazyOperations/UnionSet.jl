@@ -20,7 +20,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     Uarr = UnionSetArray([B1, B2])
 
     # constructor without argument
-    UnionSetArray()
+    @test dim(UnionSetArray()) == -1
 
     # Universe is absorbing
     U = Universe{N}(2)

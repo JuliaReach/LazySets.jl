@@ -5,8 +5,8 @@
 
 ### Output
 
-If the array is empty, the result is zero (0).
+If the array is empty, the result is ``-1``.
 """
 function dim(msa::MinkowskiSumArray)
-    return length(msa.array) == 0 ? 0 : dim(msa.array[1])
+    return isempty(msa.array) ? -1 : dim(msa.array[1])
 end
