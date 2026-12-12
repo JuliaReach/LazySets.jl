@@ -1,21 +1,27 @@
 """
 # Extended help
 
-    isuniversal(L::Line; [witness::Bool]=false)
+    isuniversal(L::Line, [witness]::Val{W}=Val(false)) where {W}
 
 ### Algorithm
 
-* If `witness` is `false`, the result is `true` if the ambient dimension is one,
-and `false` otherwise.
+A line is universal iff the ambient dimension is one.
 
-* If `witness` is `true`, the result is `(true, [])` if the ambient dimension is
-one, and `(false, v)` where ``v ∉ P`` otherwise.
+A witness for a line `L` in dimension `n ≥ 2` is obtained by moving from a
+point on `L` along a unit vector ``e_j`` that is not parallel to the direction
+of `L`; any index `j` other than the first nonzero entry of the direction works.
 """
-function isuniversal(L::Line; witness::Bool=false)
-    return isuniversal(L, Val(witness))
+function isuniversal(L::Line, witness::Val{W}=Val(false)) where {W}
+    if dim(L) == 1
+        return _witness_result_empty(witness, true, eltype(L))
+    end
+    return W ? (false, _non_element(L)) : false
 end
 
-# TODO implement case with witness
-function isuniversal(L::Line, ::Val{false})
-    return dim(L) == 1
+function _non_element(L::Line)
+    k = findfirst(!iszero, L.d)
+    j = k == 1 ? 2 : 1
+    v = collect(L.p)
+    v[j] += one(eltype(L))
+    return v
 end

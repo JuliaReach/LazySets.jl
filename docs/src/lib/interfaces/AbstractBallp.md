@@ -136,7 +136,7 @@ Inherited from [`AbstractCentrallySymmetric`](@ref):
 * [`isbounded`](@ref isbounded(::LazySet))
 * [`isboundedtype`](@ref isboundedtype(::Type{LazySet}))
 * [`isempty`](@ref isempty(::LazySet))
-* [`isuniversal`](@ref isuniversal(::AbstractCentrallySymmetric, ::Bool=false))
+* [`isuniversal`](@ref isuniversal(::AbstractCentrallySymmetric, ::Val{W}=Val(false)) where {W})
 
 ## Implementations
 

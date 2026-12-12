@@ -140,8 +140,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # isuniversal
     @test @inferred isuniversal(U)
-    @test_broken @inferred isuniversal(U, true)  # TODO make this type-stable (witness)
-    res, w = isuniversal(U, true)
+    @inferred (Y -> isuniversal(Y, true))(U)  # `Bool` witness flag works and is type-stable
+    res, w = @inferred isuniversal(U, Val(true))
     @test res && w isa Vector{N} && isempty(w)
 
     # low
@@ -458,7 +458,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     end
     U2 = Universe{N}(1)
     X = Line(N[0], N[1])
-    @static if v"1.12" <= VERSION < v"1.13-"
+    @static if VERSION < v"1.13-"
         @test_broken @inferred U2 ⊆ X
         @test U2 ⊆ X
     else
@@ -483,12 +483,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # minkowski_difference
     @test_throws DimensionMismatch minkowski_difference(U, U3)
     # empty difference
-    if VERSION >= v"1.11"  # works with v1.13, does not work with v1.10
-        E2 = @inferred minkowski_difference(B, U)
-    else
-        @test_broken @inferred minkowski_difference(B, U)
-        E2 = minkowski_difference(B, U)
-    end
+    E2 = @inferred minkowski_difference(B, U)
     @test E2 isa EmptySet{N} && dim(E2) == 2
     # Universe
     for X in (U, B, Z)

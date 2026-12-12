@@ -133,4 +133,4 @@ Inherited from [`AbstractCentrallySymmetric`](@ref):
 * [`isbounded`](@ref isbounded(::AbstractCentrallySymmetric))
 * [`isboundedtype`](@ref isboundedtype(::Type{AbstractCentrallySymmetric}))
 * [`isempty`](@ref isempty(::AbstractCentrallySymmetric))
-* [`isuniversal`](@ref isuniversal(::AbstractCentrallySymmetric, ::Bool=false))
+* [`isuniversal`](@ref isuniversal(::AbstractCentrallySymmetric, ::Val{W}=Val(false)) where {W})

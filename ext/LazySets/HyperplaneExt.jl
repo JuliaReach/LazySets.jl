@@ -22,20 +22,15 @@ end
 """
 # Extended help
 
-    isuniversal(H::Hyperplane, [witness]::Bool=false)
+    isuniversal(H::Hyperplane, [witness]::Val{W}=Val(false)) where {W}
 
 ### Algorithm
 
 A witness is produced by adding the normal vector to an element on the
 hyperplane.
 """
-function isuniversal(H::Hyperplane, witness::Bool=false)
-    if witness
-        v = _non_element_halfspace(H.a, H.b)
-        return (false, v)
-    else
-        return false
-    end
+function isuniversal(H::Hyperplane, ::Val{W}=Val(false)) where {W}
+    return W ? (false, _non_element_halfspace(H.a, H.b)) : false
 end
 
 @validate_commutative function distance(x::AbstractVector, H::Hyperplane; p::Real=2)

@@ -40,7 +40,7 @@ This interface shares the following functions with
 an_element(::AbstractCentrallySymmetricPolytope)
 extrema(::AbstractCentrallySymmetricPolytope)
 extrema(::AbstractCentrallySymmetricPolytope, ::Int)
-isuniversal(::AbstractCentrallySymmetricPolytope, ::Bool=false)
+isuniversal(::AbstractCentrallySymmetricPolytope, ::Val{W}=Val(false)) where {W}
 ```
 
 Undocumented implementations shared with [`AbstractCentrallySymmetric`](@ref):
