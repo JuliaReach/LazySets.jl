@@ -9,6 +9,8 @@ import LazySets.API: constraints_list, project, convex_hull
 import LazySets: tohrep, _linear_map_vrep
 
 """
+# Extended help
+
     constraints_list(P::VPolytope)
 
 ### Algorithm

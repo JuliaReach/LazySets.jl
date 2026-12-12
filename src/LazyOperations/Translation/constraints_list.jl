@@ -1,15 +1,7 @@
 """
+# Extended help
+
     constraints_list(tr::Translation)
-
-Return a list of constraints of the translation of a set.
-
-### Input
-
-- `tr` -- translation of a polyhedron
-
-### Output
-
-A list of constraints of the translation.
 
 ### Notes
 

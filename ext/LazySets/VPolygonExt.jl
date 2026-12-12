@@ -10,9 +10,22 @@ using LazySets.LineSegmentModule: LineSegment
 import LazySets.API: constraints_list, project, convex_hull, intersection
 import LazySets: remove_redundant_vertices!
 
-# The algorithm adds an edge for each consecutive pair of vertices.
-# Since the vertices are already ordered in counter-clockwise fashion (CCW), the
-# constraints will be sorted (CCW) as well.
+"""
+# Extended help
+
+    constraints_list(P::VPolygon; [sort_constraints]::Bool=false)
+
+### Input
+
+- `sort_constraints` -- (optional; default: `false`) if `true`, the constraints
+                        will be sorted according to `⪯`
+
+### Algorithm
+
+The algorithm adds an edge for each consecutive pair of vertices.
+Since the vertices are already ordered in counter-clockwise fashion, the
+constraints are sorted counter-clockwise as well.
+"""
 function constraints_list(P::VPolygon; sort_constraints::Bool=false)
     vl = P.vertices
     m = length(vl)

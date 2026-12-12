@@ -179,13 +179,9 @@ constraint.
 end
 
 """
+# Extended help
+
     constraints_list(P::AbstractHPolygon)
-
-Return the list of constraints defining a polygon in constraint representation.
-
-### Input
-
-- `P` -- polygon in constraint representation
 
 ### Output
 

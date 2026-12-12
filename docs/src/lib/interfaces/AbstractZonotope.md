@@ -36,7 +36,7 @@ CurrentModule = LazySets
 ```
 ```@docs
 constraints_list(::AbstractZonotope)
-constraints_list(::AbstractZonotope{<:AbstractFloat}; ::Bool=true)
+constraints_list(::AbstractZonotope{<:AbstractFloat})
 ngens(::AbstractZonotope)
 order(::AbstractZonotope)
 ```

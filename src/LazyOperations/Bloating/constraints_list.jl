@@ -1,15 +1,7 @@
 """
+# Extended help
+
     constraints_list(B::Bloating)
-
-Return the list of constraints of a bloated set.
-
-### Input
-
-- `B` -- bloated set
-
-### Output
-
-The list of constraints of the bloated set.
 
 ### Notes
 
@@ -22,9 +14,11 @@ unbloated set.
 We call `constraints_list` on the lazy Minkowski sum with the bloating ball.
 """
 function constraints_list(B::Bloating)
-    @assert ispolyhedral(B) "the constraints list is only available for " *
-                            "polyhedral bloating (which requires a polyhedral base set and the " *
-                            "1-norm or the infinity norm)"
+    if !ispolyhedral(B)
+        throw(ArgumentError("the constraints list is only available for polyhedral bloating " *
+                            "(which requires a polyhedral base set and the 1-norm or the " *
+                            "infinity norm)"))
+    end
     if B.ε < 0
         throw(ArgumentError("computing the constraints list of a negatively " *
                             "bloated set is not supported"))

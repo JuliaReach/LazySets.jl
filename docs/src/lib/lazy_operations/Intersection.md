@@ -8,6 +8,18 @@ CurrentModule = LazySets
 
 ```@docs
 Intersection
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+constraints_list(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+constraints_list(::Intersection)
 dim(::Intersection)
 ρ(::AbstractVector, ::Intersection)
 ρ(::AbstractVector, ::Intersection{N, S1, S2}) where {N, S1<:LazySet, S2<:Union{HalfSpace, Hyperplane, Line2D}}
@@ -17,7 +29,6 @@ dim(::Intersection)
 isbounded(::Intersection)
 isempty(::Intersection)
 in(::AbstractVector, ::Intersection)
-constraints_list(::Intersection)
 vertices_list(::Intersection)
 isempty_known(::Intersection)
 set_isempty!(::Intersection, ::Bool)
@@ -50,12 +61,23 @@ IntersectionCache
 ```@docs
 IntersectionArray
 Intersection!
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+constraints_list(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+constraints_list(::IntersectionArray)
 dim(::IntersectionArray)
 σ(::AbstractVector, ::IntersectionArray)
 isbounded(::IntersectionArray)
 in(::AbstractVector, ::IntersectionArray)
 array(::IntersectionArray)
-constraints_list(::IntersectionArray)
 ```
 Undocumented implementations:
 

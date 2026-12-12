@@ -65,6 +65,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
     H = HalfSpace(N[1, 0], N(1)) # x <= 1
     @test complement(H) == HalfSpace(N[-1, 0], N(-1))
     @test constraints_list(Complement(H)) == [HalfSpace(N[-1, 0], N(-1))]
+    if N <: AbstractFloat
+        @test_throws ArgumentError constraints_list(Complement(Ball2(N[0, 0], N(1))))
+    end
 
     # concretize
     @test concretize(Complement(H)) == HalfSpace(N[-1, 0], N(-1))

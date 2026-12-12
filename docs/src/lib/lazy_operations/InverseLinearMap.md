@@ -18,12 +18,23 @@ CurrentModule = LazySets
 ```
 ```@docs
 an_element(::InverseLinearMap)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+constraints_list(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+constraints_list(::InverseLinearMap)
 dim(::InverseLinearMap)
 σ(::AbstractVector, ::InverseLinearMap)
 ρ(::AbstractVector, ::InverseLinearMap)
 in(::AbstractVector, ::InverseLinearMap)
 vertices_list(::InverseLinearMap)
-constraints_list(::InverseLinearMap)
 linear_map(::AbstractMatrix, ::InverseLinearMap)
 ```
 Undocumented implementations:

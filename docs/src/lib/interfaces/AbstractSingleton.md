@@ -21,6 +21,18 @@ This interface defines the following functions:
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
+constraints_list(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+constraints_list(::AbstractSingleton)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
 reflect(::LazySet)
 ```
 ```@meta
@@ -68,7 +80,6 @@ CurrentModule = LazySets
 ```@meta
 CurrentModule = LazySets.API
 ```
-* [`constraints_list`](@ref constraints_list(::LazySet))
 * [`extrema`](@ref extrema(::LazySet))
 * [`extrema`](@ref extrema(::LazySet, ::Int))
 ```@meta

@@ -1,15 +1,7 @@
 """
+# Extended help
+
     constraints_list(lm::LinearMap)
-
-Return the list of constraints of a (polyhedral) linear map.
-
-### Input
-
-- `lm` -- linear map
-
-### Output
-
-The list of constraints of the linear map.
 
 ### Notes
 

@@ -123,6 +123,18 @@ function reflect(S::AbstractSingleton)
     return Singleton(-center(S))
 end
 
+"""
+# Extended help
+
+    constraints_list(S::AbstractSingleton; [min_constraints]::Bool=false)
+
+### Input
+
+- `min_constraints` -- (optional; default: `false`) if `true`, return the
+                       minimal number of constraints (``n+1`` in dimension
+                       ``n``) with dense normal vectors; otherwise, return
+                       ``2n`` constraints with `SingleEntryVector`s
+"""
 function constraints_list(S::AbstractSingleton; min_constraints::Bool=false)
     if min_constraints
         # fewest constraints (n+1) but more expensive to represent (`Vector`)
