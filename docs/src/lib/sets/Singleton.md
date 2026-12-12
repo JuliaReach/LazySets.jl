@@ -111,7 +111,7 @@ Inherited from [`AbstractHyperrectangle`](@ref):
 * [`difference`](@ref difference(::AbstractHyperrectangle, ::AbstractHyperrectangle))
 
 Inherited from [`AbstractSingleton`](@ref):
-* [`area`](@ref area(::AbstractSingleton))
+* [`area`](@ref area(::LazySet))
 * [`center`](@ref center(::AbstractSingleton))
 * [`center`](@ref center(::AbstractSingleton, ::Int))
 * [`chebyshev_center_radius`](@ref chebyshev_center_radius(::AbstractSingleton))
