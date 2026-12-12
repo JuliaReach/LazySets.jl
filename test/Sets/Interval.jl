@@ -552,6 +552,16 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test @inferred isequivalent(X, X)
     @test !(@inferred isequivalent(X, Interval(N(1), N(2))))
     @test (@inferred isequivalent(X, B)) && @inferred isequivalent(B, X)
+    @inferred ((Y, Z) -> isequivalent(Y, Z, true))(X, X)  # `Bool` witness flag works and is type-stable
+    res, w = @inferred isequivalent(X, X, Val(true))
+    @test res && w isa Vector{N} && isempty(w)
+    for Y in (Interval(N(1), N(2)), Interval(N(-1), N(1)), Interval(N(0), N(1 // 2)),
+              Interval(N(0), N(3)))
+        for (Y1, Y2) in ((X, Y), (Y, X))
+            res, w = @inferred isequivalent(Y1, Y2, Val(true))
+            @test !res && w isa Vector{N} && (w ∈ Y1) != (w ∈ Y2)
+        end
+    end
 
     # isstrictsubset
     @test_throws DimensionMismatch X ⊂ S2
