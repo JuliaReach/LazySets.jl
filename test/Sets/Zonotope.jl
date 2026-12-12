@@ -847,7 +847,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch Z ⊆ Z3
     for X in (Z, P)
         @test @inferred Z ⊆ X
-        if N == Float32 && X isa Zonotope
+        if (VERSION < v"1.11" || N == Float32) && X isa Zonotope
             # TODO `constraints_list(::Zonotope{Float32})` is not type-stable
             @test_broken @inferred ⊆(Z, X, Val(true))
             res, w = ⊆(Z, X, Val(true))

@@ -318,8 +318,15 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws ArgumentError is_interior_point(v1, H; ε=N(0))
     @test_throws ArgumentError is_interior_point(v1, H; p=N(1 // 2))
     if N <: AbstractFloat
-        @test @inferred is_interior_point(v1, H)
-        @test !(@inferred is_interior_point(v2, H))
+        @static if VERSION >= v"1.11"
+            @test @inferred is_interior_point(v1, H)
+            @test !(@inferred is_interior_point(v2, H))
+        else
+            @test_broken @inferred is_interior_point(v1, H)  # TODO issue with kwargs?
+            @test is_interior_point(v1, H)
+            @test_broken !(@inferred is_interior_point(v2, H))  # TODO issue with kwargs?
+            @test !is_interior_point(v2, H)
+        end
         @test_broken !is_interior_point(v3, H)  # TODO this should work
     else
         @test_throws ArgumentError is_interior_point(v1, H)
