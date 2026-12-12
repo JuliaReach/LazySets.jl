@@ -443,6 +443,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # an_element function
     p = VPolygon([N[2, 3]])
     @test an_element(p) ∈ p
+    @test_throws ArgumentError an_element(VPolygon{N}())
 
     # membership
     point = N[0, 1]

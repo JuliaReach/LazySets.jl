@@ -6,11 +6,22 @@ CurrentModule = LazySets
 
 ```@docs
 InverseLinearMap
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+an_element(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+an_element(::InverseLinearMap)
 dim(::InverseLinearMap)
 σ(::AbstractVector, ::InverseLinearMap)
 ρ(::AbstractVector, ::InverseLinearMap)
 in(::AbstractVector, ::InverseLinearMap)
-an_element(::InverseLinearMap)
 vertices_list(::InverseLinearMap)
 constraints_list(::InverseLinearMap)
 linear_map(::AbstractMatrix, ::InverseLinearMap)

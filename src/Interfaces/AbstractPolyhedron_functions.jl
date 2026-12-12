@@ -522,18 +522,13 @@ end
 end
 
 """
-    an_element(P::AbstractPolyhedron; [solver]=default_lp_solver(eltype(P)))
+# Extended help
 
-Return some element of a polyhedron.
+    an_element(P::AbstractPolyhedron; [solver]=default_lp_solver(eltype(P)))
 
 ### Input
 
-- `P`       -- polyhedron
-- `solver`  -- (optional, default: `default_lp_solver(N)`) LP solver
-
-### Output
-
-An element of the polyhedron, or an error if the polyhedron is empty.
+- `solver` -- (optional, default: `default_lp_solver(N)`) LP solver
 
 ### Algorithm
 
@@ -551,7 +546,7 @@ function an_element(P::AbstractPolyhedron; solver=default_lp_solver(eltype(P)))
     if is_lp_optimal(lp.status)
         return lp.sol
     elseif is_lp_infeasible(lp.status)
-        throw(ArgumentError("cannot return an element because the polyhedron is empty"))
+        throw(ArgumentError("an empty set does not contain any element"))
     else
         throw(ArgumentError("unexpected LP solver status: $(lp.status)"))
     end

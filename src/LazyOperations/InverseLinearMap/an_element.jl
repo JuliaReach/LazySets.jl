@@ -1,17 +1,13 @@
 """
+# Extended help
+
     an_element(ilm::InverseLinearMap)
 
-Return some element of an inverse linear map.
+### Algorithm
 
-### Input
-
-- `ilm` -- inverse linear map
-
-### Output
-
-An element in the inverse linear map.
-It relies on the `an_element` function of the wrapped set.
+This implementation applies the inverse linear map to the result of `an_element`
+for the wrapped set.
 """
-function an_element(lm::InverseLinearMap)
-    return lm.M \ an_element(lm.X)
+function an_element(ilm::InverseLinearMap)
+    return ilm.M \ an_element(ilm.X)
 end

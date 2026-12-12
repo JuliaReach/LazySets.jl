@@ -1,19 +1,11 @@
 """
+# Extended help
+
     an_element(cup::UnionSet)
-
-Return some element of the union of two sets.
-
-### Input
-
-- `cup` -- union of two sets
-
-### Output
-
-An element in the union of two sets.
 
 ### Algorithm
 
-We use `an_element` on the first non-empty wrapped set.
+We use `an_element` on the first nonempty wrapped set.
 """
 function an_element(cup::UnionSet)
     if isempty(cup.X)

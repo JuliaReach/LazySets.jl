@@ -6,12 +6,23 @@ CurrentModule = LazySets
 
 ```@docs
 Bloating
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+an_element(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+an_element(::Bloating)
 dim(::Bloating)
 σ(::AbstractVector, ::Bloating)
 ρ(::AbstractVector, ::Bloating)
 isbounded(::Bloating)
 isempty(::Bloating)
-an_element(::Bloating)
 constraints_list(::Bloating)
 center(::Bloating)
 ispolyhedral(::Bloating)

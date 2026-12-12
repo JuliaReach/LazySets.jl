@@ -17,6 +17,15 @@ AbstractHPolygon
 
 This interface defines the following functions:
 
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+an_element(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
 ```@docs
 an_element(::AbstractHPolygon)
 constraints_list(::AbstractHPolygon)
