@@ -7,9 +7,8 @@ using ..LazySets: LazySet, AbstractPolyhedron, _linear_map_polyhedron,
 using Random: AbstractRNG, GLOBAL_RNG
 using ReachabilityBase.Arrays: isinvertible
 using ReachabilityBase.Distribution: reseed!
-using ReachabilityBase.Iteration: EmptyIterator
 
-@reexport import ..API: an_element, area, constraints, diameter, dim, isbounded,
+@reexport import ..API: an_element, area, diameter, dim, isbounded,
                         isboundedtype, isempty, isoperationtype, isuniversal,
                         norm, radius, rand, reflect, volume, exponential_map,
                         in, linear_map, permute, project, scale!, ρ, σ,
@@ -30,7 +29,7 @@ include("Universe.jl")
 include("an_element.jl")
 include("area.jl")
 # include("complement.jl")
-include("constraints.jl")
+# include("constraints.jl")
 # include("constraints_list.jl")
 include("copy.jl")
 include("diameter.jl")

@@ -5,12 +5,17 @@ using LazySets.HPolyhedronModule: HPolyhedron
 using LazySets.UniverseModule: Universe
 using LazySets.ZeroSetModule: ZeroSet
 using ReachabilityBase.Arrays: SingleEntryVector
-import LazySets.API: complement, constraints_list, rectify, scale
+using ReachabilityBase.Iteration: EmptyIterator
+import LazySets.API: complement, constraints, constraints_list, rectify, scale
 import LazySets.UniverseModule: _difference_universe2,
                                 _minkowski_difference_universe2
 
 function complement(U::Universe{N}) where {N}
     return EmptySet{N}(dim(U))
+end
+
+function constraints(::Universe{N}) where {N}
+    return EmptyIterator{HalfSpace{N,Vector{N}}}()
 end
 
 function constraints_list(::Universe{N}) where {N}
