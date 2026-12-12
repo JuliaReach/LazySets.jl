@@ -828,10 +828,15 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # isstrictsubset
     @test_throws DimensionMismatch Z ⊂ Z3
     Z2 = Zonotope(N[1, 2], N[1 0; 0 1])
-    @test_broken !(@inferred Z2 ⊂ Z)  # TODO make this type-stable (witness)
-    @test !(Z2 ⊂ Z)
-    @test_broken @inferred ⊂(Z2, Z, true)  # TODO make this type-stable (witness)
-    res, w = ⊂(Z2, Z, true)
+    @test !(@inferred Z2 ⊂ Z)
+    if N == Float32 || VERSION < v"1.11"
+        # TODO `constraints_list(::Zonotope{Float32})` is not type-stable
+        @test_broken @inferred ⊂(Z2, Z, Val(true))
+        res, w = ⊂(Z2, Z, Val(true))
+    else
+        @inferred ((Y, Z) -> ⊂(Y, Z, true))(Z2, Z)  # `Bool` witness flag works and is type-stable
+        res, w = @inferred ⊂(Z2, Z, Val(true))
+    end
     @test !res && w isa Vector{N} && w ∈ Z2 && w ∉ Z
     for Z2 in (Z, P)
         @test !(Z2 ⊂ Z)

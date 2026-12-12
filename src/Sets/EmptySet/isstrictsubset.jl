@@ -1,18 +1,18 @@
-@validate function ⊂(∅₁::EmptySet, ∅₂::EmptySet, witness::Bool=false)
+@validate function ⊂(∅₁::EmptySet, ∅₂::EmptySet, witness::Val=Val(false))
     return _isstrictsubset_emptyset(∅₁, ∅₂, witness)
 end
 
-function _isstrictsubset_emptyset(∅::EmptySet, X::LazySet, witness::Bool=false)
+function _isstrictsubset_emptyset(∅::EmptySet, X::LazySet, witness::Val{W}=Val(false)) where {W}
     if isempty(X)
         return _witness_result_empty(witness, false, ∅, X)
     else
-        witness ? (true, an_element(X)) : true
+        W ? (true, an_element(X)) : true
     end
 end
 
-function _isstrictsubset_emptyset2(X::LazySet, ∅::EmptySet, witness::Bool=false)
-    if witness
-        empty, w = isempty(X, true)
+function _isstrictsubset_emptyset2(X::LazySet, ∅::EmptySet, witness::Val{W}=Val(false)) where {W}
+    if W
+        empty, w = isempty(X, witness)
         if empty
             N = promote_type(eltype(X), eltype(∅))
             return (false, N[])
