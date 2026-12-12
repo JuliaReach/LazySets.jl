@@ -13,7 +13,8 @@ collinear. In the latter case, we check membership of any of the end points in
 the other line segment. Otherwise the lines are not parallel, so we can solve an
 equation of the intersection point, if it exists.
 """
-@validate function isdisjoint(L1::LineSegment, L2::LineSegment, witness::Val{W}=Val(false)) where {W}
+@validate function isdisjoint(L1::LineSegment, L2::LineSegment,
+                              witness::Val{W}=Val(false)) where {W}
     r = L1.q - L1.p
     if all(isapproxzero, r)
         # first line segment is a point
