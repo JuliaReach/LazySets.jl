@@ -37,6 +37,10 @@ project(::CartesianProduct{N,<:Interval,<:AbstractHyperrectangle}, ::AbstractVec
 project(::CartesianProduct{N,<:Interval,<:AbstractZonotope}, ::AbstractVector{Int}) where {N}
 project(::CartesianProduct{N,<:Interval,<:Union{VPolygon,VPolytope}}, ::AbstractVector{Int}) where {N}
 ```
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))
+
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
 * [`radius`](@ref radius(::LazySet, ::Real))
@@ -78,6 +82,10 @@ block_structure(::CartesianProductArray)
 block_to_dimension_indices(::CartesianProductArray, vars::Vector{Int})
 substitute_blocks(::CartesianProductArray, ::CartesianProductArray, ::Vector{Tuple{Int,Int}})
 ```
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))
+
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
 * [`radius`](@ref radius(::LazySet, ::Real))

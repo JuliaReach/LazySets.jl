@@ -30,6 +30,10 @@ isempty(::Rectification)
 isbounded(::Rectification)
 to_union_of_projections(::Rectification, ::Bool=false)
 ```
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))
+
 Inherited from [`LazySet`](@ref):
 
 ## Rectification cache

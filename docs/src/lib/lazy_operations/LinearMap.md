@@ -28,6 +28,10 @@ constraints_list(::LinearMap)
 linear_map(::AbstractMatrix, ::LinearMap)
 project(S::LazySet, ::AbstractVector{Int}, ::Type{<:LinearMap}, ::Int=dim(S))
 ```
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))
+
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
 * [`radius`](@ref radius(::LazySet, ::Real))

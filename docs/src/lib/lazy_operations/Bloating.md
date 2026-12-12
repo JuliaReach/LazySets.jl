@@ -38,6 +38,10 @@ isempty(::Bloating)
 constraints_list(::Bloating)
 ispolyhedral(::Bloating)
 ```
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))
+
 Inherited from [`LazySet`](@ref):
 * [`high`](@ref high(::LazySet))
 * [`low`](@ref low(::LazySet))

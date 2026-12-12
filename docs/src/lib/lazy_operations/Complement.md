@@ -14,3 +14,7 @@ in(::AbstractVector, ::Complement)
 isempty(::Complement)
 constraints_list(::Complement)
 ```
+
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))

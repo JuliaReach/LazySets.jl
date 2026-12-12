@@ -26,6 +26,10 @@ vector(::ResetMap)
 set(::ResetMap)
 constraints_list(::ResetMap)
 ```
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))
+
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
 * [`radius`](@ref radius(::LazySet, ::Real))

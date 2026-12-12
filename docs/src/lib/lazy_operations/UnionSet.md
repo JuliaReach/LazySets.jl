@@ -30,6 +30,10 @@ isbounded(::UnionSet)
 vertices_list(::UnionSet)
 ```
 
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))
+
 ## [``n``-ary set union (UnionSetArray)](@id def_UnionSetArray)
 
 ```@docs
@@ -56,3 +60,7 @@ isempty(::UnionSetArray)
 isbounded(::UnionSetArray)
 vertices_list(::UnionSetArray)
 ```
+
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))
