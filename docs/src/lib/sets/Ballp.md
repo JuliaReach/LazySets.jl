@@ -93,7 +93,7 @@ Inherited from [`LazySet`](@ref):
 * [`isequivalent`](@ref isequivalent(::LazySet, ::LazySet))
 
 Inherited from [`ConvexSet`](@ref):
-* [`isconvextype`](@ref isconvextype(::Type{ConvexSet}))
+* [`isconvextype`](@ref isconvextype(::Type{<:LazySet}))
 * [`linear_combination`](@ref linear_combination(::ConvexSet, ::ConvexSet))
 
 Inherited from [`AbstractCentrallySymmetric`](@ref):

@@ -195,7 +195,7 @@ Inherited from [`LazySet`](@ref):
 * [`minkowski_difference`](@ref minkowski_difference(::LazySet, ::LazySet))
 
 Inherited from [`ConvexSet`](@ref):
-* [`isconvextype`](@ref isconvextype(::Type{ConvexSet}))
+* [`isconvextype`](@ref isconvextype(::Type{<:LazySet}))
 * [`linear_combination`](@ref linear_combination(::ConvexSet, ::ConvexSet))
 
 Inherited from [`AbstractPolyhedron`](@ref):

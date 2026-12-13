@@ -136,7 +136,7 @@ Inherited from [`LazySet`](@ref):
 * [`high`](@ref high(::LazySet))
 * [`high`](@ref high(::LazySet, ::Int))
 * [`isconvex`](@ref isconvex(::LazySet))
-* [`isconvextype`](@ref isconvextype(::Type{LazySet}))
+* [`isconvextype`](@ref isconvextype(::Type{<:LazySet}))
 * [`isoperation`](@ref isoperation(::LazySet))
 * [`ispolyhedral`](@ref ispolyhedral(::LazySet))
 * [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{LazySet}))

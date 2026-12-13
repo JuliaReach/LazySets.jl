@@ -28,7 +28,7 @@ Undocumented implementations:
 * [`dim`](@ref dim(::LazySet))
 * [`isbounded`](@ref isbounded(::LazySet))
 * [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
-* [`isconvextype`](@ref isconvextype(::Type{LazySet}))
+* [`isconvextype`](@ref isconvextype(::Type{<:LazySet}))
 * [`isempty`](@ref isempty(::LazySet))
 * [`isoperationtype`](@ref isoperationtype(::Type{LazySet}))
 * [`isuniversal`](@ref isuniversal(::LazySet))

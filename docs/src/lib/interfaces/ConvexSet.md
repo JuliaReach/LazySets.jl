@@ -33,7 +33,7 @@ This interface defines the following functions (undocumented):
 CurrentModule = LazySets.API
 ```
 
-* [`isconvextype`](@ref isconvextype(::Type{LazySet}))
+* [`isconvextype`](@ref isconvextype(::Type{<:LazySet}))
 * [`linear_combination`](@ref linear_combination(::LazySet, ::LazySet))
 
 ```@meta

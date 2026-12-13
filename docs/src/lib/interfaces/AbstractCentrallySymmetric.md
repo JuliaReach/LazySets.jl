@@ -141,7 +141,7 @@ Inherited from [`LazySet`](@ref):
 * [`minkowski_sum`](@ref minkowski_sum(::LazySet, ::LazySet))
 
 Inherited from [`ConvexSet`](@ref):
-* [`isconvextype`](@ref isconvextype(::Type{ConvexSet}))
+* [`isconvextype`](@ref isconvextype(::Type{<:LazySet}))
 * [`linear_combination`](@ref linear_combination(::ConvexSet, ::ConvexSet))
 
 ## Convenience functions
