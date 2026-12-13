@@ -592,14 +592,13 @@ function binary_search_constraints(d::AbstractVector{N},
 end
 
 """
-    isbounded(P::AbstractHPolygon, [use_type_assumption]::Bool=true)
+# Extended help
 
-Determine whether a polygon in constraint representation is bounded.
+    isbounded(P::AbstractHPolygon, [use_type_assumption]::Bool=true)
 
 ### Input
 
-- `P`                   -- polygon in constraint representation
-- `use_type_assumption` -- (optional, default: `true`) flag for ignoring the
+- `use_type_assumption` -- (optional, default: `true`) flag for relying on the
                            type assumption that polygons are bounded
 
 ### Output

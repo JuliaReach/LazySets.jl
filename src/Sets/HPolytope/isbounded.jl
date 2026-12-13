@@ -1,11 +1,10 @@
 """
-    isbounded(P::HPolytope, [use_type_assumption]::Bool=true)
+# Extended help
 
-Determine whether a polytope in constraint representation is bounded.
+    isbounded(P::HPolytope, [use_type_assumption]::Bool=true)
 
 ### Input
 
-- `P`                   -- polytope in constraint representation
 - `use_type_assumption` -- (optional, default: `true`) flag for ignoring the
                            type assumption that polytopes are bounded
 

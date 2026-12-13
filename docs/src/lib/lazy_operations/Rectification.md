@@ -18,6 +18,18 @@ CurrentModule = LazySets
 ```
 ```@docs
 an_element(::Rectification)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+isbounded(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+isbounded(::Rectification)
 set(::Rectification)
 σ(::AbstractVector, ::Rectification)
 σ(::AbstractVector, ::Rectification{N, <:AbstractHyperrectangle}) where {N}
@@ -26,7 +38,6 @@ set(::Rectification)
 ρ(::AbstractVector, ::Rectification)
 in(::AbstractVector, ::Rectification)
 isempty(::Rectification)
-isbounded(::Rectification)
 to_union_of_projections(::Rectification, ::Bool=false)
 ```
 Undocumented implementations:

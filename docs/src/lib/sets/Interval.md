@@ -206,7 +206,7 @@ Inherited from [`ConvexSet`](@ref):
 
 Inherited from [`AbstractPolytope`](@ref):
 * [`constrained_dimensions`](@ref constrained_dimensions(::AbstractPolytope))
-* [`isbounded`](@ref isbounded(::AbstractPolytope))
+* [`isbounded`](@ref isbounded(::LazySet))
 * [`isboundedtype`](@ref isboundedtype(::Type{<:AbstractPolytope}))
 
 Inherited from [`AbstractCentrallySymmetricPolytope`](@ref):

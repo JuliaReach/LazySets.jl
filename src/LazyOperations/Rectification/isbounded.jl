@@ -1,15 +1,7 @@
 """
+# Extended help
+
     isbounded(R::Rectification)
-
-Check whether a rectification is bounded.
-
-### Input
-
-- `R` -- rectification
-
-### Output
-
-`true` iff the rectification is bounded.
 
 ### Algorithm
 

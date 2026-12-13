@@ -1,15 +1,11 @@
 """
+# Extended help
+
     isbounded(B::Bloating)
 
-Determine whether a bloated set is bounded.
+### Algorithm
 
-### Input
-
-- `B` -- bloated set
-
-### Output
-
-`true` iff the wrapped set is bounded.
+This implementation checks boundedness of the wrapped set.
 """
 function isbounded(B::Bloating)
     return isbounded(B.X)

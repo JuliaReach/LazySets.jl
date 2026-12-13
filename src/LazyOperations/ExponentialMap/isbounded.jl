@@ -1,15 +1,11 @@
 """
+# Extended help
+
     isbounded(em::ExponentialMap)
 
-Check whether an exponential map is bounded.
+### Algorithm
 
-### Input
-
-- `em` -- exponential map
-
-### Output
-
-`true` iff the exponential map is bounded.
+This implementation checks boundedness of the wrapped set.
 """
 function isbounded(em::ExponentialMap)
     return isbounded(em.X)

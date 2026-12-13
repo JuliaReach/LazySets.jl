@@ -1,15 +1,11 @@
 """
+# Extended help
+
     isbounded(ch::ConvexHull)
 
-Check whether the convex hull of two sets is bounded.
+### Algorithm
 
-### Input
-
-- `ch` -- convex hull of two sets
-
-### Output
-
-`true` iff both wrapped sets are bounded.
+This implementation checks boundedness of both wrapped sets.
 """
 function isbounded(ch::ConvexHull)
     return isbounded(ch.X) && isbounded(ch.Y)

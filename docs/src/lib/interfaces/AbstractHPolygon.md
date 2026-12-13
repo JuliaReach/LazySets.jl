@@ -40,6 +40,17 @@ CurrentModule = LazySets
 ```
 ```@docs
 constraints_list(::AbstractHPolygon)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+isbounded(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 isbounded(::AbstractHPolygon, ::Bool=true)
 normalize(P::AbstractHPolygon{N}, p::Real=N(2)) where {N}
 rand(::Type{HPOLYGON}) where {HPOLYGON<:AbstractHPolygon}

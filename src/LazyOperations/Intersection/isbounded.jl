@@ -1,15 +1,7 @@
 """
+# Extended help
+
     isbounded(cap::Intersection)
-
-Check whether an intersection of two sets is bounded.
-
-### Input
-
-- `cap` -- intersection of two sets
-
-### Output
-
-`true` iff the intersection is bounded.
 
 ### Algorithm
 

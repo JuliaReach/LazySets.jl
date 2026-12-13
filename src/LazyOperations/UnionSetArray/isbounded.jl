@@ -1,15 +1,11 @@
 """
+# Extended help
+
     isbounded(cup::UnionSetArray)
 
-Check whether the union of a finite number of sets is bounded.
+### Algorithm
 
-### Input
-
-- `cup` -- union of a finite number of sets
-
-### Output
-
-`true` iff the union is bounded.
+This implementation checks boundedness of all wrapped sets.
 """
 function isbounded(cup::UnionSetArray)
     return all(isbounded, array(cup))
