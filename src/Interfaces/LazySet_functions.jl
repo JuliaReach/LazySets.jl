@@ -109,7 +109,7 @@ isconvextype(::Type{<:LazySet}) = false
 
 ### Algorithm
 
-The default implementation checks `isconvextype(typeof(X))`.
+This implementation checks `isconvextype(typeof(X))`.
 """
 function isconvex(X::LazySet)
     return isconvextype(typeof(X))
