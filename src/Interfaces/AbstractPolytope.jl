@@ -49,7 +49,7 @@ end
 
 ### Algorithm
 
-This algorithm checks whether the `vertices_list` of `P` is empty.
+This implementation checks whether the `vertices_list` of `P` is empty.
 """
 function isempty(P::AbstractPolytope)
     return isempty(vertices_list(P))

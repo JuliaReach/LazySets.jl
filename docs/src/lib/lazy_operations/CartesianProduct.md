@@ -34,11 +34,22 @@ CurrentModule = LazySets
 ```
 ```@docs
 isbounded(::CartesianProduct)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+isempty(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+isempty(::CartesianProduct)
 swap(::CartesianProduct)
 ρ(::AbstractVector, ::CartesianProduct)
 σ(::AbstractVector, ::CartesianProduct)
 in(::AbstractVector, ::CartesianProduct)
-isempty(::CartesianProduct)
 vertices_list(::CartesianProduct)
 linear_map(::AbstractMatrix, ::CartesianProduct)
 volume(::CartesianProduct)
@@ -102,10 +113,21 @@ CurrentModule = LazySets
 ```
 ```@docs
 isbounded(::CartesianProductArray)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+isempty(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+isempty(::CartesianProductArray)
 ρ(::AbstractVector, ::CartesianProductArray)
 σ(::AbstractVector, ::CartesianProductArray)
 in(::AbstractVector, ::CartesianProductArray)
-isempty(::CartesianProductArray)
 vertices_list(::CartesianProductArray)
 linear_map(M::AbstractMatrix, ::CartesianProductArray)
 array(::CartesianProductArray)

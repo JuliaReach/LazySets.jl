@@ -129,7 +129,7 @@ end
 
 ### Algorithm
 
-The result is `true` iff the wrapped set is empty.
+This implementation checks whether the wrapped set is empty.
 """
 function isempty(am::AbstractAffineMap)
     return isempty(set(am))

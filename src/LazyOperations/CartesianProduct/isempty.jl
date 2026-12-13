@@ -1,15 +1,11 @@
 """
+# Extended help
+
     isempty(cp::CartesianProduct)
 
-Check whether a Cartesian product is empty.
+### Algorithm
 
-### Input
-
-- `cp` -- Cartesian product
-
-### Output
-
-`true` iff any of the sub-blocks is empty.
+This implementation checks whether any of the wrapped sets is empty.
 """
 function isempty(cp::CartesianProduct)
     return isempty(cp.X) || isempty(cp.Y)

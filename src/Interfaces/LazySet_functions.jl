@@ -1281,7 +1281,9 @@ function isempty(P::LazySet,
                  use_polyhedra_interface::Bool=false,
                  solver=nothing,
                  backend=nothing) where {W}
-    @assert ispolyhedral(P) "this algorithm requires a polyhedral set"
+    if !ispolyhedral(P)
+        throw(ArgumentError("this algorithm requires a polyhedral set"))
+    end
     clist = constraints_list(P)
     if length(clist) < 2
         # catch corner case because of problems in LP solver for Rationals

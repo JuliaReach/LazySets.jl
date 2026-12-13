@@ -1,15 +1,11 @@
 """
+# Extended help
+
     isempty(cup::UnionSetArray)
 
-Check whether the union of a finite number of sets is empty.
+### Algorithm
 
-### Input
-
-- `cup` -- union of a finite number of sets
-
-### Output
-
-`true` iff the union is empty.
+This implementation checks whether all wrapped sets are empty.
 """
 function isempty(cup::UnionSetArray)
     return all(isempty, array(cup))

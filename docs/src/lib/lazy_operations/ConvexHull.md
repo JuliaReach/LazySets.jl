@@ -20,10 +20,21 @@ CurrentModule = LazySets
 ```
 ```@docs
 isbounded(::ConvexHull)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+isempty(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+isempty(::ConvexHull)
 swap(::ConvexHull)
 ρ(::AbstractVector, ::ConvexHull)
 σ(::AbstractVector, ::ConvexHull)
-isempty(::ConvexHull)
 vertices_list(::ConvexHull)
 ```
 Undocumented implementations:
@@ -68,10 +79,21 @@ CurrentModule = LazySets
 ```
 ```@docs
 isbounded(::ConvexHullArray)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+isempty(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+isempty(::ConvexHullArray)
 ρ(::AbstractVector, ::ConvexHullArray)
 σ(::AbstractVector, ::ConvexHullArray)
 array(::ConvexHullArray)
-isempty(::ConvexHullArray)
 vertices_list(::ConvexHullArray)
 ```
 Undocumented implementations:
