@@ -1,16 +1,7 @@
 """
+# Extended help
+
     constraints_list(ia::IntersectionArray)
-
-Return the list of constraints of an intersection of a finite number of
-(polyhedral) sets.
-
-### Input
-
-- `ia` -- intersection of a finite number of (polyhedral) sets
-
-### Output
-
-The list of constraints of the intersection.
 
 ### Notes
 

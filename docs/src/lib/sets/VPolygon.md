@@ -32,6 +32,18 @@ area(::VPolygon)
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
+constraints_list(::LazySet)
+```
+```@meta
+CurrentModule = LazySets.VPolygonModule
+```
+```@docs
+constraints_list(::VPolygon)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
 rand(::Type{LazySet})
 ```
 ```@meta
@@ -90,7 +102,6 @@ CurrentModule = LazySets.API
 Undocumented implementations:
 
 * [`an_element`](@ref an_element(::LazySet))
-* [`constraints_list`](@ref constraints_list(::LazySet))
 * [`extrema`](@ref extrema(::LazySet))
 * [`extrema`](@ref extrema(::LazySet, ::Int))
 * [`high`](@ref high(::LazySet))

@@ -19,6 +19,7 @@ vertices_list(::ConvexHull)
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`constraints_list`](@ref constraints_list(::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
@@ -43,6 +44,7 @@ vertices_list(::ConvexHullArray)
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`constraints_list`](@ref constraints_list(::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))

@@ -1,15 +1,7 @@
 """
+# Extended help
+
     constraints_list(cap::Intersection)
-
-Return a list of constraints of an intersection of two (polyhedral) sets.
-
-### Input
-
-- `cap` -- intersection of two (polyhedral) sets
-
-### Output
-
-A list of constraints of the intersection.
 
 ### Notes
 

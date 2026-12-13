@@ -1,15 +1,7 @@
 """
+# Extended help
+
     constraints_list(ilm::InverseLinearMap)
-
-Return a list of constraints of a (polyhedral) inverse linear map.
-
-### Input
-
-- `ilm` -- inverse linear map
-
-### Output
-
-A list of constraints of the inverse linear map.
 
 ### Algorithm
 

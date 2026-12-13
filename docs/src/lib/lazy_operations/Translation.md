@@ -30,9 +30,20 @@ CurrentModule = LazySets
 ```
 ```@docs
 center(::Translation)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+constraints_list(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+constraints_list(::Translation)
 ρ(::AbstractVector, ::Translation)
 σ(::AbstractVector, ::Translation)
-constraints_list(::Translation)
 linear_map(::AbstractMatrix, ::Translation)
 in(::AbstractVector, ::Translation)
 ```

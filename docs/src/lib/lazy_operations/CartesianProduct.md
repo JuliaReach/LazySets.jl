@@ -29,7 +29,6 @@ dim(::CartesianProduct)
 isbounded(::CartesianProduct)
 in(::AbstractVector, ::CartesianProduct)
 isempty(::CartesianProduct)
-constraints_list(::CartesianProduct)
 vertices_list(::CartesianProduct)
 linear_map(::AbstractMatrix, ::CartesianProduct)
 volume(::CartesianProduct)
@@ -40,6 +39,7 @@ project(::CartesianProduct{N,<:Interval,<:Union{VPolygon,VPolytope}}, ::Abstract
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`constraints_list`](@ref constraints_list(::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
@@ -73,7 +73,6 @@ dim(::CartesianProductArray)
 isbounded(::CartesianProductArray)
 in(::AbstractVector, ::CartesianProductArray)
 isempty(::CartesianProductArray)
-constraints_list(::CartesianProductArray)
 vertices_list(::CartesianProductArray)
 linear_map(M::AbstractMatrix, ::CartesianProductArray)
 array(::CartesianProductArray)
@@ -85,6 +84,7 @@ substitute_blocks(::CartesianProductArray, ::CartesianProductArray, ::Vector{Tup
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`constraints_list`](@ref constraints_list(::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))

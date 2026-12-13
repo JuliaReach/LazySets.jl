@@ -28,6 +28,17 @@ CurrentModule = LazySets
 ```
 ```@docs
 an_element(::AbstractHPolygon)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+constraints_list(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 constraints_list(::AbstractHPolygon)
 isbounded(::AbstractHPolygon, ::Bool=true)
 normalize(P::AbstractHPolygon{N}, p::Real=N(2)) where {N}

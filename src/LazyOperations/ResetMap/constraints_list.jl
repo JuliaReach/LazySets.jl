@@ -1,15 +1,7 @@
 """
+# Extended help
+
     constraints_list(rm::ResetMap)
-
-Return a list of constraints of a polyhedral reset map.
-
-### Input
-
-- `rm` -- reset map of a polyhedron
-
-### Output
-
-A list of constraints of the reset map.
 
 ### Notes
 

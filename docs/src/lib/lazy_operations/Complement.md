@@ -9,10 +9,21 @@ lower-case "c").
 
 ```@docs
 Complement
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+constraints_list(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+constraints_list(::Complement)
 dim(::Complement)
 in(::AbstractVector, ::Complement)
 isempty(::Complement)
-constraints_list(::Complement)
 ```
 
 Undocumented implementations:

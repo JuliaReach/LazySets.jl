@@ -40,6 +40,9 @@ for N in @tN([Float64, Float32])
     # center
     @test center(X) == center(B)
 
+    # constraints_list (not polyhedral for p = 2)
+    @test_throws ArgumentError constraints_list(X)
+
     # concretize
     B2 = Bloating(B, ε, N(Inf))
     @test concretize(B2) == BallInf(N[0, 0], N(11 // 10))
