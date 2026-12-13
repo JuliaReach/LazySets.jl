@@ -493,7 +493,7 @@ end
 
 ### Algorithm
 
-The default implementation checks `ispolyhedraltype(typeof(X))`.
+This implementation checks `ispolyhedraltype(typeof(X))`.
 """
 function ispolyhedral(X::LazySet)
     return ispolyhedraltype(typeof(X))
