@@ -375,8 +375,7 @@ end
 
 ### Algorithm
 
-The default implementation assumes that the first type parameter is the numeric
-type.
+The default implementation returns the type parameter `N` of `LazySet{N}`.
 """
 function eltype(::Type{<:LazySet{N}}) where {N}
     return N
