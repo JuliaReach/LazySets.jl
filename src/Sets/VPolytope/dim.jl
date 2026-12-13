@@ -1,4 +1,6 @@
 """
+# Extended help
+
     dim(P::VPolytope)
 
 ### Output

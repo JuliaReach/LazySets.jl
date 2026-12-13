@@ -38,6 +38,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test length(I) == 2 && length(cap) == 3
     v = Vector{LazySet{N}}()
     @test array(IntersectionArray(v)) ≡ v
+    @test dim(IntersectionArray(LazySet{N}[])) == -1
 
     # swap
     I2 = swap(I)

@@ -8,7 +8,6 @@ CurrentModule = LazySets
 
 ```@docs
 ExponentialMap
-dim(::ExponentialMap)
 ρ(::AbstractVector, ::ExponentialMap)
 σ(::AbstractVector, ::ExponentialMap)
 in(::AbstractVector, ::ExponentialMap)
@@ -18,6 +17,7 @@ vertices_list(::ExponentialMap)
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`dim`](@ref dim(::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
@@ -46,7 +46,6 @@ get_columns(::SparseMatrixExp, ::AbstractArray{Int})
 
 ```@docs
 ExponentialProjectionMap
-dim(::ExponentialProjectionMap)
 σ(::AbstractVector, ::ExponentialProjectionMap)
 ρ(::AbstractVector, ::ExponentialProjectionMap)
 isbounded(::ExponentialProjectionMap)
@@ -54,6 +53,7 @@ isbounded(::ExponentialProjectionMap)
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`dim`](@ref dim(::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))

@@ -31,7 +31,6 @@ CurrentModule = LazySets
 ```
 ```@docs
 constraints_list(::LinearMap)
-dim(::LinearMap)
 ρ(::AbstractVector, ::LinearMap)
 σ(::AbstractVector, ::LinearMap)
 in(::AbstractVector, ::LinearMap)
@@ -42,6 +41,7 @@ project(S::LazySet, ::AbstractVector{Int}, ::Type{<:LinearMap}, ::Int=dim(S))
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`dim`](@ref dim(::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))

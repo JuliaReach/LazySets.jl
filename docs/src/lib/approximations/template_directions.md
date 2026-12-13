@@ -13,6 +13,7 @@ See also [`overapproximate(X::LazySet, dir::AbstractDirections)`](@ref).
 
 ```@docs
 AbstractDirections
+dim(::AbstractDirections)
 isbounding
 isnormalized
 project(::LazySet, ::AbstractVector{Int}, ::Type{<:AbstractDirections})

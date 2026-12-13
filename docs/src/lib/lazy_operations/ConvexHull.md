@@ -9,7 +9,6 @@ CurrentModule = LazySets
 ```@docs
 ConvexHull
 swap(::ConvexHull)
-dim(::ConvexHull)
 ρ(::AbstractVector, ::ConvexHull)
 σ(::AbstractVector, ::ConvexHull)
 isbounded(::ConvexHull)
@@ -20,6 +19,7 @@ Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
 * [`constraints_list`](@ref constraints_list(::LazySet))
+* [`dim`](@ref dim(::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
@@ -33,6 +33,17 @@ Inherited from [`LazySet`](@ref):
 ```@docs
 ConvexHullArray
 ConvexHull!
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+dim(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 dim(::ConvexHullArray)
 ρ(::AbstractVector, ::ConvexHullArray)
 σ(::AbstractVector, ::ConvexHullArray)

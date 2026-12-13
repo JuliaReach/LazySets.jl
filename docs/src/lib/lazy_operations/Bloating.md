@@ -42,7 +42,6 @@ CurrentModule = LazySets
 ```
 ```@docs
 constraints_list(::Bloating)
-dim(::Bloating)
 σ(::AbstractVector, ::Bloating)
 ρ(::AbstractVector, ::Bloating)
 isbounded(::Bloating)
@@ -52,6 +51,7 @@ ispolyhedral(::Bloating)
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`dim`](@ref dim(::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`high`](@ref high(::LazySet))

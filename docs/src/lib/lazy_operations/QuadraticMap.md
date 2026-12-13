@@ -6,9 +6,9 @@ CurrentModule = LazySets
 
 ```@docs
 QuadraticMap
-dim(::QuadraticMap)
 ```
 
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`dim`](@ref dim(::LazySet))
