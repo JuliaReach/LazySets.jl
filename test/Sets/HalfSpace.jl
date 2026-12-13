@@ -55,7 +55,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # area
     @test_throws DimensionMismatch area(H1)
-    @test_throws AssertionError area(H)  # TODO this should be an ArgumentError
+    @test_throws ArgumentError area(H)
 
     # chebyshev_center_radius
     # TODO `chebyshev_center_radius(H)` should give a hint which library to load (see LazySetsPolyhedraExt.jl)

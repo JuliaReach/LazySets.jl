@@ -833,8 +833,9 @@ end
 
 ### Notes
 
-This algorithm is applicable to any two-dimensional polytopic set `P` whose list
-of vertices can be computed via `vertices_list`.
+This algorithm is applicable to any polytopic set `P` whose list of vertices can
+be computed via `vertices_list`. The three-dimensional case requires the
+packages `GeometryBasics` and `Polyhedra` to be loaded.
 
 ### Algorithm
 
@@ -853,14 +854,15 @@ For 3D inputs, we triangulate the facets and sum the areas of each triangle.
 """
 @validate function area(P::LazySet)
     n = dim(P)
-    @assert ispolytopic(P) "this implementation requires a polytope"
+    if !ispolytopic(P)
+        throw(ArgumentError("this implementation requires a polytope"))
+    end
 
     if n == 2
         vlist = vertices_list(P)
         return _area_vlist_2D(vlist)
     else
-        @assert n == 3 "this function only applies to 2D or 3D sets, but the " *
-                       "given set is $n-dimensional"
+        # n == 3, checked by `@validate`
         return _area_polytope_3D(P)
     end
 end

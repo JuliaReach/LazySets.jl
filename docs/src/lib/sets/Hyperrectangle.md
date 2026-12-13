@@ -131,7 +131,7 @@ Inherited from [`AbstractZonotope`](@ref):
 * [`split`](@ref split(::AbstractZonotope, ::AbstractVector{Int}, ::AbstractVector{Int}))
 
 Inherited from [`AbstractHyperrectangle`](@ref):
-* [`area`](@ref area(::AbstractHyperrectangle))
+* [`area`](@ref area(::LazySet))
 * [`chebyshev_center_radius`](@ref chebyshev_center_radius(::AbstractHyperrectangle))
 * [`constraints_list`](@ref constraints_list(::AbstractHyperrectangle))
 * [`extrema`](@ref extrema(::AbstractHyperrectangle))
