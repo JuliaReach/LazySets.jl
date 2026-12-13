@@ -1,15 +1,11 @@
 """
+# Extended help
+
     isbounded(cp::CartesianProduct)
 
-Check whether a Cartesian product is bounded.
+### Algorithm
 
-### Input
-
-- `cp` -- Cartesian product
-
-### Output
-
-`true` iff both wrapped sets are bounded.
+This implementation checks boundedness of both wrapped sets.
 """
 function isbounded(cp::CartesianProduct)
     return isbounded(cp.X) && isbounded(cp.Y)

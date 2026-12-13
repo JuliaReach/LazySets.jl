@@ -29,6 +29,11 @@ end
 
     isbounded(X::Star; cond_tol::Number=DEFAULT_COND_TOL)
 
+### Input
+
+- `cond_tol` -- (optional) tolerance of matrix condition (used to check whether
+                the matrix is invertible)
+
 ### Algorithm
 
 See [`isbounded(::LazySets.AbstractAffineMap)`](@ref).

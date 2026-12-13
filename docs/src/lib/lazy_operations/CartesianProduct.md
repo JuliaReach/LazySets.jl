@@ -22,10 +22,21 @@ CurrentModule = LazySets
 ```
 ```@docs
 center(::CartesianProduct)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+isbounded(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+isbounded(::CartesianProduct)
 swap(::CartesianProduct)
 ρ(::AbstractVector, ::CartesianProduct)
 σ(::AbstractVector, ::CartesianProduct)
-isbounded(::CartesianProduct)
 in(::AbstractVector, ::CartesianProduct)
 isempty(::CartesianProduct)
 vertices_list(::CartesianProduct)
@@ -79,9 +90,20 @@ CurrentModule = LazySets
 ```
 ```@docs
 dim(::CartesianProductArray)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+isbounded(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+isbounded(::CartesianProductArray)
 ρ(::AbstractVector, ::CartesianProductArray)
 σ(::AbstractVector, ::CartesianProductArray)
-isbounded(::CartesianProductArray)
 in(::AbstractVector, ::CartesianProductArray)
 isempty(::CartesianProductArray)
 vertices_list(::CartesianProductArray)

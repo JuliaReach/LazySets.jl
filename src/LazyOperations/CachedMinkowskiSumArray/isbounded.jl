@@ -1,16 +1,13 @@
 """
+# Extended help
+
     isbounded(cms::CachedMinkowskiSumArray)
 
-Check whether a cached Minkowski sum is bounded.
+### Algorithm
 
-### Input
-
-- `cms` -- cached Minkowski sum
-
-### Output
-
-`true` iff all wrapped sets are bounded.
+This implementation checks boundedness of all wrapped sets.
 """
 function isbounded(cms::CachedMinkowskiSumArray)
+    # TODO this is incorrect if one of the wrapped sets is empty (then the result is empty)
     return all(isbounded, cms.array)
 end

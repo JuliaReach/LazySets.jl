@@ -30,8 +30,17 @@ convert(::Type{HPolytope}, ::Polyhedra.HRep)
 CurrentModule = LazySets.HPolytopeModule
 ```
 
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+isbounded(::LazySet)
+```
+```@meta
+CurrentModule = LazySets.HPolytopeModule
+```
 ```@docs
-isbounded(::HPolytope, ::Bool=true)
+isbounded(::HPolytope)
 ```
 ```@meta
 CurrentModule = LazySets.API

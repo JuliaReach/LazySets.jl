@@ -104,7 +104,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # boundedness
     @test isbounded(p)
-    @test !isbounded(HPolygon{N}(), false)
+    @test !isbounded(HPolygon{N}(); use_type_assumption=false)
     @test_throws AssertionError HPolygon(LinearConstraint{N,Vector{N}}[];
                                          check_boundedness=true)
 
@@ -750,7 +750,7 @@ for N in [Float64]
     addconstraint!(p, c2)
 
     # test boundedness
-    @test isbounded(p, false)
+    @test isbounded(p; use_type_assumption=false)
 
     # is intersection empty
     p3 = convert(HPolygon, Hyperrectangle(; low=N[-1, -1], high=N[1, 1]))

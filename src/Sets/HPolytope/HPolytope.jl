@@ -36,7 +36,7 @@ julia> P = HPolytope([HalfSpace([1.0], 1.0)]);  # x <= 1
 julia> isbounded(P)  # uses the type assumption and does not actually check
 true
 
-julia> isbounded(P, false)  # performs a real boundedness check
+julia> isbounded(P; use_type_assumption=false)  # performs a real boundedness check
 false
 ```
 """
@@ -46,7 +46,9 @@ struct HPolytope{N,VN<:AbstractVector{N}} <: AbstractPolytope{N}
     function HPolytope(constraints::Vector{HalfSpace{N,VN}};
                        check_boundedness::Bool=false) where {N,VN<:AbstractVector{N}}
         P = new{N,VN}(constraints)
-        @assert (!check_boundedness || isbounded(P, false)) "the polytope is not bounded"
+        if check_boundedness
+            @assert isbounded(P; use_type_assumption=false) "the polytope is not bounded"
+        end
         return P
     end
 end

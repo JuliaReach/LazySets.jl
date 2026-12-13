@@ -41,8 +41,19 @@ CurrentModule = LazySets
 ```
 ```@docs
 an_element(::AbstractPolyhedron)
-constrained_dimensions(::AbstractPolyhedron)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+isbounded(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 isbounded(::AbstractPolyhedron)
+constrained_dimensions(::AbstractPolyhedron)
 ```
 ```@meta
 CurrentModule = LazySets.API

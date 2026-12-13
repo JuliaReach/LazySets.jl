@@ -130,7 +130,7 @@ Inherited from [`AbstractCentrallySymmetric`](@ref):
 * [`dim`](@ref dim(::LazySet))
 * [`extrema`](@ref extrema(::AbstractCentrallySymmetric))
 * [`extrema`](@ref extrema(::AbstractCentrallySymmetric, ::Int))
-* [`isbounded`](@ref isbounded(::AbstractCentrallySymmetric))
+* [`isbounded`](@ref isbounded(::LazySet))
 * [`isboundedtype`](@ref isboundedtype(::Type{AbstractCentrallySymmetric}))
 * [`isempty`](@ref isempty(::AbstractCentrallySymmetric))
 * [`isuniversal`](@ref isuniversal(::AbstractCentrallySymmetric, ::Val{W}=Val(false)) where {W})

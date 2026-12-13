@@ -68,9 +68,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch σ(N[0], HPolytope{N}())
 
     # boundedness
-    @test isbounded(p) && isbounded(p, false) && isboundedtype(typeof(p))
+    @test isbounded(p) && isbounded(p; use_type_assumption=false) && isboundedtype(typeof(p))
     p2 = HPolytope{N}()
-    @test isbounded(p2) && !isbounded(p2, false) && isboundedtype(typeof(p2))
+    @test isbounded(p2) && !isbounded(p2; use_type_assumption=false) && isboundedtype(typeof(p2))
 
     # isapprox
     @test p ≈ p && !(p ≈ p2) && !(p2 ≈ p)
@@ -438,9 +438,9 @@ for N in [Float64]
     @test σ(d, p) == N[0, 0]
 
     # boundedness
-    @test isbounded(p) && isbounded(p, false)
+    @test isbounded(p) && isbounded(p; use_type_assumption=false)
     p2 = HPolytope{N}()
-    @test isbounded(p2) && !isbounded(p2, false)
+    @test isbounded(p2) && !isbounded(p2; use_type_assumption=false)
 
     # remove redundant constraints
     P = HPolytope([HalfSpace(N[1, 0], N(1)),

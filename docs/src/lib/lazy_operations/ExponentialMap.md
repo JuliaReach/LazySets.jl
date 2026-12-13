@@ -8,10 +8,21 @@ CurrentModule = LazySets
 
 ```@docs
 ExponentialMap
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+isbounded(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+isbounded(::ExponentialMap)
 ρ(::AbstractVector, ::ExponentialMap)
 σ(::AbstractVector, ::ExponentialMap)
 in(::AbstractVector, ::ExponentialMap)
-isbounded(::ExponentialMap)
 vertices_list(::ExponentialMap)
 ```
 Undocumented implementations:
@@ -46,9 +57,20 @@ get_columns(::SparseMatrixExp, ::AbstractArray{Int})
 
 ```@docs
 ExponentialProjectionMap
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+isbounded(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+isbounded(::ExponentialProjectionMap)
 σ(::AbstractVector, ::ExponentialProjectionMap)
 ρ(::AbstractVector, ::ExponentialProjectionMap)
-isbounded(::ExponentialProjectionMap)
 ```
 Undocumented implementations:
 

@@ -553,27 +553,20 @@ function an_element(P::AbstractPolyhedron; solver=default_lp_solver(eltype(P)))
 end
 
 """
-    isbounded(P::AbstractPolyhedron; [solver]=default_lp_solver(eltype(P)))
+# Extended help
 
-Check whether a polyhedron is bounded.
+    isbounded(P::AbstractPolyhedron; [solver]=default_lp_solver(eltype(P)))
 
 ### Input
 
-- `P`       -- polyhedron
-- `solver`  -- (optional, default: `default_lp_solver(N)`) the backend used
-               to solve the linear program
-
-### Output
-
-`true` iff the polyhedron is bounded
+- `solver` -- (optional, default: `default_lp_solver(N)`) the backend used to
+              solve the linear program
 
 ### Algorithm
 
-We first check whether the polyhedron has more than `dim(P)` constraints and, if
-so, whether the constraints are feasible, which is a necessary condition for
-boundedness.
-
-If so, we check boundedness via `_isbounded_stiemke`.
+A polyhedron with at most one constraint is unbounded.
+A feasible polyhedron with at most `dim(P)` constraints is unbounded, too.
+Otherwise, we check boundedness via `_isbounded_stiemke`.
 """
 function isbounded(P::AbstractPolyhedron; solver=default_lp_solver(eltype(P)))
     return isbounded(constraints_list(P); solver=solver)
@@ -581,7 +574,7 @@ end
 
 function isbounded(constraints::AbstractVector{<:HalfSpace{N}};
                    solver=default_lp_solver(N)) where {N}
-    if isempty(constraints)
+    if length(constraints) <= 1
         return false
     elseif length(constraints) <= dim(first(constraints))
         # need at least n+1 constraints to be bounded unless infeasible

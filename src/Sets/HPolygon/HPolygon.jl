@@ -57,7 +57,9 @@ struct HPolygon{N,VN<:AbstractVector{N}} <: AbstractHPolygon{N}
                 remove_redundant_constraints!(P)
             end
         end
-        @assert (!check_boundedness || isbounded(P, false)) "the polygon is not bounded"
+        if check_boundedness
+            @assert isbounded(P; use_type_assumption=false) "the polygon is not bounded"
+        end
         return P
     end
 end

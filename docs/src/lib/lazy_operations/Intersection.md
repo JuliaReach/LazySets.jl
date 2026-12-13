@@ -20,12 +20,23 @@ CurrentModule = LazySets
 ```
 ```@docs
 constraints_list(::Intersection)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+isbounded(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+isbounded(::Intersection)
 ρ(::AbstractVector, ::Intersection)
 ρ(::AbstractVector, ::Intersection{N, S1, S2}) where {N, S1<:LazySet, S2<:Union{HalfSpace, Hyperplane, Line2D}}
 ρ(::AbstractVector, ::Intersection{N, S1, S2}) where {N, S1<:LazySet, S2<:AbstractPolyhedron}
 ρ(::AbstractVector, ::Intersection{N, S1, S2}) where {N, S1<:AbstractPolyhedron, S2<:AbstractPolyhedron}
 σ(::AbstractVector, ::Intersection)
-isbounded(::Intersection)
 isempty(::Intersection)
 in(::AbstractVector, ::Intersection)
 vertices_list(::Intersection)
@@ -85,8 +96,19 @@ CurrentModule = LazySets
 ```
 ```@docs
 dim(::IntersectionArray)
-σ(::AbstractVector, ::IntersectionArray)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+isbounded(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 isbounded(::IntersectionArray)
+σ(::AbstractVector, ::IntersectionArray)
 in(::AbstractVector, ::IntersectionArray)
 array(::IntersectionArray)
 ```

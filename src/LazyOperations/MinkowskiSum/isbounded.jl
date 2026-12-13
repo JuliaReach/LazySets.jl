@@ -1,15 +1,11 @@
 """
+# Extended help
+
     isbounded(ms::MinkowskiSum)
 
-Check whether a Minkowski sum of two sets is bounded.
+### Algorithm
 
-### Input
-
-- `ms` -- Minkowski sum of two sets
-
-### Output
-
-`true` iff both wrapped sets are bounded.
+This implementation checks boundedness of both wrapped sets.
 """
 function isbounded(ms::MinkowskiSum)
     return isbounded(ms.X) && isbounded(ms.Y)

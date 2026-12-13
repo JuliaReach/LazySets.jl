@@ -1,15 +1,11 @@
 """
+# Extended help
+
     isbounded(cha::ConvexHullArray)
 
-Check whether a convex hull of a finite number of sets is bounded.
+### Algorithm
 
-### Input
-
-- `cha` -- convex hull of a finite number of sets
-
-### Output
-
-`true` iff all wrapped sets are bounded.
+This implementation checks boundedness of all wrapped sets.
 """
 function isbounded(cha::ConvexHullArray)
     isboundedtype(typeof(cha)) && return true

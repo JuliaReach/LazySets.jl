@@ -117,7 +117,7 @@ Inherited from [`AbstractPolygon`](@ref):
 Inherited from [`AbstractHPolygon`](@ref):
 * [`an_element`](@ref an_element(::AbstractHPolygon))
 * [`constraints_list`](@ref constraints_list(::AbstractHPolygon))
-* [`isbounded`](@ref isbounded(::AbstractHPolygon, ::Bool=true))
+* [`isbounded`](@ref isbounded(::AbstractHPolygon))
 * [`normalize`](@ref normalize(::AbstractHPolygon{N}, p::Real=N(2)) where {N})
 * [`rand`](@ref rand(::Type{HPOLYGON}) where {HPOLYGON<:AbstractHPolygon})
 * [`remove_redundant_constraints!`](@ref remove_redundant_constraints!(::AbstractHPolygon))

@@ -1,15 +1,7 @@
 """
+# Extended help
+
     isbounded(ia::IntersectionArray)
-
-Check whether an intersection of a finite number of sets is bounded.
-
-### Input
-
-- `ia` -- intersection of a finite number of sets
-
-### Output
-
-`true` iff the intersection is bounded.
 
 ### Algorithm
 
