@@ -69,7 +69,6 @@ Inherited from [`LazySet`](@ref):
 * `copy(::LazySet)`
 * [`diameter`](@ref diameter(::LazySet, ::Real))
 * [`eltype`](@ref eltype(::Type{<:LazySet}))
-* [`high`](@ref high(::LazySet))
 * [`isconvex`](@ref isconvex(::LazySet))
 * [`isoperation`](@ref isoperation(::LazySet))
 * [`ispolyhedral`](@ref ispolyhedral(::LazySet))
@@ -109,8 +108,9 @@ Inherited from [`AbstractCentrallySymmetric`](@ref):
 * [`isuniversal`](@ref isuniversal(::AbstractCentrallySymmetric, ::Val{W}=Val(false)) where {W})
 
 Inherited from [`AbstractBallp`](@ref):
+* [`high`](@ref high(::LazySet))
+* [`high`](@ref high(::LazySet, ::Int))
 * [`low`](@ref low(::AbstractBallp, ::Int))
-* [`high`](@ref high(::AbstractBallp, ::Int))
 * [`in`](@ref in(::AbstractVector, ::AbstractBallp))
 * [`ρ`](@ref ρ(::AbstractVector, ::AbstractBallp))
 * [`σ`](@ref σ(::AbstractVector, ::AbstractBallp))

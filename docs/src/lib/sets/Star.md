@@ -148,8 +148,8 @@ Inherited from [`ConvexSet`](@ref):
 Inherited from [`AbstractPolyhedron`](@ref):
 * [`extrema`](@ref extrema(::LazySet))
 * [`extrema`](@ref extrema(::LazySet, ::Int))
-* [`high`](@ref high(::AbstractPolyhedron))
-* [`high`](@ref high(::AbstractPolyhedron, ::Int))
+* [`high`](@ref high(::LazySet))
+* [`high`](@ref high(::LazySet, ::Int))
 * [`ispolyhedral`](@ref ispolyhedral(::AbstractPolyhedron))
 * [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{AbstractPolyhedron}))
 * [`isuniversal`](@ref isuniversal(::AbstractPolyhedron, ::Val{W}=Val(false)) where {W})

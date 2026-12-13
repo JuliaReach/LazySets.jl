@@ -185,7 +185,15 @@ function _low_vlist(X::LazySet)
     return [_low_vlist(vlist, i) for i in 1:n]
 end
 
-# Note: this method cannot be documented due to a bug in Julia
+"""
+# Extended help
+
+    high(X::LazySet, i::Int)
+
+### Algorithm
+
+This implementation computes the support function along the `i`-th unit vector.
+"""
 @validate function high(X::LazySet, i::Int)
     return _high(X, i)
 end
@@ -215,7 +223,7 @@ end
 
 ### Algorithm
 
-The default implementation applies `high` in each dimension.
+This implementation applies `high` in each dimension.
 """
 function high(X::LazySet)
     return _high(X)
