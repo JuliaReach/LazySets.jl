@@ -1262,7 +1262,9 @@ end
 
 ### Notes
 
-This implementation assumes that `P` is polyhedral.
+This implementation assumes that `P` is polyhedral, except for computing a
+witness: for a non-polyhedral set, the witness is obtained from `isempty(P)`
+(without witness) and `an_element(P)`.
 
 The default value of the `backend` is set internally and depends on whether the
 `use_polyhedra_interface` option is set.
@@ -1282,6 +1284,11 @@ function isempty(P::LazySet,
                  solver=nothing,
                  backend=nothing) where {W}
     if !ispolyhedral(P)
+        if W
+            # fall back to the emptiness check without witness (a type-specific
+            # method if available; otherwise this method throws an error below)
+            return isempty(P) ? (true, eltype(P)[]) : (false, an_element(P))
+        end
         throw(ArgumentError("this algorithm requires a polyhedral set"))
     end
     clist = constraints_list(P)
