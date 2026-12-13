@@ -40,7 +40,7 @@ CurrentModule = LazySets.API
 ```
 
 Undocumented implementations:
-* [`isoperationtype`](@ref isoperationtype(::Type{LazySet}))
+* [`isoperationtype`](@ref isoperationtype(::Type{<:LazySet}))
 
 ```@meta
 CurrentModule = LazySets

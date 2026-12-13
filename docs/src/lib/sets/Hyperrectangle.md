@@ -61,7 +61,7 @@ CurrentModule = LazySets
 ```@meta
 CurrentModule = LazySets.API
 ```
-* [`isoperationtype`](@ref isoperationtype(::Type{LazySet}))
+* [`isoperationtype`](@ref isoperationtype(::Type{<:LazySet}))
 * [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))
 * [`scale`](@ref scale(::Real, ::LazySet))
 * [`scale!`](@ref scale!(::Real, ::LazySet))

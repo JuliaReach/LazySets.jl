@@ -98,7 +98,7 @@ Undocumented implementations:
 * [`center`](@ref center(::LazySet))
 * [`high`](@ref high(::LazySet))
 * [`high`](@ref high(::LazySet, ::Int))
-* [`isoperationtype`](@ref isoperationtype(::Type{LazySet}))
+* [`isoperationtype`](@ref isoperationtype(::Type{<:LazySet}))
 * [`low`](@ref low(::LazySet))
 * [`low`](@ref low(::LazySet, ::Int))
 * [`project`](@ref project(::LazySet, ::AbstractVector{Int}))

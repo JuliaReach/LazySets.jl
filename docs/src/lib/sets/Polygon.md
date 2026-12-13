@@ -30,7 +30,7 @@ Undocumented implementations:
 * [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
 * [`isconvextype`](@ref isconvextype(::Type{<:LazySet}))
 * [`isempty`](@ref isempty(::LazySet))
-* [`isoperationtype`](@ref isoperationtype(::Type{LazySet}))
+* [`isoperationtype`](@ref isoperationtype(::Type{<:LazySet}))
 * [`isuniversal`](@ref isuniversal(::LazySet))
 * [`in`](@ref in(::AbstractVector, ::LazySet))
 * [`scale`](@ref scale(::Real, ::LazySet))

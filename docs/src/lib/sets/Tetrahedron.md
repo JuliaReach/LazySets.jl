@@ -43,7 +43,7 @@ Undocumented implementations:
 
 * [`constraints_list`](@ref constraints_list(::LazySet))
 * [`dim`](@ref dim(::LazySet))
-* [`isoperationtype`](@ref isoperationtype(::Type{LazySet}))
+* [`isoperationtype`](@ref isoperationtype(::Type{<:LazySet}))
 * [`rand`](@ref rand(::Type{<:LazySet}))
 
 ```@meta

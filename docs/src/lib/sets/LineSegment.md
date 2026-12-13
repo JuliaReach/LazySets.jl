@@ -115,7 +115,7 @@ CurrentModule = LazySets.API
 Undocumented implementations:
 * [`center`](@ref center(::LazySet))
 * [`dim`](@ref dim(::LazySet))
-* [`isoperationtype`](@ref isoperationtype(::Type{LazySet}))
+* [`isoperationtype`](@ref isoperationtype(::Type{<:LazySet}))
 * [`vertices_list`](@ref vertices_list(::LazySet))
 * [`scale`](@ref scale(::Real, ::LazySet))
 * [`scale!`](@ref scale!(::Real, ::LazySet))

@@ -68,7 +68,7 @@ Undocumented implementations:
 * `copy(::Zonotope)`
 * [`center`](@ref center(::LazySet))
 * [`high`](@ref high(::LazySet, ::Int))
-* [`isoperationtype`](@ref isoperationtype(::Type{LazySet}))
+* [`isoperationtype`](@ref isoperationtype(::Type{<:LazySet}))
 * [`low`](@ref low(::LazySet, ::Int))
 ```@meta
 CurrentModule = LazySets
