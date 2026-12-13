@@ -807,8 +807,8 @@ end
 
 ### Algorithm
 
-The default implementation checks whether the set type of the input is an
-operation type using [`isoperationtype(::Type{<:LazySet})`](@ref).
+This implementation checks whether the set type of the input is an operation
+type using [`isoperationtype(::Type{<:LazySet})`](@ref).
 
 ### Examples
 
