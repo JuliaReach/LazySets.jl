@@ -196,6 +196,18 @@ high(::LazySet)
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
+high(::LazySet, ::Int)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+high(::LazySet, ::Int)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
 isbounded(::LazySet)
 ```
 ```@meta
@@ -554,7 +566,6 @@ CurrentModule = LazySets.API
 
 Undocumented implementations:
 
-* [`high`](@ref high(::LazySet, ::Int))
 * [`low`](@ref low(::LazySet, ::Int))
 * [`exact_sum`](@ref exact_sum(::LazySet, ::LazySet))
 * [`linear_combination`](@ref linear_combination(::LazySet, ::LazySet))

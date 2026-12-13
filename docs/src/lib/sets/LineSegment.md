@@ -179,8 +179,8 @@ Inherited from [`AbstractCentrallySymmetricPolytope`](@ref):
 * [`isuniversal`](@ref isuniversal(::AbstractCentrallySymmetricPolytope, ::Val{W}=Val(false)) where {W})
 
 Inherited from [`AbstractZonotope`](@ref):
-* [`high`](@ref high(::AbstractZonotope))
-* [`high`](@ref high(::AbstractZonotope, ::Int))
+* [`high`](@ref high(::LazySet))
+* [`high`](@ref high(::LazySet, ::Int))
 * [`low`](@ref low(::AbstractZonotope))
 * [`low`](@ref low(::AbstractZonotope, ::Int))
 * [`order`](@ref order(::AbstractZonotope))

@@ -161,7 +161,7 @@ Inherited from [`AbstractCentrallySymmetricPolytope`](@ref):
 Inherited from [`AbstractZonotope`](@ref):
 * [`constraints_list`](@ref constraints_list(::AbstractZonotope))
 * [`constraints_list`](@ref constraints_list(::AbstractZonotope{<:AbstractFloat}))
-* [`high`](@ref high(::AbstractZonotope))
+* [`high`](@ref high(::LazySet))
 * [`low`](@ref low(::AbstractZonotope))
 * [`order`](@ref order(::AbstractZonotope))
 * [`reflect`](@ref reflect(::AbstractZonotope))
