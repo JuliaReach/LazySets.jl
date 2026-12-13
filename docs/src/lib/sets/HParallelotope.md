@@ -85,7 +85,7 @@ CurrentModule = LazySets
 ```@meta
 CurrentModule = LazySets.API
 ```
-* [`isoperationtype`](@ref isoperationtype(::Type{LazySet}))
+* [`isoperationtype`](@ref isoperationtype(::Type{<:LazySet}))
 
 ```@meta
 CurrentModule = LazySets

@@ -54,7 +54,7 @@ CurrentModule = LazySets.API
 Undocumented implementations:
 
 * `copy(::Singleton)`
-* [`isoperationtype`](@ref isoperationtype(::Type{LazySet}))
+* [`isoperationtype`](@ref isoperationtype(::Type{<:LazySet}))
 * [`rectify`](@ref rectify(::LazySet))
 * [`linear_map`](@ref linear_map(::AbstractMatrix, ::LazySet))
 * [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))

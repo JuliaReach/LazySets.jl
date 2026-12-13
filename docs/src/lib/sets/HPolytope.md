@@ -135,7 +135,7 @@ CurrentModule = LazySets.API
 Undocumented implementations:
 * [`constraints_list`](@ref constraints_list(::LazySet))
 * [`isempty`](@ref isempty(::LazySet))
-* [`isoperationtype`](@ref isoperationtype(::Type{LazySet}))
+* [`isoperationtype`](@ref isoperationtype(::Type{<:LazySet}))
 * [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))
 * [`minkowski_sum`](@ref minkowski_sum(::LazySet, ::LazySet))
 
