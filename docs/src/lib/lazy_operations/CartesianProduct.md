@@ -30,7 +30,7 @@ Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
 * [`radius`](@ref radius(::LazySet, ::Real))
 * [`diameter`](@ref diameter(::LazySet, ::Real))
-* [`an_element`](@ref an_element(::LazySet)
+* [`an_element`](@ref an_element(::LazySet))
 * [`reflect`](@ref reflect(::LazySet))
 
 ## [``n``-ary Cartesian product (CartesianProductArray)](@id def_CartesianProductArray)
@@ -60,5 +60,5 @@ Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
 * [`radius`](@ref radius(::LazySet, ::Real))
 * [`diameter`](@ref diameter(::LazySet, ::Real))
-* [`an_element`](@ref an_element(::LazySet)
+* [`an_element`](@ref an_element(::LazySet))
 * [`reflect`](@ref reflect(::LazySet))

@@ -111,9 +111,12 @@ end
 """
 # Extended help
 
+    an_element(am::AbstractAffineMap)
+
 ### Algorithm
 
-The implementation relies on the `an_element` method of the wrapped set.
+This implementation applies the affine map to the result of `an_element` for
+the wrapped set.
 """
 function an_element(am::AbstractAffineMap)
     return matrix(am) * an_element(set(am)) + vector(am)

@@ -1,20 +1,11 @@
 """
+# Extended help
+
     an_element(tr::Translation)
 
-Return some element of a translation.
+### Algorithm
 
-### Input
-
-- `tr` -- translation of a set
-
-### Output
-
-An element in the translation.
-
-### Notes
-
-This function first asks for `an_element` of the wrapped set, then translates
-this element according to the given translation vector.
+This implementation translates the result of `an_element` for the wrapped set.
 """
 function an_element(tr::Translation)
     return an_element(tr.X) + tr.v

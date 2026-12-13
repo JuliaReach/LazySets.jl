@@ -3,7 +3,7 @@
 
     an_element(hs::HalfSpace)
 
-### Output
+### Algorithm
 
 This method computes an element on the defining hyperplane and then moves inside
 the half-space region for a robust result.

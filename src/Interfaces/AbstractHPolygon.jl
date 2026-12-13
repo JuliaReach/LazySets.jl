@@ -197,21 +197,23 @@ function constraints_list(P::AbstractHPolygon)
 end
 
 """
+# Extended help
+
     an_element(P::AbstractHPolygon)
 
-Return some element of a polygon in constraint representation.
+### Algorithm
 
-### Input
+The result is a vertex of the polygon (the first one in the order of the
+constraints).
 
-- `P` -- polygon in constraint representation
+### Notes
 
-### Output
-
-A vertex of the polygon in constraint representation (the first one in the order
-of the constraints).
+This implementation does not check whether the polygon is empty. If it is, the
+result is not contained in the polygon (instead of an error being thrown).
 """
 function an_element(P::AbstractHPolygon)
     @assert length(P.constraints) >= 2 "polygon has less than two constraints"
+    # TODO for an empty polygon, this does not throw an error but returns a point outside the set
     return _intersection_line2d_point(P.constraints[1], P.constraints[2])
 end
 

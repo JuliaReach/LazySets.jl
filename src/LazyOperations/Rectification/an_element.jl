@@ -1,16 +1,11 @@
 """
+# Extended help
+
     an_element(R::Rectification)
 
-Return some element of a rectification.
+### Algorithm
 
-### Input
-
-- `R` -- rectification
-
-### Output
-
-An element in the rectification.
-The implementation relies on the `an_element` function of the wrapped set.
+This implementation rectifies the result of `an_element` for the wrapped set.
 """
 function an_element(R::Rectification)
     return rectify(an_element(R.X))

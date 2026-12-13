@@ -1,4 +1,6 @@
 function an_element(P::VPolygon)
-    @assert !isempty(P.vertices) "the polygon has no vertices"
+    if isempty(P.vertices)
+        throw(ArgumentError("an empty set does not contain any element"))
+    end
     return P.vertices[1]
 end

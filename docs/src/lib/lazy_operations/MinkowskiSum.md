@@ -23,7 +23,7 @@ Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
 * [`radius`](@ref radius(::LazySet, ::Real))
 * [`diameter`](@ref diameter(::LazySet, ::Real))
-* [`an_element`](@ref an_element(::LazySet)
+* [`an_element`](@ref an_element(::LazySet))
 * [`reflect`](@ref reflect(::LazySet))
 
 ## [``n``-ary Minkowski sum (MinkowskiSumArray)](@id def_MinkowskiSumArray)
@@ -43,7 +43,7 @@ Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
 * [`radius`](@ref radius(::LazySet, ::Real))
 * [`diameter`](@ref diameter(::LazySet, ::Real))
-* [`an_element`](@ref an_element(::LazySet)
+* [`an_element`](@ref an_element(::LazySet))
 * [`reflect`](@ref reflect(::LazySet))
 
 ## [``n``-ary Minkowski sum with cache (CachedMinkowskiSumArray)](@id def_CachedMinkowskiSumArray)

@@ -30,6 +30,15 @@ CurrentModule = LazySets
 
 This interface defines the following functions:
 
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+an_element(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
 ```@docs
 an_element(::AbstractPolyhedron)
 constrained_dimensions(::AbstractPolyhedron)

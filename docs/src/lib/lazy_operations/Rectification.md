@@ -6,6 +6,18 @@ CurrentModule = LazySets
 
 ```@docs
 Rectification
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+an_element(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+an_element(::Rectification)
 set(::Rectification)
 dim(::Rectification)
 σ(::AbstractVector, ::Rectification)
@@ -13,7 +25,6 @@ dim(::Rectification)
 σ(::AbstractVector, ::Rectification{N, <:CartesianProduct}) where {N}
 σ(::AbstractVector, ::Rectification{N, <:CartesianProductArray}) where {N}
 ρ(::AbstractVector, ::Rectification)
-an_element(::Rectification)
 in(::AbstractVector, ::Rectification)
 isempty(::Rectification)
 isbounded(::Rectification)

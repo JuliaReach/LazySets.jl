@@ -6,10 +6,21 @@ CurrentModule = LazySets
 
 ```@docs
 ResetMap
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+an_element(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+an_element(::ResetMap)
 dim(::ResetMap)
 ρ(::AbstractVector, ::ResetMap)
 σ(::AbstractVector, ::ResetMap)
-an_element(::ResetMap)
 matrix(::ResetMap)
 vector(::ResetMap)
 set(::ResetMap)
