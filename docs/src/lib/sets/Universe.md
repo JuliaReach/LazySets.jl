@@ -81,7 +81,7 @@ CurrentModule = LazySets.API
 * [`diameter`](@ref diameter(::LazySet, ::Real=Inf))
 * [`dim`](@ref dim(::LazySet))
 * [`isbounded`](@ref isbounded(::LazySet))
-* [`isboundedtype`](@ref isboundedtype(::Type{LazySet}))
+* [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
 * [`isempty`](@ref isempty(::LazySet))
 * [`isoperationtype`](@ref isoperationtype(::Type{LazySet}))
 * [`isuniversal`](@ref isuniversal(::LazySet, ::Union{Val,Bool}=Val(false)))

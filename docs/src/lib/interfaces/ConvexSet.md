@@ -56,7 +56,7 @@ Inherited from [`LazySet`](@ref):
 * [`high`](@ref high(::LazySet))
 * [`high`](@ref high(::LazySet, ::Int))
 * [`isbounded`](@ref isbounded(::LazySet))
-* [`isboundedtype`](@ref isboundedtype(::Type{LazySet}))
+* [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
 * [`isempty`](@ref isempty(::LazySet))
 * [`isoperation`](@ref isoperation(::LazySet))
 * [`ispolyhedral`](@ref ispolyhedral(::LazySet))

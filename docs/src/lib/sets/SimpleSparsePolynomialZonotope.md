@@ -174,7 +174,7 @@ Inherited from [`AbstractPolynomialZonotope`](@ref):
 * [`center`](@ref center(::LazySet, ::Int))
 * [`dim`](@ref dim(::LazySet))
 * [`isbounded`](@ref isbounded(::LazySet))
-* [`isboundedtype`](@ref isboundedtype(::Type{AbstractPolynomialZonotope}))
+* [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
 * [`isempty`](@ref isempty(::AbstractPolynomialZonotope))
 * [`isuniversal`](@ref isuniversal(::AbstractPolynomialZonotope))
 * [`order`](@ref order(::AbstractPolynomialZonotope))
