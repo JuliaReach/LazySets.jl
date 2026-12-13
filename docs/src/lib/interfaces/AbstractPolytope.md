@@ -82,7 +82,7 @@ CurrentModule = LazySets.API
 Undocumented implementations:
 
 * [`isbounded`](@ref isbounded(::LazySet))
-* [`isboundedtype`](@ref isboundedtype(::Type{LazySet}))
+* [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
 * [`minkowski_sum`](@ref minkowski_sum(::LazySet, ::LazySet))
 
 ```@meta

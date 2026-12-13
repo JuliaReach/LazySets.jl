@@ -106,7 +106,7 @@ Inherited from [`AbstractPolytope`](@ref):
 * [`constrained_dimensions`](@ref constrained_dimensions(::AbstractPolytope))
 * [`isempty`](@ref isempty(::AbstractPolytope))
 * [`isuniversal`](@ref isuniversal(::AbstractPolytope, ::Val{W}=Val(false)) where {W})
-* [`isboundedtype`](@ref isboundedtype(::Type{AbstractPolytope}))
+* [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
 * [`issubset`](@ref issubset(::AbstractPolytope, ::AbstractPolyhedron))
 * [`minkowski_sum`](@ref minkowski_sum(::AbstractPolytope, ::AbstractPolytope))
 

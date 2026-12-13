@@ -168,7 +168,7 @@ Inherited from [`AbstractPolyhedron`](@ref):
 Inherited from [`AbstractPolytope`](@ref):
 * [`constrained_dimensions`](@ref constrained_dimensions(::AbstractPolytope))
 * [`isbounded`](@ref isbounded(::LazySet))
-* [`isboundedtype`](@ref isboundedtype(::Type{LazySet}))
+* [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
 * [`volume`](@ref volume(::AbstractPolytope))
 
 Inherited from [`AbstractCentrallySymmetricPolytope`](@ref):

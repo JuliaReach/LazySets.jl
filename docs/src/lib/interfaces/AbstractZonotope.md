@@ -217,7 +217,7 @@ Inherited from [`AbstractPolyhedron`](@ref):
 
 Inherited from [`AbstractPolytope`](@ref):
 * [`isbounded`](@ref isbounded(::LazySet))
-* [`isboundedtype`](@ref isboundedtype(::Type{AbstractPolytope}))
+* [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
 * [`volume`](@ref volume(::AbstractPolytope))
 * [`issubset`](@ref issubset(::AbstractPolytope, ::LazySet, ::Val=Val(false)))
 
