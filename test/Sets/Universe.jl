@@ -68,7 +68,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # constraints
     citer = @inferred constraints(U)
-    @test isempty(citer) && eltype(citer) <: AbstractVector{N}
+    @test isempty(citer) && eltype(citer) <: HalfSpace{N}
 
     # convex_hull (unary)
     U2 = @inferred convex_hull(U)
