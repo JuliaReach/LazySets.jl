@@ -146,14 +146,14 @@ for N in @tN([Float64, Float32, Rational{Int}])
     Uarr = UnionSetArray([X, B1])
     @test isbounded(Uarr) && !isboundedtype(typeof(Uarr))
 
-    # ispolyhedral
-    @test_throws ArgumentError ispolyhedral(UXY)
+    # ispolyhedral (conservative answer)
+    @test !ispolyhedral(UXY)
     X = BallInf(N[1, 1], N(1))
     UXY = UnionSet(X, B1)
-    @test_throws ArgumentError ispolyhedral(UXY)
-    if N isa AbstractFloat
+    @test !ispolyhedral(UXY)
+    if N <: AbstractFloat
         U2 = UnionSet(B1, Ball2(zeros(N, 2), N(1)))
-        @test_throws ArgumentError ispolyhedral(U2)
+        @test !ispolyhedral(U2)
     end
 
     # volume
