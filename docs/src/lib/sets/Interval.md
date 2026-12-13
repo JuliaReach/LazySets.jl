@@ -210,7 +210,7 @@ Inherited from [`AbstractPolytope`](@ref):
 * [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
 
 Inherited from [`AbstractCentrallySymmetricPolytope`](@ref):
-* [`isempty`](@ref isempty(::AbstractCentrallySymmetricPolytope))
+* [`isempty`](@ref isempty(::LazySet))
 * [`isuniversal`](@ref isuniversal(::AbstractCentrallySymmetricPolytope, ::Val{W}=Val(false)) where {W})
 
 Inherited from [`AbstractZonotope`](@ref):

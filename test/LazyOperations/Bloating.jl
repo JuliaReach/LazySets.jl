@@ -28,6 +28,12 @@ for N in @tN([Float64, Float32])
 
     # isempty
     @test !isempty(X) && !isempty(X⁻) && isempty(Y) && !isempty(Z)
+    # witness via the fallback for non-polyhedral sets
+    @test !ispolyhedral(X) && !ispolyhedral(Y)
+    res, w = isempty(X, Val(true))
+    @test !res && w isa AbstractVector{N} && w ∈ B  # TODO `in` is not implemented for `Bloating`, but `B ⊆ X`
+    res, w = isempty(Y, true)
+    @test res && w isa Vector{N} && isempty(w)
 
     # an_element
     for S in [X, Z]

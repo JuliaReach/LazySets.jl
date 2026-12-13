@@ -1,15 +1,11 @@
 """
+# Extended help
+
     isempty(R::Rectification)
 
-Check whether a rectification is empty.
+### Algorithm
 
-### Input
-
-- `R` -- rectification
-
-### Output
-
-`true` iff the wrapped set is empty.
+This implementation checks whether the wrapped set is empty.
 """
 function isempty(R::Rectification)
     return isempty(R.X)

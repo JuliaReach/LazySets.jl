@@ -74,7 +74,6 @@ CurrentModule = LazySets
 ```
 
 Inherited from [`LazySet`](@ref):
-* [`area`](@ref area(::LazySet))
 * [`complement`](@ref complement(::LazySet))
 * [`concretize`](@ref concretize(::LazySet))
 * [`constraints`](@ref constraints(::LazySet))
@@ -118,7 +117,7 @@ Inherited from [`AbstractPolytope`](@ref):
 Inherited from [`AbstractCentrallySymmetricPolytope`](@ref):
 * [`an_element`](@ref an_element(::AbstractCentrallySymmetricPolytope))
 * [`dim`](@ref dim(::LazySet))
-* [`isempty`](@ref isempty(::AbstractCentrallySymmetricPolytope))
+* [`isempty`](@ref isempty(::LazySet))
 * [`isuniversal`](@ref isuniversal(::AbstractCentrallySymmetricPolytope))
 
 Inherited from [`AbstractZonotope`](@ref):
@@ -137,7 +136,6 @@ Inherited from [`AbstractHyperrectangle`](@ref):
 * [`extrema`](@ref extrema(::LazySet))
 * [`extrema`](@ref extrema(::LazySet, ::Int))
 * [`generators`](@ref generators(::AbstractHyperrectangle))
-* [`genmat`](@ref genmat(::AbstractHyperrectangle))
 * [`high`](@ref high(::LazySet))
 * [`high`](@ref high(::LazySet, ::Int))
 * [`isflat`](@ref isflat(::Hyperrectangle))

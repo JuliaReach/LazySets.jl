@@ -1,15 +1,11 @@
 """
+# Extended help
+
     isempty(cpa::CartesianProductArray)
 
-Check whether a Cartesian product of a finite number of sets is empty.
+### Algorithm
 
-### Input
-
-- `cpa` -- Cartesian product of a finite number of sets
-
-### Output
-
-`true` iff any of the sub-blocks is empty.
+This implementation checks whether any of the wrapped sets is empty.
 """
 function isempty(cpa::CartesianProductArray)
     return any(isempty, array(cpa))

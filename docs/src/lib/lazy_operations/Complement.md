@@ -21,8 +21,19 @@ CurrentModule = LazySets
 ```
 ```@docs
 constraints_list(::Complement)
-in(::AbstractVector, ::Complement)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+isempty(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 isempty(::Complement)
+in(::AbstractVector, ::Complement)
 ```
 
 Undocumented implementations:

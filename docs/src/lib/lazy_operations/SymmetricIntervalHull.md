@@ -46,7 +46,7 @@ Inherited from [`AbstractPolytope`](@ref):
 * [`isbounded`](@ref isbounded(::LazySet))
 
 Inherited from [`AbstractCentrallySymmetricPolytope`](@ref):
-* [`isempty`](@ref isempty(::AbstractCentrallySymmetricPolytope))
+* [`isempty`](@ref isempty(::LazySet))
 * [`an_element`](@ref an_element(::AbstractCentrallySymmetricPolytope))
 
 Inherited from [`AbstractZonotope`](@ref):
