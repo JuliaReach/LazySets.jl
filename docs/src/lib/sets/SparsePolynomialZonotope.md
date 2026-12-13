@@ -126,7 +126,6 @@ Inherited from [`AbstractPolynomialZonotope`](@ref):
 * [`center`](@ref center(::LazySet, ::Int))
 * [`convex_hull`](@ref convex_hull(::LazySet))
 * [`dim`](@ref dim(::LazySet))
-* [`extrema`](@ref extrema(::AbstractPolynomialZonotope))
 * [`isbounded`](@ref isbounded(::AbstractPolynomialZonotope))
 * [`isboundedtype`](@ref isboundedtype(::Type{AbstractPolynomialZonotope}))
 * [`isempty`](@ref isempty(::AbstractPolynomialZonotope))
@@ -136,6 +135,7 @@ Inherited from [`AbstractPolynomialZonotope`](@ref):
 * [`convex_hull`](@ref convex_hull(::AbstractPolynomialZonotope, ::AbstractPolynomialZonotope))
 
 Inherited from [`AbstractSparsePolynomialZonotope`](@ref):
+* [`extrema`](@ref extrema(::AbstractSparsePolynomialZonotope))
 * [`ngens_dep`](@ref ngens_dep(::AbstractSparsePolynomialZonotope))
 * [`ngens_indep`](@ref ngens_indep(::AbstractSparsePolynomialZonotope))
 * [`nparams`](@ref nparams(::AbstractSparsePolynomialZonotope))

@@ -173,7 +173,6 @@ Inherited from [`LazySet`](@ref):
 Inherited from [`AbstractPolynomialZonotope`](@ref):
 * [`center`](@ref center(::LazySet, ::Int))
 * [`dim`](@ref dim(::LazySet))
-* [`extrema`](@ref extrema(::AbstractPolynomialZonotope))
 * [`isbounded`](@ref isbounded(::AbstractPolynomialZonotope))
 * [`isboundedtype`](@ref isboundedtype(::Type{AbstractPolynomialZonotope}))
 * [`isempty`](@ref isempty(::AbstractPolynomialZonotope))
@@ -181,6 +180,7 @@ Inherited from [`AbstractPolynomialZonotope`](@ref):
 * [`order`](@ref order(::AbstractPolynomialZonotope))
 
 Inherited from [`AbstractSparsePolynomialZonotope`](@ref):
+* [`extrema`](@ref extrema(::AbstractSparsePolynomialZonotope))
 * [`ngens_dep`](@ref ngens_dep(::AbstractSparsePolynomialZonotope))
 * [`nparams`](@ref nparams(::AbstractSparsePolynomialZonotope))
 * [`linear_map`](@ref linear_map(::AbstractMatrix, ::LazySet))

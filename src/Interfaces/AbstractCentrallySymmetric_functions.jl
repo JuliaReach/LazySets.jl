@@ -56,10 +56,6 @@ for T in Base.uniontypes(ACS)  # NOTE: this is an internal function
 
             extrema(S::$($T))
 
-        ### Notes
-
-        The result is equivalent to `(low(S), high(S))`.
-
         ### Algorithm
 
         We compute `high(S)` and then compute the lowest coordinates with the help of
@@ -77,10 +73,6 @@ for T in Base.uniontypes(ACS)  # NOTE: this is an internal function
         # Extended help
 
             extrema(S::$($T), i::Int)
-
-        ### Notes
-
-        The result is equivalent to `(low(S, i), high(S, i))`.
 
         ### Algorithm
 

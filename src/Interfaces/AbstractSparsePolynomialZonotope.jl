@@ -139,7 +139,25 @@ function _remove_redundant_generators_polyzono(c, G, E)
     return cnew, Gnew, Enew
 end
 
+"""
+# Extended help
+
+    extrema(P::AbstractSparsePolynomialZonotope; [algorithm]::String="zonotope")
+
+### Input
+
+- `algorithm` -- (optional; default: `"zonotope"`) algorithm; possible values:
+  - `"zonotope"` -- compute an interval enclosure following
+                    [KochdumperSAB23; Proposition 1](@citet)
+  - `"lowhigh"`  -- use `low` and `high`
+
+### Output
+
+Two vectors with lower and upper bounds of `P` in each dimension. The bounds
+are not necessarily tight.
+"""
 function extrema(P::AbstractSparsePolynomialZonotope; algorithm::String="zonotope")
+    # TODO this should be turned into `overapproximate` for consistency
     if algorithm == "zonotope"
         return _extrema_polynomial_zonotope(P)
     elseif algorithm == "lowhigh"

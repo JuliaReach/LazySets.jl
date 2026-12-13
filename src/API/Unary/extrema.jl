@@ -44,9 +44,5 @@ computed more efficiently.
 
 The resulting points are the lowest and highest corners of the box
 approximation, so they are not necessarily contained in `X`.
-
-### Algorithm
-
-The default implementation computes the extrema via `low` and `high`.
 """
 extrema(::LazySet)

@@ -158,8 +158,8 @@ Inherited from [`ConvexSet`](@ref):
 Inherited from [`AbstractPolyhedron`](@ref):
 * [`an_element`](@ref an_element(::AbstractPolyhedron))
 * [`constrained_dimensions`](@ref constrained_dimensions(::AbstractPolyhedron))
-* [`extrema`](@ref extrema(::AbstractPolyhedron))
-* [`extrema`](@ref extrema(::AbstractPolyhedron, ::Int))
+* [`extrema`](@ref extrema(::LazySet))
+* [`extrema`](@ref extrema(::LazySet, ::Int))
 * [`high`](@ref high(::AbstractPolyhedron))
 * [`high`](@ref high(::AbstractPolyhedron, ::Int))
 * [`isbounded`](@ref isbounded(::AbstractPolyhedron))
