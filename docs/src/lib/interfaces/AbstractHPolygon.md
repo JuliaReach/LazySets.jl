@@ -51,7 +51,7 @@ isbounded(::LazySet)
 CurrentModule = LazySets
 ```
 ```@docs
-isbounded(::AbstractHPolygon, ::Bool=true)
+isbounded(::AbstractHPolygon)
 normalize(P::AbstractHPolygon{N}, p::Real=N(2)) where {N}
 rand(::Type{HPOLYGON}) where {HPOLYGON<:AbstractHPolygon}
 remove_redundant_constraints!(::AbstractHPolygon)

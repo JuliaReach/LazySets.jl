@@ -1,7 +1,7 @@
 """
 # Extended help
 
-    isbounded(P::HPolytope, [use_type_assumption]::Bool=true)
+    isbounded(P::HPolytope; [use_type_assumption]::Bool=true)
 
 ### Input
 
@@ -13,7 +13,7 @@
 `true` if `use_type_assumption` is activated.
 Otherwise, `true` iff `P` is bounded.
 """
-function isbounded(P::HPolytope, use_type_assumption::Bool=true)
+function isbounded(P::HPolytope; use_type_assumption::Bool=true)
     if use_type_assumption
         return true
     end

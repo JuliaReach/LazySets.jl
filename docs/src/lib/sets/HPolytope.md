@@ -40,7 +40,7 @@ isbounded(::LazySet)
 CurrentModule = LazySets.HPolytopeModule
 ```
 ```@docs
-isbounded(::HPolytope, ::Bool=true)
+isbounded(::HPolytope)
 ```
 ```@meta
 CurrentModule = LazySets.API
