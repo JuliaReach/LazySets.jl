@@ -69,7 +69,7 @@ end
 
 ### Algorithm
 
-The default implementation returns `false`. All set types that can determine
+This implementation returns `false`. All set types that can determine
 convexity should override this behavior.
 
 ### Examples
