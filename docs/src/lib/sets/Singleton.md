@@ -14,6 +14,18 @@ Singleton
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
+center(::LazySet)
+```
+```@meta
+CurrentModule = LazySets.SingletonModule
+```
+```@docs
+center(::Singleton)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
 rand(::Type{LazySet})
 ```
 ```@meta
@@ -95,6 +107,7 @@ Inherited from [`AbstractPolytope`](@ref):
 
 Inherited from [`AbstractCentrallySymmetricPolytope`](@ref):
 * [`an_element`](@ref an_element(::AbstractCentrallySymmetricPolytope))
+* [`center`](@ref center(::LazySet, ::Int))
 * [`dim`](@ref dim(::AbstractCentrallySymmetricPolytope))
 * [`isempty`](@ref isempty(::AbstractCentrallySymmetricPolytope))
 * [`isuniversal`](@ref isuniversal(::AbstractCentrallySymmetricPolytope, ::Val{W}=Val(false)) where {W})
@@ -112,8 +125,6 @@ Inherited from [`AbstractHyperrectangle`](@ref):
 
 Inherited from [`AbstractSingleton`](@ref):
 * [`area`](@ref area(::LazySet))
-* [`center`](@ref center(::AbstractSingleton))
-* [`center`](@ref center(::AbstractSingleton, ::Int))
 * [`chebyshev_center_radius`](@ref chebyshev_center_radius(::AbstractSingleton))
 * [`constraints_list`](@ref constraints_list(::AbstractSingleton))
 * [`extrema`](@ref extrema(::AbstractSingleton))

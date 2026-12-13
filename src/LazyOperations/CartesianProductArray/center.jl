@@ -1,16 +1,11 @@
 """
+# Extended help
+
     center(cpa::CartesianProductArray)
 
-Compute the center of a Cartesian product of a finite number of
-centrally-symmetric sets.
+### Algorithm
 
-### Input
-
-- `cpa` -- Cartesian product of a finite number of centrally-symmetric sets
-
-### Output
-
-The center of the Cartesian product of a finite number of sets.
+This implementation concatenates the centers of the wrapped sets.
 """
 function center(cpa::CartesianProductArray)
     return reduce(vcat, center(X) for X in cpa)

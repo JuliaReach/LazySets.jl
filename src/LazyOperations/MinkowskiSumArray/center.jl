@@ -1,16 +1,11 @@
 """
+# Extended help
+
     center(msa::MinkowskiSumArray)
 
-Return the center of a Minkowski sum of a finite number of centrally-symmetric
-sets.
+### Algorithm
 
-### Input
-
-- `msa` -- Minkowski sum of a finite number of centrally-symmetric sets
-
-### Output
-
-The center of the set.
+This implementation sums the centers of the wrapped sets.
 """
 function center(msa::MinkowskiSumArray)
     return sum(center(X) for X in msa)

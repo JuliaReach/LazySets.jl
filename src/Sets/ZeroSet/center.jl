@@ -1,15 +1,11 @@
 """
+# Extended help
+
     center(Z::ZeroSet)
-
-Return the center of a zero set.
-
-### Input
-
-- `Z` -- zero set
 
 ### Output
 
-The unique element of the zero set, i.e., a zero vector.
+The origin.
 """
 function center(Z::ZeroSet)
     N = eltype(Z)
@@ -18,18 +14,13 @@ function center(Z::ZeroSet)
 end
 
 """
+# Extended help
+
     center(Z::ZeroSet, i::Int)
-
-Return the i-th entry of the center of a zero set.
-
-### Input
-
-- `Z` -- zero set
-- `i` -- dimension
 
 ### Output
 
-The i-th entry of the center of the zero set, i.e., 0.
+Zero (0).
 """
 @validate function center(Z::ZeroSet, i::Int)
     N = eltype(Z)

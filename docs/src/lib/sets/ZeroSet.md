@@ -14,6 +14,30 @@ ZeroSet
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
+center(::LazySet)
+```
+```@meta
+CurrentModule = LazySets.ZeroSetModule
+```
+```@docs
+center(::ZeroSet)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+center(::LazySet, ::Int)
+```
+```@meta
+CurrentModule = LazySets.ZeroSetModule
+```
+```@docs
+center(::ZeroSet, ::Int)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
 rand(::Type{LazySet})
 ```
 ```@meta
@@ -103,8 +127,6 @@ Inherited from [`AbstractHyperrectangle`](@ref):
 
 Inherited from [`AbstractSingleton`](@ref):
 * [`area`](@ref area(::LazySet))
-* [`center`](@ref center(::AbstractSingleton))
-* [`center`](@ref center(::AbstractSingleton, ::Int))
 * [`chebyshev_center_radius`](@ref chebyshev_center_radius(::AbstractSingleton))
 * [`constraints_list`](@ref constraints_list(::AbstractSingleton))
 * [`extrema`](@ref extrema(::AbstractSingleton))

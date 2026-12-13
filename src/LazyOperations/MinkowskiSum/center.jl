@@ -1,15 +1,11 @@
 """
+# Extended help
+
     center(ms::MinkowskiSum)
 
-Return the center of a Minkowski sum of two centrally-symmetric sets.
+### Algorithm
 
-### Input
-
-- `ms` -- Minkowski sum of two centrally-symmetric sets
-
-### Output
-
-The center of the Minkowski sum.
+This implementation sums the centers of the wrapped sets.
 """
 function center(ms::MinkowskiSum)
     return center(ms.X) + center(ms.Y)

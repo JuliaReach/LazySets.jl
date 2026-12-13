@@ -113,7 +113,7 @@ Inherited from [`LazySet`](@ref):
 * [`minkowski_sum`](@ref minkowski_sum(::LazySet, ::LazySet))
 
 Inherited from [`AbstractPolynomialZonotope`](@ref):
-* [`center`](@ref center(::AbstractPolynomialZonotope, ::Int))
+* [`center`](@ref center(::LazySet, ::Int))
 * [`dim`](@ref dim(::AbstractPolynomialZonotope))
 * [`isbounded`](@ref isbounded(::AbstractPolynomialZonotope))
 * [`isboundedtype`](@ref isboundedtype(::Type{AbstractPolynomialZonotope}))

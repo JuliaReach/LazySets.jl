@@ -10,6 +10,18 @@ CurrentModule = LazySets
 CartesianProduct
 ×(::LazySet, ::LazySet)
 *(::LazySet, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+center(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+center(::CartesianProduct)
 swap(::CartesianProduct)
 dim(::CartesianProduct)
 ρ(::AbstractVector, ::CartesianProduct)
@@ -17,7 +29,6 @@ dim(::CartesianProduct)
 isbounded(::CartesianProduct)
 in(::AbstractVector, ::CartesianProduct)
 isempty(::CartesianProduct)
-center(::CartesianProduct)
 constraints_list(::CartesianProduct)
 vertices_list(::CartesianProduct)
 linear_map(::AbstractMatrix, ::CartesianProduct)
@@ -40,13 +51,24 @@ CartesianProductArray
 CartesianProduct!
 ×(::LazySet, ::LazySet...)
 *(::LazySet, ::LazySet...)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+center(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+center(::CartesianProductArray)
 dim(::CartesianProductArray)
 ρ(::AbstractVector, ::CartesianProductArray)
 σ(::AbstractVector, ::CartesianProductArray)
 isbounded(::CartesianProductArray)
 in(::AbstractVector, ::CartesianProductArray)
 isempty(::CartesianProductArray)
-center(::CartesianProductArray)
 constraints_list(::CartesianProductArray)
 vertices_list(::CartesianProductArray)
 linear_map(M::AbstractMatrix, ::CartesianProductArray)

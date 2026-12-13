@@ -18,13 +18,24 @@ CurrentModule = LazySets
 ```
 ```@docs
 an_element(::Bloating)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+center(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+center(::Bloating)
 dim(::Bloating)
 σ(::AbstractVector, ::Bloating)
 ρ(::AbstractVector, ::Bloating)
 isbounded(::Bloating)
 isempty(::Bloating)
 constraints_list(::Bloating)
-center(::Bloating)
 ispolyhedral(::Bloating)
 ```
 Inherited from [`LazySet`](@ref):

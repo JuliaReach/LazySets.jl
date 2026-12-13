@@ -18,12 +18,23 @@ CurrentModule = LazySets
 ```
 ```@docs
 an_element(::Translation)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+center(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+center(::Translation)
 ρ(::AbstractVector, ::Translation)
 σ(::AbstractVector, ::Translation)
 constraints_list(::Translation)
 linear_map(::AbstractMatrix, ::Translation)
 in(::AbstractVector, ::Translation)
-center(::Translation)
 ```
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))

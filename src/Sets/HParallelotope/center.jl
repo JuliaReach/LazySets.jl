@@ -10,7 +10,7 @@ vertices with respect to ``q`` given by the set ``\\{v_i\\}`` for
 ``i = 1, …, n``. Then the center is located at
 
 ```math
-    c = q + ∑_{i=1}^n \\frac{v_i - q}{2} = q (1 - \\frac{2}) + \\frac{s}{2},
+    c = q + ∑_{i=1}^n \\frac{v_i - q}{2} = q (1 - \\frac{n}{2}) + \\frac{s}{2},
 ```
 where ``s := ∑_{i=1}^n v_i`` is the sum of extremal vertices.
 """

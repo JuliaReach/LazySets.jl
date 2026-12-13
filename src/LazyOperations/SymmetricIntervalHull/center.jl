@@ -1,17 +1,11 @@
 """
+# Extended help
+
     center(sih::SymmetricIntervalHull, i::Int)
-
-Return the center along a given dimension of the symmetric interval hull of a
-set.
-
-### Input
-
-- `sih` -- symmetric interval hull of a set
-- `i`   -- dimension of interest
 
 ### Output
 
-The center along a given dimension of the symmetric interval hull of a set.
+Zero (0).
 """
 @validate function center(sih::SymmetricIntervalHull, i::Int)
     N = eltype(sih)
@@ -19,13 +13,9 @@ The center along a given dimension of the symmetric interval hull of a set.
 end
 
 """
+# Extended help
+
     center(sih::SymmetricIntervalHull)
-
-Return the center of the symmetric interval hull of a set.
-
-### Input
-
-- `sih` -- symmetric interval hull of a set
 
 ### Output
 

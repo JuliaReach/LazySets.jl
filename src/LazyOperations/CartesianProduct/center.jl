@@ -1,15 +1,11 @@
 """
+# Extended help
+
     center(cp::CartesianProduct)
 
-Return the center of a Cartesian product of centrally-symmetric sets.
+### Algorithm
 
-### Input
-
-- `cp` -- Cartesian product of centrally-symmetric sets
-
-### Output
-
-The center of the Cartesian product.
+This implementation concatenates the centers of the wrapped sets.
 """
 function center(cp::CartesianProduct)
     return vcat(center(cp.X), center(cp.Y))

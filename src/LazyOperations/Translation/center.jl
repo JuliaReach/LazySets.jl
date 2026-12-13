@@ -1,15 +1,11 @@
 """
+# Extended help
+
     center(tr::Translation)
 
-Return the center of the translation of a centrally-symmetric set.
+### Algorithm
 
-### Input
-
-- `tr` -- translation of a centrally-symmetric set
-
-### Output
-
-The translation of the center of the wrapped set by the translation vector.
+This implementation translates the center of the wrapped set.
 """
 function center(tr::Translation)
     return center(tr.X) + tr.v

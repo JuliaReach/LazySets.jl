@@ -1,15 +1,11 @@
 """
+# Extended help
+
     center(B::Bloating)
 
-Return the center of a bloated set.
+### Algorithm
 
-### Input
-
-- `B` -- bloated set
-
-### Output
-
-The center of the wrapped set.
+This implementation returns the center of the wrapped set.
 
 ### Notes
 
