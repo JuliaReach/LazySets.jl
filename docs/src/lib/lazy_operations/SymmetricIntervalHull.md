@@ -35,6 +35,10 @@ dim(::SymmetricIntervalHull)
 radius_hyperrectangle(::SymmetricIntervalHull)
 radius_hyperrectangle(::SymmetricIntervalHull, ::Int)
 ```
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))
+
 Inherited from [`LazySet`](@ref):
 * [`diameter`](@ref diameter(::LazySet, ::Real))
 

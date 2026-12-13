@@ -8,6 +8,10 @@ CurrentModule = LazySets
 AffineMap
 ```
 
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))
+
 Inherited from [`AbstractAffineMap`](@ref):
 * [`dim`](@ref dim(::AbstractAffineMap))
 * [`σ`](@ref σ(::AbstractVector, ::AbstractAffineMap))

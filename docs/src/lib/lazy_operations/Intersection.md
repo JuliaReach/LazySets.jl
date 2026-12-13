@@ -28,6 +28,10 @@ _projection
 linear_map(::AbstractMatrix, ::Intersection)
 ```
 
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))
+
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
 * [`radius`](@ref radius(::LazySet, ::Real))
@@ -53,6 +57,10 @@ in(::AbstractVector, ::IntersectionArray)
 array(::IntersectionArray)
 constraints_list(::IntersectionArray)
 ```
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))
+
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
 * [`radius`](@ref radius(::LazySet, ::Real))

@@ -30,6 +30,10 @@ constraints_list(::MinkowskiSum)
 in(::AbstractVector, ::MinkowskiSum{N,<:AbstractSingleton}) where {N}
 vertices_list(::MinkowskiSum)
 ```
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))
+
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
 * [`radius`](@ref radius(::LazySet, ::Real))
@@ -61,6 +65,10 @@ isbounded(::MinkowskiSumArray)
 isempty(::MinkowskiSumArray)
 array(::MinkowskiSumArray)
 ```
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))
+
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
 * [`radius`](@ref radius(::LazySet, ::Real))
@@ -79,6 +87,10 @@ isempty(::CachedMinkowskiSumArray)
 array(::CachedMinkowskiSumArray)
 forget_sets!(::CachedMinkowskiSumArray)
 ```
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))
+
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
 * [`radius`](@ref radius(::LazySet, ::Real))

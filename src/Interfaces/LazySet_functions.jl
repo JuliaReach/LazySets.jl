@@ -971,9 +971,9 @@ end
 
 ### Algorithm
 
-The default implementation returns `X`. All relevant lazy set types should
-override this behavior, typically by recursively calling `concretize` on the
-set arguments.
+The default implementation returns `X` unless `X` is a lazy set operation, in
+which case an error is thrown. All lazy set operations should override this
+behavior, typically by recursively calling `concretize` on the set arguments.
 """
 function concretize(X::LazySet)
     if isoperationtype(typeof(X))

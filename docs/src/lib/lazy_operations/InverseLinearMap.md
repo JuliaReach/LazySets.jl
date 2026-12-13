@@ -26,6 +26,10 @@ vertices_list(::InverseLinearMap)
 constraints_list(::InverseLinearMap)
 linear_map(::AbstractMatrix, ::InverseLinearMap)
 ```
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))
+
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
 * [`radius`](@ref radius(::LazySet, ::Real))

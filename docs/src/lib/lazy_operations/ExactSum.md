@@ -7,3 +7,7 @@ CurrentModule = LazySets
 ```@docs
 ExactSum
 ```
+
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))

@@ -16,6 +16,10 @@ isbounded(::ConvexHull)
 isempty(::ConvexHull)
 vertices_list(::ConvexHull)
 ```
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))
+
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
 * [`radius`](@ref radius(::LazySet, ::Real))
@@ -36,6 +40,10 @@ array(::ConvexHullArray)
 isempty(::ConvexHullArray)
 vertices_list(::ConvexHullArray)
 ```
+Undocumented implementations:
+
+* [`concretize`](@ref concretize(::LazySet))
+
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
 * [`radius`](@ref radius(::LazySet, ::Real))
