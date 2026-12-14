@@ -211,7 +211,7 @@ Inherited from [`ConvexSet`](@ref):
 
 Inherited from [`AbstractPolyhedron`](@ref):
 * [`an_element`](@ref an_element(::AbstractPolyhedron))
-* [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{AbstractPolyhedron}))
+* [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{<:LazySet}))
 * [`isdisjoint`](@ref isdisjoint(::AbstractPolyhedron, ::AbstractPolyhedron))
 
 Inherited from [`AbstractPolytope`](@ref):

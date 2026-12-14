@@ -96,7 +96,7 @@ Undocumented implementations:
 * [`extrema`](@ref extrema(::LazySet, ::Int))
 * [`high`](@ref high(::LazySet))
 * [`high`](@ref high(::LazySet, ::Int))
-* [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{LazySet}))
+* [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{<:LazySet}))
 * [`low`](@ref low(::LazySet))
 * [`low`](@ref low(::LazySet, ::Int))
 * [`isdisjoint`](@ref isdisjoint(::LazySet, ::LazySet))
