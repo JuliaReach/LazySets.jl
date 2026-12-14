@@ -138,7 +138,16 @@ function default_polyhedra_backend_nd(N)
     return error()
 end
 
-# Note: this method cannot be documented due to a bug in Julia
+"""
+# Extended help
+
+    low(X::LazySet, i::Int)
+
+### Algorithm
+
+This implementation computes the support function along the negative `i`-th
+unit vector.
+"""
 @validate function low(X::LazySet, i::Int)
     return _low(X, i)
 end
@@ -168,7 +177,7 @@ end
 
 ### Algorithm
 
-The default implementation applies `low` in each dimension.
+This implementation applies `low` in each dimension.
 """
 function low(X::LazySet)
     return _low(X)
