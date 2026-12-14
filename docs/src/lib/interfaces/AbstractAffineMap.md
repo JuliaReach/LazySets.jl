@@ -170,7 +170,7 @@ Inherited from [`LazySet`](@ref):
 * [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
 * [`isoperation`](@ref isoperation(::LazySet))
 * [`ispolytopic`](@ref ispolytopic(::LazySet))
-* [`ispolytopictype`](@ref ispolytopictype(::Type{LazySet}))
+* [`ispolytopictype`](@ref ispolytopictype(::Type{<:LazySet}))
 * [`low`](@ref low(::LazySet))
 * [`low`](@ref low(::LazySet, ::Int))
 * [`norm`](@ref norm(::LazySet, ::Real=Inf))

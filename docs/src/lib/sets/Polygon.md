@@ -61,7 +61,7 @@ Inherited from [`LazySet`](@ref):
 * [`isconvex`](@ref isconvex(::LazySet))
 * [`isoperation`](@ref isoperation(::LazySet))
 * [`ispolytopic`](@ref ispolytopic(::LazySet))
-* [`ispolytopictype`](@ref ispolytopictype(::Type{LazySet}))
+* [`ispolytopictype`](@ref ispolytopictype(::Type{<:LazySet}))
 * [`ispolyhedral`](@ref ispolyhedral(::LazySet))
 * [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{<:LazySet}))
 * [`low`](@ref low(::LazySet))

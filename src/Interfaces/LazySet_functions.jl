@@ -507,8 +507,8 @@ end
 
 ### Algorithm
 
-The default implementation checks `ispolyhedraltype(X)` and `isboundedtype(X)`.
-This is typically enough, but note that these functions may give a conservative
+This implementation checks `ispolyhedraltype(T)` and `isboundedtype(T)`. This
+is typically enough, but note that these functions may give a conservative
 result.
 """
 function ispolytopictype(T::Type{<:LazySet})
