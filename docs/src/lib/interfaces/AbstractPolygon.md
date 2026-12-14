@@ -91,7 +91,7 @@ Inherited from [`AbstractPolytope`](@ref):
 * [`isbounded`](@ref isbounded(::LazySet))
 * [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
 * [`isempty`](@ref isempty(::LazySet))
-* [`isuniversal`](@ref isuniversal(::LazySet, ::Union{Val,Bool}=Val(false)))
+* [`isuniversal`](@ref isuniversal(::AbstractPolytope, ::Val{W}=Val(false)) where {W})
 * [`issubset`](@ref issubset(::AbstractPolytope, ::LazySet, ::Val=Val(false)))
 * [`minkowski_sum`](@ref minkowski_sum(::AbstractPolytope, ::AbstractPolytope))
 

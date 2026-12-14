@@ -73,7 +73,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # isuniversal
     @test !isuniversal(tr)
+    res, w = isuniversal(tr, Val(true))
+    @test !res && w isa AbstractVector{N} && w ∉ tr
     @test isuniversal(Translation(Universe{N}(2), v))
+    res, w = isuniversal(Translation(Universe{N}(2), v), Val(true))
+    @test res && w isa AbstractVector{N} && isempty(w)
 
     # ==================================
     # Type-specific methods

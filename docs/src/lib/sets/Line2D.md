@@ -27,7 +27,7 @@ constrained_dimensions(::Line2D)
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
-isuniversal(::LazySet, ::Union{Val,Bool}=Val(false))
+isuniversal(::LazySet)
 ```
 ```@meta
 CurrentModule = LazySets.Line2DModule
