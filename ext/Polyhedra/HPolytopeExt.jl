@@ -1,6 +1,6 @@
 using LazySets: default_polyhedra_backend, polyhedron
 using LazySets.HPolytopeModule: HPolytope
-using Polyhedra: HRep, points
+using Polyhedra: HRep, points, vrep
 import Base: convert
 import LazySets.HPolytopeModule: _vertices_list
 
@@ -14,6 +14,8 @@ function _vertices_list(P::HPolytope; backend, prune::Bool)
     end
     Q = polyhedron(P; backend=backend)
     if prune
+        # Computing the V-representation can already establish that its vertices are irredundant.
+        vrep(Q)
         N = eltype(P)
         _removevredundancy!(Q; N=N)
     end
