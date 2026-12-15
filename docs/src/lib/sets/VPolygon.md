@@ -55,6 +55,17 @@ remove_redundant_vertices(::VPolygon; ::String="monotone_chain")
 remove_redundant_vertices!(::VPolygon; ::String="monotone_chain")
 tohrep(::VPolygon, ::Type{HPOLYGON}=HPolygon) where {HPOLYGON<:AbstractHPolygon}
 tovrep(::VPolygon)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+in(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets.VPolygonModule
+```
+```@docs
 in(::AbstractVector, ::VPolygon)
 linear_map(::AbstractMatrix, ::VPolygon)
 ```

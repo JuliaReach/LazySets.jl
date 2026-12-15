@@ -2,7 +2,7 @@
 # Extended help
 
     in(x::AbstractVector{N}, P::VPolytope{N};
-      solver=default_lp_solver(N)) where {N}
+       [solver]=default_lp_solver(N)) where {N}
 
 ### Input
 
@@ -11,8 +11,9 @@
 
 ### Algorithm
 
-We check, using linear programming, the definition of a convex polytope that a
-point is in the set if and only if it is a convex combination of the vertices.
+This implementation checks, using linear programming, the definition of a convex
+polytope that a point is in the set if and only if it is a convex combination of
+the vertices.
 
 Let ``\\{v_j\\}`` be the ``m`` vertices of `P`.
 Then we solve the following ``m``-dimensional linear program.

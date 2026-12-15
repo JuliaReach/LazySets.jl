@@ -1,16 +1,7 @@
 """
+# Extended help
+
     in(x::AbstractVector, tr::Translation)
-
-Check whether a given point is contained in the translation of a set.
-
-### Input
-
-- `x`  -- point/vector
-- `tr` -- translation of a set
-
-### Output
-
-`true` iff ``x ∈ tr``.
 
 ### Algorithm
 

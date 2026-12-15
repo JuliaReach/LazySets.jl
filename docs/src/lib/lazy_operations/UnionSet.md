@@ -59,7 +59,6 @@ vertices_list(::UnionSet)
 swap(::UnionSet)
 σ(::AbstractVector, ::UnionSet; algorithm="support_vector")
 ρ(::AbstractVector, ::UnionSet)
-in(::AbstractVector, ::UnionSet)
 ```
 
 Undocumented implementations:
@@ -67,6 +66,7 @@ Undocumented implementations:
 * [`concretize`](@ref concretize(::LazySet))
 * [`convex_hull`](@ref convex_hull(::LazySet))
 * [`dim`](@ref dim(::LazySet))
+* [`in`](@ref in(::AbstractVector, ::LazySet))
 
 ## [``n``-ary set union (UnionSetArray)](@id def_UnionSetArray)
 
@@ -136,9 +136,9 @@ vertices_list(::UnionSetArray)
 array(::UnionSetArray)
 σ(::AbstractVector, ::UnionSetArray; algorithm="support_vector")
 ρ(::AbstractVector, ::UnionSetArray)
-in(::AbstractVector, ::UnionSetArray)
 ```
 
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`in`](@ref in(::AbstractVector, ::LazySet))

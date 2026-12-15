@@ -1,17 +1,7 @@
 """
+# Extended help
+
     in(x::AbstractVector, ms::MinkowskiSum{N,<:AbstractSingleton}) where {N}
-
-Check whether a given point is contained in the Minkowski sum of a singleton
-and another set.
-
-### Input
-
-- `x`  -- point/vector
-- `ms` -- Minkowski sum of a singleton and another set
-
-### Output
-
-`true` iff ``x ∈ ms``.
 
 ### Algorithm
 

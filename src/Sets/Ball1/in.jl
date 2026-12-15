@@ -5,8 +5,6 @@
 
 ### Input
 
-- `x` -- point/vector
-- `B` -- ball in the 1-norm
 - `failfast` -- (optional, default: `false`) optimization for negative answer
 
 ### Notes

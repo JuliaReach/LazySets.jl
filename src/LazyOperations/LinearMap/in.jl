@@ -1,16 +1,7 @@
 """
+# Extended help
+
     in(x::AbstractVector, lm::LinearMap)
-
-Check whether a given point is contained in a linear map.
-
-### Input
-
-- `x`  -- point/vector
-- `lm` -- linear map
-
-### Output
-
-`true` iff ``x ∈ lm``.
 
 ### Algorithm
 

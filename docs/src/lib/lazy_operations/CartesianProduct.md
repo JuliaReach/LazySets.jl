@@ -61,7 +61,6 @@ vertices_list(::CartesianProduct)
 swap(::CartesianProduct)
 ρ(::AbstractVector, ::CartesianProduct)
 σ(::AbstractVector, ::CartesianProduct)
-in(::AbstractVector, ::CartesianProduct)
 linear_map(::AbstractMatrix, ::CartesianProduct)
 project(::CartesianProduct{N,<:Interval,<:AbstractHyperrectangle}, ::AbstractVector{Int}) where {N}
 project(::CartesianProduct{N,<:Interval,<:AbstractZonotope}, ::AbstractVector{Int}) where {N}
@@ -73,6 +72,7 @@ Undocumented implementations:
 * [`constraints_list`](@ref constraints_list(::LazySet))
 * [`dim`](@ref dim(::LazySet))
 * [`volume`](@ref volume(::LazySet))
+* [`in`](@ref in(::AbstractVector, ::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
@@ -150,7 +150,6 @@ CurrentModule = LazySets
 vertices_list(::CartesianProductArray)
 ρ(::AbstractVector, ::CartesianProductArray)
 σ(::AbstractVector, ::CartesianProductArray)
-in(::AbstractVector, ::CartesianProductArray)
 linear_map(M::AbstractMatrix, ::CartesianProductArray)
 array(::CartesianProductArray)
 block_structure(::CartesianProductArray)
@@ -162,6 +161,7 @@ Undocumented implementations:
 * [`concretize`](@ref concretize(::LazySet))
 * [`constraints_list`](@ref constraints_list(::LazySet))
 * [`volume`](@ref volume(::LazySet))
+* [`in`](@ref in(::AbstractVector, ::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))

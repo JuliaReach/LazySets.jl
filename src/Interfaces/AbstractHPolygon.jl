@@ -208,23 +208,13 @@ function an_element(P::AbstractHPolygon)
 end
 
 """
+# Extended help
+
     in(x::AbstractVector, P::AbstractHPolygon)
-
-Check whether a given two-dimensional point is contained in a polygon in
-constraint representation.
-
-### Input
-
-- `x` -- two-dimensional point/vector
-- `P` -- polygon in constraint representation
-
-### Output
-
-`true` iff ``x ∈ P``.
 
 ### Algorithm
 
-This implementation checks if the point lies inside each constraint.
+This implementation checks whether the point lies inside each constraint.
 """
 @validate function in(x::AbstractVector, P::AbstractHPolygon)
     for c in P.constraints

@@ -68,10 +68,21 @@ CurrentModule = LazySets
 ```
 ```@docs
 vertices_list(::MinkowskiSum)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+in(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+in(::AbstractVector, ::MinkowskiSum{N,<:AbstractSingleton}) where {N}
 swap(::MinkowskiSum)
 ρ(::AbstractVector, ::MinkowskiSum)
 σ(::AbstractVector, ::MinkowskiSum)
-in(::AbstractVector, ::MinkowskiSum{N,<:AbstractSingleton}) where {N}
 ```
 Undocumented implementations:
 

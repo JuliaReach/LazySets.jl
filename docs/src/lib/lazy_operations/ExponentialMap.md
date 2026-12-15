@@ -32,9 +32,20 @@ CurrentModule = LazySets
 ```
 ```@docs
 vertices_list(::ExponentialMap)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+in(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+in(::AbstractVector, ::ExponentialMap)
 ρ(::AbstractVector, ::ExponentialMap)
 σ(::AbstractVector, ::ExponentialMap)
-in(::AbstractVector, ::ExponentialMap)
 ```
 Undocumented implementations:
 

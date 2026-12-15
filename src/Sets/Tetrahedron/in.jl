@@ -5,7 +5,8 @@
 
 ### Algorithm
 
-For each plane of the tetrahedron, we check if the point `x` is on the same side as the remaining vertex.
+For each plane of the tetrahedron, this implementation checks whether the point
+`x` is on the same side as the remaining vertex.
 [We need to check this for each plane](https://stackoverflow.com/q/25179693).
 """
 @validate function in(x::AbstractVector, T::Tetrahedron)

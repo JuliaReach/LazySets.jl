@@ -1,16 +1,7 @@
 """
+# Extended help
+
     in(x::AbstractVector, ilm::InverseLinearMap)
-
-Check whether a given point is contained in the inverse linear map of a set.
-
-### Input
-
-- `x`   -- point/vector
-- `ilm` -- inverse linear map of a set
-
-### Output
-
-`true` iff ``x ∈ ilm``.
 
 ### Algorithm
 
