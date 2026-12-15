@@ -140,7 +140,7 @@ Inherited from [`AbstractSingleton`](@ref):
 * [`low`](@ref low(::LazySet))
 * [`low`](@ref low(::LazySet, ::Int))
 * [`ngens`](@ref ngens(::AbstractSingleton))
-* [`norm`](@ref norm(::AbstractSingleton, ::Real))
+* [`norm`](@ref norm(::LazySet, ::Real))
 * [`radius`](@ref radius(::AbstractSingleton, ::Real))
 * [`radius_hyperrectangle`](@ref radius_hyperrectangle(::AbstractSingleton))
 * [`radius_hyperrectangle`](@ref radius_hyperrectangle(::AbstractSingleton, ::Int))
