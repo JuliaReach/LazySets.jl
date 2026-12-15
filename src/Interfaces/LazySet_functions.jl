@@ -1199,14 +1199,20 @@ end
 """
 # Extended help
 
-    rectify(X::LazySet, [concrete_intersection]::Bool=false)
+    rectify(X::LazySet; [concrete_intersection]::Bool=false)
+
+### Input
+
+- `concrete_intersection` -- (optional, default: `false`) option to compute all
+                             intersections concretely (`true`) or lazily
+                             (`false`)
 
 ### Algorithm
 
 For each dimension in which `X` is both positive and negative, we split `X` into
 these two parts and then project the negative part to zero.
 """
-function rectify(X::LazySet, concrete_intersection::Bool=false)
+function rectify(X::LazySet; concrete_intersection::Bool=false)
     return to_union_of_projections(Rectification(X), concrete_intersection)
 end
 

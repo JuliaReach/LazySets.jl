@@ -572,8 +572,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # rectification
     P = VPolygon([N[-1, 2], N[1, 1], N[1, 3]])
     rectify(P)
-    Q1 = rectify(P, true)
-    Q2 = rectify(P, false)
+    Q1 = rectify(P; concrete_intersection=true)
+    Q2 = rectify(P; concrete_intersection=false)
     @static if isdefined(@__MODULE__, :Optim)
         for (d, res) in [(N[-1, 0], N(0)),
                          (N[0, -1], N(-1)),
