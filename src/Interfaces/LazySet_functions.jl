@@ -756,11 +756,7 @@ tosimplehrep(S::LazySet) = tosimplehrep(constraints_list(S))
 The set `-P`, which is either of type `HPolytope` if `P` is a polytope (i.e.,
 bounded) or of type `HPolyhedron` otherwise.
 
-### Algorithm
-
-This function requires that the list of constraints of the set `P` is
-available, i.e., that it can be written as
-``P = \\{z ∈ ℝⁿ: ⋂ sᵢᵀz ≤ rᵢ, i = 1, ..., N\\}.``
+### Notes
 
 This function can be used to implement the alternative definition of the
 Minkowski difference
@@ -768,6 +764,13 @@ Minkowski difference
     A ⊖ B = \\{a − b \\mid a ∈ A, b ∈ B\\} = A ⊕ (-B)
 ```
 by calling `minkowski_sum(A, reflect(B))`.
+
+### Algorithm
+
+This implementation requires a polyhedral set. It negates the normal vectors of
+the constraints of `P`: if ``P = \\{z ∈ ℝⁿ: Fz ≤ g\\}``, then
+``-P = \\{z ∈ ℝⁿ: -Fz ≤ g\\}``. For a non-polyhedral set, it throws an
+`ArgumentError`.
 """
 function reflect(P::LazySet)
     if !ispolyhedral(P)
