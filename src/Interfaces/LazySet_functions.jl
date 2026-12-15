@@ -665,14 +665,33 @@ end
 """
 # Extended help
 
-    affine_map(M, X::LazySet, v::AbstractVector; [kwargs]...)
+    affine_map(M::AbstractMatrix, X::LazySet, v::AbstractVector; [kwargs]...)
+
+### Input
+
+- `kwargs` -- (optional) keyword arguments passed to `linear_map`
 
 ### Algorithm
 
-The default implementation applies the functions `linear_map` and `translate`.
+This implementation applies the functions `linear_map` and `translate`.
 """
-@validate function affine_map(M, X::LazySet, v::AbstractVector; kwargs...)
+@validate function affine_map(M::AbstractMatrix, X::LazySet, v::AbstractVector; kwargs...)
     return translate(linear_map(M, X; kwargs...), v)
+end
+
+"""
+# Extended help
+
+    affine_map(αI::UniformScaling, X::LazySet, v::AbstractVector)
+
+### Algorithm
+
+This implementation applies the functions `linear_map` and `translate`.
+"""
+function affine_map(αI::UniformScaling, X::LazySet, v::AbstractVector)
+    @assert dim(X) == length(v) "cannot apply an affine map with a vector of " *
+                                "length $(length(v)) to a set of dimension $(dim(X))"
+    return translate(linear_map(αI, X), v)
 end
 
 """

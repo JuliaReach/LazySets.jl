@@ -1,4 +1,4 @@
-@validate function affine_map(M, X::Interval, v::AbstractVector; kwargs...)
+@validate function affine_map(M::AbstractMatrix, X::Interval, v::AbstractVector; kwargs...)
     @inbounds if length(v) == 1
         return Interval(M[1, 1] * X.dat + v[1])
     end

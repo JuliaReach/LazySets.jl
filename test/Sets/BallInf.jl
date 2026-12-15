@@ -1,4 +1,5 @@
 using LazySets, Test
+using LinearAlgebra: I
 using ReachabilityBase.Arrays: SingleEntryVector, ispermutation
 @static if isdefined(Main, :IntervalBoxes)
     import IntervalBoxes
@@ -175,6 +176,10 @@ for N in @tN([Float64, Float32, Rational{Int}])
                         [N[4, 1], N[0, 1], N[-2, -3], N[2, -3]])
     amv = affine_map(M, B, v; algorithm="vrep") # pass a custom algorithm
     @test amv isa VPolygon && isequivalent(am, amv)
+    # affine map with a `UniformScaling`
+    am = affine_map(N(2) * I, B, v)
+    @test isequivalent(am, affine_map(N[2 0; 0 2], B, v))
+    @test_throws AssertionError affine_map(N(2) * I, B, N[1])
 
     # area/volume
     B = BallInf(N[0, 0], N(1))
