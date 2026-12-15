@@ -1033,7 +1033,7 @@ end
 
 ### Algorithm
 
-The default implementation computes all vertices via `vertices_list`.
+This implementation computes all vertices via `vertices_list`.
 """
 @validate function vertices(X::LazySet)
     return vertices_list(X)
