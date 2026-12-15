@@ -177,4 +177,4 @@ Inherited from [`AbstractPolytope`](@ref):
 
 Inherited from [`AbstractPolygon`](@ref):
 * [`dim`](@ref dim(::LazySet))
-* [`volume`](@ref volume(::AbstractPolygon))
+* [`volume`](@ref volume(::LazySet))

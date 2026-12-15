@@ -7,7 +7,8 @@ const BALLINF_THRESHOLD_VOLUME = 50  # threshold value in `volume`
 
 ### Algorithm
 
-We compute the volume by iterative multiplication of the radius.
+This implementation computes the volume by iterative multiplication of the
+diameter.
 
 For floating-point inputs we use this implementation for balls of dimension less
 than ``$BALLINF_THRESHOLD_VOLUME``. For balls of higher dimension we instead compute

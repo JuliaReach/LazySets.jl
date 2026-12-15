@@ -145,7 +145,7 @@ Inherited from [`AbstractSingleton`](@ref):
 * [`reflect`](@ref reflect(::AbstractSingleton))
 * [`vertices`](@ref vertices(::LazySet))
 * [`vertices_list`](@ref vertices_list(::LazySet))
-* [`volume`](@ref volume(::AbstractSingleton))
+* [`volume`](@ref volume(::LazySet))
 * [`in`](@ref in(::AbstractVector, ::AbstractSingleton))
 * [`ρ`](@ref σ(::AbstractVector, ::AbstractSingleton))
 * [`σ`](@ref σ(::AbstractVector, ::AbstractSingleton))

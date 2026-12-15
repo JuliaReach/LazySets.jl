@@ -71,7 +71,6 @@ Undocumented implementations:
 * [`high`](@ref high(::LazySet, ::Int))
 * [`low`](@ref low(::LazySet))
 * [`low`](@ref low(::LazySet, ::Int))
-* [`volume`](@ref volume(::LazySet))
 
 ```@meta
 CurrentModule = LazySets

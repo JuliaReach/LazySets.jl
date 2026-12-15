@@ -128,7 +128,7 @@ end
 
 ### Algorithm
 
-The volume is computed by the `Polyhedra` library.
+This implementation computes the volume with the `Polyhedra` library.
 """
 function volume(P::AbstractPolytope; backend=nothing)
     n = dim(P)
