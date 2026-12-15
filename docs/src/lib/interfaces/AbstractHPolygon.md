@@ -52,8 +52,19 @@ CurrentModule = LazySets
 ```
 ```@docs
 isbounded(::AbstractHPolygon)
-normalize(P::AbstractHPolygon{N}, p::Real=N(2)) where {N}
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+rand(::Type{<:LazySet})
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 rand(::Type{HPOLYGON}) where {HPOLYGON<:AbstractHPolygon}
+normalize(P::AbstractHPolygon{N}, p::Real=N(2)) where {N}
 remove_redundant_constraints!(::AbstractHPolygon)
 tohrep(::HPOLYGON) where {HPOLYGON<:AbstractHPolygon}
 tovrep(::AbstractHPolygon)

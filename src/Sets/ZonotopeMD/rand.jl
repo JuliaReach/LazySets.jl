@@ -5,6 +5,11 @@
          [rng]::AbstractRNG=GLOBAL_RNG, [seed]::Union{Int, Nothing}=nothing,
          [num_generators]::Int=-1)
 
+### Input
+
+- `num_generators` -- (optional, default: `-1`) number of non-axis-aligned
+                      generators (see comment below)
+
 ### Algorithm
 
 All numbers are normally distributed with mean 0 and standard deviation 1.

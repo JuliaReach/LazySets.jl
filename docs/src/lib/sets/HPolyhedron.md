@@ -21,7 +21,7 @@ convert(::Type{HPolyhedron}, ::Polyhedra.HRep)
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
-rand(::Type{LazySet})
+rand(::Type{<:LazySet})
 ```
 ```@meta
 CurrentModule = LazySets.HPolyhedronModule

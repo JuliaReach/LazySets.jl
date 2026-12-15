@@ -16,5 +16,10 @@ Create a random set of the given set type.
 ### Output
 
 A random set of the given set type.
+
+### Notes
+
+`T` is the set type without type parameters (e.g., `Zonotope`); the numeric type
+is passed via `N`.
 """
 rand(::Type{<:LazySet})

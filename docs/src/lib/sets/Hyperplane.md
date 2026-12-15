@@ -68,7 +68,7 @@ normalize(::Hyperplane{N}, p::Real=N(2)) where {N}
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
-rand(::Type{LazySet})
+rand(::Type{<:LazySet})
 ```
 ```@meta
 CurrentModule = LazySets.HyperplaneModule
