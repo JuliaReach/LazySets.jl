@@ -44,11 +44,22 @@ CurrentModule = LazySets
 ```
 ```@docs
 isempty(::UnionSet)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+vertices_list(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+vertices_list(::UnionSet)
 swap(::UnionSet)
 σ(::AbstractVector, ::UnionSet; algorithm="support_vector")
 ρ(::AbstractVector, ::UnionSet)
 in(::AbstractVector, ::UnionSet)
-vertices_list(::UnionSet)
 ```
 
 Undocumented implementations:
@@ -110,11 +121,22 @@ CurrentModule = LazySets
 ```
 ```@docs
 isempty(::UnionSetArray)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+vertices_list(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+vertices_list(::UnionSetArray)
 array(::UnionSetArray)
 σ(::AbstractVector, ::UnionSetArray; algorithm="support_vector")
 ρ(::AbstractVector, ::UnionSetArray)
 in(::AbstractVector, ::UnionSetArray)
-vertices_list(::UnionSetArray)
 ```
 
 Undocumented implementations:

@@ -1,22 +1,17 @@
 """
-    vertices_list(em::ExponentialMap; [backend]=get_exponential_backend())
+# Extended help
 
-Return the list of vertices of a (polytopic) exponential map.
+    vertices_list(em::ExponentialMap; [backend]=get_exponential_backend())
 
 ### Input
 
-- `em`      -- polytopic exponential map
 - `backend` -- (optional; default: `get_exponential_backend()`) exponentiation
                backend
 
-### Output
-
-A list of vertices.
-
 ### Algorithm
 
-We assume that the underlying set `X` is polytopic.
-Then the result is just the exponential map applied to the vertices of `X`.
+This implementation assumes that the wrapped set is polytopic. Then the result
+is the exponential map applied to the vertices of the wrapped set.
 """
 @validate function vertices_list(em::ExponentialMap; backend=get_exponential_backend())
     # collect vertices lists of wrapped set

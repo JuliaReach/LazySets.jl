@@ -31,10 +31,21 @@ CurrentModule = LazySets
 ```
 ```@docs
 constraints_list(::LinearMap)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+vertices_list(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+vertices_list(::LinearMap)
 ρ(::AbstractVector, ::LinearMap)
 σ(::AbstractVector, ::LinearMap)
 in(::AbstractVector, ::LinearMap)
-vertices_list(::LinearMap)
 linear_map(::AbstractMatrix, ::LinearMap)
 project(S::LazySet, ::AbstractVector{Int}, ::Type{<:LinearMap}, ::Int=dim(S))
 ```

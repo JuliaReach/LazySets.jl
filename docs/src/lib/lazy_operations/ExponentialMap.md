@@ -20,10 +20,21 @@ CurrentModule = LazySets
 ```
 ```@docs
 isbounded(::ExponentialMap)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+vertices_list(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+vertices_list(::ExponentialMap)
 ρ(::AbstractVector, ::ExponentialMap)
 σ(::AbstractVector, ::ExponentialMap)
 in(::AbstractVector, ::ExponentialMap)
-vertices_list(::ExponentialMap)
 ```
 Undocumented implementations:
 

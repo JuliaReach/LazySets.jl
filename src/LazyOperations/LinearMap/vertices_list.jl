@@ -1,21 +1,16 @@
 """
-    vertices_list(lm::LinearMap; prune::Bool=true)
+# Extended help
 
-Return the list of vertices of a (polytopic) linear map.
+    vertices_list(lm::LinearMap; [prune]::Bool=true)
 
 ### Input
 
-- `lm`    -- linear map
-- `prune` -- (optional, default: `true`) if `true`, we remove redundant vertices
-
-### Output
-
-A list of vertices.
+- `prune` -- (optional, default: `true`) if `true`, remove redundant vertices
 
 ### Algorithm
 
-We assume that the underlying set `X` is polytopic and compute the vertices of
-`X`. The result is just the linear map applied to each vertex.
+This implementation assumes that the wrapped set is polytopic. Then the result
+is the linear map applied to the vertices of the wrapped set.
 """
 @validate function vertices_list(lm::LinearMap; prune::Bool=true)
     # apply the linear map to each vertex

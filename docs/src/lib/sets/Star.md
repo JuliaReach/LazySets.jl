@@ -70,6 +70,18 @@ rand(::Type{Star})
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
+vertices_list(::LazySet)
+```
+```@meta
+CurrentModule = LazySets.StarModule
+```
+```@docs
+vertices_list(::Star)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
 in(::AbstractVector, ::LazySet)
 ```
 ```@meta
@@ -90,7 +102,6 @@ Undocumented implementations:
 * [`dim`](@ref dim(::LazySet))
 * [`isempty`](@ref isempty(::LazySet))
 * [`isoperationtype`](@ref isoperationtype(::Type{<:LazySet}))
-* [`vertices_list`](@ref vertices_list(::LazySet))
 * [`affine_map`](@ref affine_map(::AbstractMatrix, ::LazySet, ::AbstractVector))
 * [`linear_map`](@ref linear_map(::AbstractMatrix, ::LazySet))
 * [`ρ`](@ref ρ(::AbstractVector, ::LazySet))

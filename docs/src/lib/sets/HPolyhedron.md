@@ -168,7 +168,7 @@ Inherited from [`AbstractPolyhedron`](@ref):
 * [`isuniversal`](@ref isuniversal(::AbstractPolyhedron, ::Val{W}=Val(false)) where {W})
 * [`low`](@ref low(::LazySet))
 * [`low`](@ref low(::LazySet, ::Int))
-* [`vertices_list`](@ref vertices_list(::AbstractPolyhedron, ::Bool=false))
+* [`vertices_list`](@ref vertices_list(::AbstractPolyhedron))
 * [`in`](@ref in(::AbstractVector, ::AbstractPolyhedron))
 * [`project`](@ref project(::AbstractPolyhedron, ::AbstractVector{Int}))
 * [`intersection`](@ref intersection(::AbstractPolyhedron, ::AbstractPolyhedron))

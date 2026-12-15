@@ -81,7 +81,12 @@ end
 """
 # Extended help
 
-    vertices_list(X::Star; apply_convex_hull::Bool=true)
+    vertices_list(X::Star; [apply_convex_hull]::Bool=true)
+
+### Input
+
+- `apply_convex_hull` -- (optional, default: `true`) if `true`, apply the convex
+                         hull operation to the list of vertices
 
 ### Algorithm
 
