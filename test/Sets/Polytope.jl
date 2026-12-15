@@ -379,6 +379,14 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test permute(P, 1:2) == P
     @test permute(P, [2, 1]) ==
           HPolytope(HalfSpace[HalfSpace(N[2, 1], N(3)), HalfSpace(N[-2, -1], N(-3))])
+
+    # radius in 2D for non-centrally symmetric set type
+    P = VPolytope([N[0, 0], N[1, 0], N[0, 1]])
+    if N <: AbstractFloat
+        @test radius(P, 2) ≈ N(sqrt(2) / 2)
+    else
+        @test_throws ArgumentError radius(P, 2)
+    end
 end
 
 # default Float64 constructors
