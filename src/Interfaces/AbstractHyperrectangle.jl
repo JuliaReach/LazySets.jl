@@ -355,7 +355,7 @@ end
 Recall that the norm is defined as
 
 ```math
-‖ X ‖ = \\max_{x ∈ X} ‖ x ‖_p = max_{x ∈ \\text{vertices}(X)} ‖ x ‖_p.
+‖ X ‖ = \\max_{x ∈ X} ‖ x ‖_p = \\max_{x ∈ \\text{vertices}(X)} ‖ x ‖_p.
 ```
 The last equality holds because the optimum of a convex function over a polytope
 is attained at one of its vertices.
