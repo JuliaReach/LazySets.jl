@@ -26,7 +26,7 @@ center(::Singleton)
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
-rand(::Type{LazySet})
+rand(::Type{<:LazySet})
 ```
 ```@meta
 CurrentModule = LazySets.SingletonModule

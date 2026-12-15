@@ -39,7 +39,7 @@ isuniversal(::Line2D, ::Val{W}=Val(false)) where {W}
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
-rand(::Type{LazySet})
+rand(::Type{<:LazySet})
 ```
 ```@meta
 CurrentModule = LazySets.Line2DModule

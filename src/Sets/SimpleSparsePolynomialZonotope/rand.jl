@@ -6,6 +6,13 @@
          [maxdeg]::Int=3, [num_generators]::Int=-1,
          [rng]::AbstractRNG=GLOBAL_RNG, [seed]::Union{Int, Nothing}=nothing)
 
+### Input
+
+- `nparams`        -- (optional, default: 2) number of parameters
+- `maxdeg`         -- (optional, default: 3) maximum degree for each parameter
+- `num_generators` -- (optional, default: `-1`) number of generators (see
+                      comment below)
+
 ### Algorithm
 
 All numbers are normally distributed with mean 0 and standard deviation 1.

@@ -58,7 +58,7 @@ predicate(::Star)
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
-rand(::Type{LazySet})
+rand(::Type{<:LazySet})
 ```
 ```@meta
 CurrentModule = LazySets.StarModule

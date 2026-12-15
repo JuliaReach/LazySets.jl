@@ -16,6 +16,17 @@ genmat_dep(::SparsePolynomialZonotope)
 genmat_indep(::SparsePolynomialZonotope)
 indexvector(::SparsePolynomialZonotope)
 polynomial_order(::SparsePolynomialZonotope)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+rand(::Type{<:LazySet})
+```
+```@meta
+CurrentModule = LazySets.SparsePolynomialZonotopeModule
+```
+```@docs
 rand(::Type{SparsePolynomialZonotope})
 linear_map(::MatrixZonotope, ::SparsePolynomialZonotope)
 linear_map(::MatrixZonotopeProduct, ::SparsePolynomialZonotope)

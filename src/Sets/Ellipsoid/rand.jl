@@ -1,7 +1,7 @@
 """
 # Extended help
 
-    rand(::Type{Ellipsoid}; [N]::Type{<:AbstractFloat}=Float64, [dim]::Int=2,
+    rand(::Type{Ellipsoid}; [N]::Type{<:Real}=Float64, [dim]::Int=2,
          [rng]::AbstractRNG=GLOBAL_RNG, [seed]::Union{Int, Nothing}=nothing)
 
 ### Algorithm
@@ -20,7 +20,7 @@ where ``n`` = `dim` and ``S`` is a ``n × n`` random matrix whose
 coefficients are uniformly distributed in the interval ``[-1, 1]``.
 """
 function rand(::Type{Ellipsoid};
-              N::Type{<:AbstractFloat}=Float64,
+              N::Type{<:Real}=Float64,
               dim::Int=2,
               rng::AbstractRNG=GLOBAL_RNG,
               seed::Union{Int,Nothing}=nothing)

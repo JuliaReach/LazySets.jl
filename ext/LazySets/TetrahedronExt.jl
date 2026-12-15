@@ -11,6 +11,21 @@ function constraints_list(T::Tetrahedron)
     return constraints_list(convert(VPolytope, T))
 end
 
+"""
+# Extended help
+
+    rand(::Type{Tetrahedron}; [N]::Type{<:Real}=Float64, [dim]::Int=3,
+         [rng]::AbstractRNG=GLOBAL_RNG, [seed]::Union{Int, Nothing}=nothing)
+
+### Input
+
+- `dim` -- (optional, default: 3) dimension, which must be 3
+
+### Algorithm
+
+This implementation creates a random `VPolytope` with four vertices (see
+[`rand(::Type{VPolytope})`](@ref)) and uses its vertices.
+"""
 function rand(::Type{Tetrahedron}; N::Type{<:Real}=Float64, dim::Int=3,
               rng::AbstractRNG=GLOBAL_RNG, seed::Union{Int,Nothing}=nothing)
     @assert dim == 3 "cannot create a random Tetrahedron of dimension $dim"

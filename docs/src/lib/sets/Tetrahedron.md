@@ -14,6 +14,18 @@ Tetrahedron
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
+rand(::Type{<:LazySet})
+```
+```@meta
+CurrentModule = LazySets.TetrahedronModule
+```
+```@docs
+rand(::Type{Tetrahedron})
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
 in(::AbstractVector, ::LazySet)
 ```
 ```@meta
@@ -44,7 +56,6 @@ Undocumented implementations:
 * [`constraints_list`](@ref constraints_list(::LazySet))
 * [`dim`](@ref dim(::LazySet))
 * [`isoperationtype`](@ref isoperationtype(::Type{<:LazySet}))
-* [`rand`](@ref rand(::Type{<:LazySet}))
 
 ```@meta
 CurrentModule = LazySets
