@@ -185,7 +185,7 @@ Inherited from [`LazySet`](@ref):
 * [`isoperation`](@ref isoperation(::LazySet))
 * [`ispolyhedral`](@ref ispolyhedral(::LazySet))
 * [`ispolytopic`](@ref ispolytopic(::LazySet))
-* [`ispolytopictype`](@ref ispolytopictype(::Type{LazySet}))
+* [`ispolytopictype`](@ref ispolytopictype(::Type{<:LazySet}))
 * [`polyhedron`](@ref polyhedron(::LazySet))
 * [`radius`](@ref radius(::LazySet, ::Real=Inf))
 * [`rationalize`](@ref rationalize(::LazySet))
