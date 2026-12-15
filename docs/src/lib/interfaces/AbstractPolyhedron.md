@@ -66,6 +66,17 @@ CurrentModule = LazySets
 ```
 ```@docs
 isuniversal(::AbstractPolyhedron, ::Val{W}=Val(false)) where {W}
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+vertices_list(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 vertices_list(::AbstractPolyhedron)
 ```
 ```@meta

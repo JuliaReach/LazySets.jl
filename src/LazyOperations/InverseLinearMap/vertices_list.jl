@@ -1,21 +1,16 @@
 """
-    vertices_list(ilm::InverseLinearMap; prune::Bool=true)
+# Extended help
 
-Return the list of vertices of a (polyhedral) inverse linear map.
+    vertices_list(ilm::InverseLinearMap; [prune]::Bool=true)
 
 ### Input
 
-- `ilm`   -- inverse linear map
 - `prune` -- (optional, default: `true`) if `true`, remove redundant vertices
-
-### Output
-
-A list of vertices.
 
 ### Algorithm
 
-We assume that the underlying set `X` is polyhedral.
-Then the result is just the inverse linear map applied to the vertices of `X`.
+This implementation assumes that the wrapped set is polytopic. Then the result
+is the inverse linear map applied to the vertices of the wrapped set.
 """
 @validate function vertices_list(ilm::InverseLinearMap; prune::Bool=true)
     # collect vertices list of wrapped set

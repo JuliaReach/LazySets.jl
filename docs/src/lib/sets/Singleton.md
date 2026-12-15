@@ -144,7 +144,7 @@ Inherited from [`AbstractSingleton`](@ref):
 * [`radius_hyperrectangle`](@ref radius_hyperrectangle(::AbstractSingleton, ::Int))
 * [`reflect`](@ref reflect(::AbstractSingleton))
 * [`vertices`](@ref vertices(::LazySet))
-* [`vertices_list`](@ref vertices_list(::AbstractSingleton))
+* [`vertices_list`](@ref vertices_list(::LazySet))
 * [`volume`](@ref volume(::AbstractSingleton))
 * [`in`](@ref in(::AbstractVector, ::AbstractSingleton))
 * [`ρ`](@ref σ(::AbstractVector, ::AbstractSingleton))

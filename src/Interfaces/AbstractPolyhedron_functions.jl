@@ -646,24 +646,19 @@ function _isbounded_stiemke(constraints::AbstractVector{<:HalfSpace{N}};
 end
 
 """
-    vertices_list(P::AbstractPolyhedron; check_boundedness::Bool=true)
+# Extended help
 
-Return the list of vertices of a polyhedron in constraint representation.
+    vertices_list(P::AbstractPolyhedron; [check_boundedness]::Bool=true)
 
 ### Input
 
-- `P`                 -- polyhedron in constraint representation
 - `check_boundedness` -- (optional, default: `true`) if `true`, check whether
                          the polyhedron is bounded
 
-### Output
+### Algorithm
 
-The list of vertices of `P`, or an error if `P` is unbounded.
-
-### Notes
-
-This function throws an error if the polyhedron is unbounded. Otherwise, the
-polyhedron is converted to an `HPolytope` and its list of vertices is computed.
+This implementation throws an error if the polyhedron is unbounded. Otherwise,
+it converts the polyhedron to an `HPolytope` and computes its vertices.
 
 ### Examples
 

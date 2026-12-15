@@ -90,24 +90,18 @@ function normalize(P::AbstractHPolygon{N}, p::Real=N(2)) where {N}
 end
 
 """
-    vertices_list(P::AbstractHPolygon;
-                  apply_convex_hull::Bool=true,
-                  check_feasibility::Bool=true)
+# Extended help
 
-Return the list of vertices of a polygon in constraint representation.
+    vertices_list(P::AbstractHPolygon; [apply_convex_hull]::Bool=true,
+                  [check_feasibility]::Bool=true)
 
 ### Input
 
-- `P`                 -- polygon in constraint representation
 - `apply_convex_hull` -- (optional, default: `true`) flag to post-process the
                          intersection of constraints with a convex hull
 - `check_feasibility` -- (optional, default: `true`) flag to check whether the
                          polygon was empty (required for correctness in case of
                          empty polygons)
-
-### Output
-
-List of vertices.
 
 ### Notes
 
@@ -134,11 +128,11 @@ this step can be skipped.
 
 ### Algorithm
 
-We compute each vertex as the intersection of consecutive lines defined by the
-half-spaces.
-If `check_feasibility` is active, we then check if the constraints of the
+This implementation computes each vertex as the intersection of consecutive
+lines defined by the half-spaces.
+If `check_feasibility` is active, it then checks whether the constraints of the
 polygon were actually feasible (i.e., they pointed in the *right* direction).
-For this we compute the *average* of all vertices and check membership in each
+For this it computes the *average* of all vertices and checks membership in each
 constraint.
 """
 @validate function vertices_list(P::AbstractHPolygon;

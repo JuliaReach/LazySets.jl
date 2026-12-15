@@ -1,18 +1,13 @@
 """
-    vertices_list(P::HPolytope; [backend]=nothing, [prune]::Bool=true)
+# Extended help
 
-Return a list of the vertices of a polytope in constraint representation.
+    vertices_list(P::HPolytope; [backend]=nothing, [prune]::Bool=true)
 
 ### Input
 
-- `P`       -- polytope in constraint representation
 - `backend` -- (optional, default: `nothing`) the backend for polyhedral
                computations
 - `prune`   -- (optional, default: `true`) flag to remove redundant vertices
-
-### Output
-
-A list of the vertices.
 
 ### Algorithm
 

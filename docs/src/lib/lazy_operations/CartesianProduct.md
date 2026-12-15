@@ -46,11 +46,22 @@ CurrentModule = LazySets
 ```
 ```@docs
 isempty(::CartesianProduct)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+vertices_list(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+vertices_list(::CartesianProduct)
 swap(::CartesianProduct)
 ρ(::AbstractVector, ::CartesianProduct)
 σ(::AbstractVector, ::CartesianProduct)
 in(::AbstractVector, ::CartesianProduct)
-vertices_list(::CartesianProduct)
 linear_map(::AbstractMatrix, ::CartesianProduct)
 volume(::CartesianProduct)
 project(::CartesianProduct{N,<:Interval,<:AbstractHyperrectangle}, ::AbstractVector{Int}) where {N}
@@ -125,10 +136,21 @@ CurrentModule = LazySets
 ```
 ```@docs
 isempty(::CartesianProductArray)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+vertices_list(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+vertices_list(::CartesianProductArray)
 ρ(::AbstractVector, ::CartesianProductArray)
 σ(::AbstractVector, ::CartesianProductArray)
 in(::AbstractVector, ::CartesianProductArray)
-vertices_list(::CartesianProductArray)
 linear_map(M::AbstractMatrix, ::CartesianProductArray)
 array(::CartesianProductArray)
 volume(::CartesianProductArray)
