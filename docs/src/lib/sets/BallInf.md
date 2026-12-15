@@ -171,7 +171,7 @@ Inherited from [`AbstractZonotope`](@ref):
 Inherited from [`AbstractHyperrectangle`](@ref):
 * [`constraints_list`](@ref constraints_list(::AbstractHyperrectangle))
 * [`chebyshev_center_radius`](@ref chebyshev_center_radius(::AbstractHyperrectangle))
-* [`distance`](@ref distance(::AbstractVector, ::AbstractHyperrectangle))
+* [`distance`](@ref distance(::AbstractVector, ::LazySet))
 * [`extrema`](@ref extrema(::LazySet))
 * [`extrema`](@ref extrema(::LazySet, ::Int))
 * [`generators`](@ref generators(::AbstractHyperrectangle))

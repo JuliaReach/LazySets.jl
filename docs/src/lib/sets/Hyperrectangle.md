@@ -149,7 +149,7 @@ Inherited from [`AbstractHyperrectangle`](@ref):
 * [`reflect`](@ref reflect(::AbstractHyperrectangle))
 * [`vertices_list`](@ref vertices_list(::AbstractHyperrectangle))
 * [`volume`](@ref volume(::AbstractHyperrectangle))
-* [`distance`](@ref distance(::AbstractVector, ::AbstractHyperrectangle))
+* [`distance`](@ref distance(::AbstractVector, ::LazySet))
 * [`in`](@ref in(::AbstractVector, ::AbstractHyperrectangle))
 * [`is_interior_point`](@ref is_interior_point(::AbstractVector, ::AbstractHyperrectangle))
 * [`project`](@ref project(::AbstractHyperrectangle, ::AbstractVector{Int}))
