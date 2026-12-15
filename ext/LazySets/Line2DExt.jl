@@ -23,7 +23,7 @@ end
 
 ### Algorithm
 
-Witness production falls back to `isuniversal(::Hyperplane)`.
+A witness is produced by adding the normal vector to an element on the line.
 """
 function isuniversal(L::Line2D, ::Val{W}=Val(false)) where {W}
     return W ? (false, _non_element_halfspace(L.a, L.b)) : false

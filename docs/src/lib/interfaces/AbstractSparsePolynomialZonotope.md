@@ -120,7 +120,7 @@ Inherited from [`AbstractPolynomialZonotope`](@ref):
 * [`isbounded`](@ref isbounded(::LazySet))
 * [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
 * [`isempty`](@ref isempty(::LazySet))
-* [`isuniversal`](@ref isuniversal(::AbstractPolynomialZonotope))
+* [`isuniversal`](@ref isuniversal(::LazySet))
 * [`ngens`](@ref ngens(::AbstractPolynomialZonotope))
 * [`order`](@ref order(::AbstractPolynomialZonotope))
 

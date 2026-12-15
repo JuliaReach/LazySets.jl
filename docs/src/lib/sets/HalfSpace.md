@@ -57,7 +57,7 @@ isfeasible(::AbstractVector{<:HalfSpace}, ::Val=Val(false))
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
-isuniversal(::LazySet, ::Union{Val,Bool}=Val(false))
+isuniversal(::LazySet)
 ```
 ```@meta
 CurrentModule = LazySets.HalfSpaceModule
