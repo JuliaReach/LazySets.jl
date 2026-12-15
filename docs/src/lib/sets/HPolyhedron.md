@@ -164,7 +164,7 @@ Inherited from [`AbstractPolyhedron`](@ref):
 * [`high`](@ref high(::LazySet))
 * [`high`](@ref high(::LazySet, ::Int))
 * [`isbounded`](@ref isbounded(::AbstractPolyhedron))
-* [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{AbstractPolyhedron}))
+* [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{<:LazySet}))
 * [`isuniversal`](@ref isuniversal(::AbstractPolyhedron, ::Val{W}=Val(false)) where {W})
 * [`low`](@ref low(::AbstractPolyhedron))
 * [`low`](@ref low(::AbstractPolyhedron, ::Int))

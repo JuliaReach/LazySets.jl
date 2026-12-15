@@ -63,7 +63,7 @@ Inherited from [`LazySet`](@ref):
 * [`ispolytopic`](@ref ispolytopic(::LazySet))
 * [`ispolytopictype`](@ref ispolytopictype(::Type{LazySet}))
 * [`ispolyhedral`](@ref ispolyhedral(::LazySet))
-* [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{LazySet}))
+* [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{<:LazySet}))
 * [`low`](@ref low(::LazySet))
 * [`low`](@ref low(::LazySet, ::Int))
 * [`norm`](@ref norm(::LazySet, ::Real=Inf))

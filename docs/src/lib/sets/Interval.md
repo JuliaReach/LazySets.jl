@@ -198,7 +198,7 @@ Inherited from [`LazySet`](@ref) but does not apply:
 * [`triangulate_faces`](@ref triangulate_faces(::LazySet))
 
 Inherited from [`AbstractPolyhedron`](@ref):
-* [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{AbstractPolyhedron}))
+* [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{<:LazySet}))
 
 Inherited from [`ConvexSet`](@ref):
 * [`isconvextype`](@ref isconvextype(::Type{<:LazySet}))

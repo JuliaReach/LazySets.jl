@@ -480,7 +480,8 @@ end
 
 ### Algorithm
 
-The default implementation returns `false`.
+This implementation returns `false`. All set types that can determine whether
+they describe a polyhedron should override this behavior.
 """
 function ispolyhedraltype(::Type{<:LazySet})
     return false
