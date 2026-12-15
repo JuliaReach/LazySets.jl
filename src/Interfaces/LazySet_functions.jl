@@ -585,10 +585,13 @@ end
 
 ### Algorithm
 
-The default implementation handles the following cases:
+This implementation handles the following cases:
 - `X` is 1D and `p` is any value (using the interval approximation)
 - `X` is any set and `p` is `Inf` (using `ballinf_approximation` but without allocations)
-- `X` is polytopic and `p` is `2` (using Welzl's algorithm)
+- `X` is polytopic with floating-point numeric type and `p` is `2` (using
+  Welzl's algorithm)
+
+In all other cases, this implementation throws an `ArgumentError`.
 """
 @validate function radius(X::LazySet, p::Real=Inf)
     n = dim(X)
@@ -624,7 +627,10 @@ function _radius_Inf(X::LazySet{N}; n=dim(X)) where {N}
     return r
 end
 
-function _radius_2(X::LazySet{N}) where {N<:AbstractFloat}
+function _radius_2(X::LazySet{N}) where {N}
+    if !(N <: AbstractFloat)
+        throw(ArgumentError("the radius for p=2 requires a floating-point numeric type"))
+    end
     return radius(overapproximate(X, Ball2))
 end
 

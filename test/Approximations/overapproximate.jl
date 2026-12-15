@@ -500,6 +500,7 @@ for N in @tN([Float64, Float32])
     # circumsphere
     P = VPolygon()
     @test_throws ArgumentError overapproximate(P, Ball2)
+    @test_throws ArgumentError overapproximate(HalfSpace(N[1, 0], N(1)), Ball2)
     P = VPolygon([N[0, 0]])
     B = overapproximate(P, Ball2)
     @test B isa Ball2{N} && B == Ball2(N[0, 0], N(0))

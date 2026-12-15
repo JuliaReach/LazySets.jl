@@ -388,6 +388,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     if N <: AbstractFloat
         res = @inferred radius(Z, 2)
         @test res === N(7.211102550927978)
+    else
+        @test radius(Z, 2) ≈ 7.211102550927978
     end
 
     # rectify

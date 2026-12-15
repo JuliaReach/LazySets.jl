@@ -859,7 +859,9 @@ points is missing. Because the algorithm never requires more than ``n + 1``
 points, this method may thus crash in dimensions 3 and higher.
 """
 function overapproximate(P::LazySet{N}, ::Type{<:Ball2}) where {N<:AbstractFloat}
-    @assert ispolytopic(P) "this implementation requires a polytope"
+    if !ispolytopic(P)
+        throw(ArgumentError("this implementation requires a polytopic set"))
+    end
 
     return _welzl(vertices_list(P))
 end
