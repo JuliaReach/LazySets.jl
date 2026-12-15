@@ -162,7 +162,7 @@ Inherited from [`AbstractZonotope`](@ref):
 * [`constraints_list`](@ref constraints_list(::AbstractZonotope))
 * [`constraints_list`](@ref constraints_list(::AbstractZonotope{<:AbstractFloat}))
 * [`high`](@ref high(::LazySet))
-* [`low`](@ref low(::AbstractZonotope))
+* [`low`](@ref low(::LazySet))
 * [`order`](@ref order(::AbstractZonotope))
 * [`reflect`](@ref reflect(::AbstractZonotope))
 * [`togrep`](@ref togrep(::AbstractZonotope))

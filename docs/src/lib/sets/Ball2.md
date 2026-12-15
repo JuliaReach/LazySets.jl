@@ -162,7 +162,6 @@ Inherited from [`LazySet`](@ref):
 * [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{<:LazySet}))
 * [`ispolytopic`](@ref ispolytopic(::LazySet))
 * [`ispolytopictype`](@ref ispolytopictype(::Type{<:LazySet}))
-* [`low`](@ref low(::LazySet))
 * [`norm`](@ref norm(::LazySet, ::Real))
 * [`polyhedron`](@ref polyhedron(::LazySet))
 * [`radius`](@ref radius(::LazySet, ::Real))
@@ -198,7 +197,8 @@ Inherited from [`AbstractCentrallySymmetric`](@ref):
 Inherited from [`AbstractBallp`](@ref):
 * [`high`](@ref high(::LazySet))
 * [`high`](@ref high(::LazySet, ::Int))
-* [`low`](@ref low(::AbstractBallp, ::Int))
+* [`low`](@ref low(::LazySet))
+* [`low`](@ref low(::LazySet, ::Int))
 * `minkowski_sum`
 
 ```@meta

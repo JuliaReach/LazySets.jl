@@ -97,8 +97,8 @@ Inherited from [`AbstractPolyhedron`](@ref):
 * [`high`](@ref high(::LazySet))
 * [`high`](@ref high(::LazySet, ::Int))
 * [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{<:LazySet}))
-* [`low`](@ref low(::AbstractPolyhedron))
-* [`low`](@ref low(::AbstractPolyhedron, ::Int))
+* [`low`](@ref low(::LazySet))
+* [`low`](@ref low(::LazySet, ::Int))
 * [`project`](@ref project(::AbstractPolyhedron, ::AbstractVector{Int}))
 * [`isdisjoint`](@ref isdisjoint(::AbstractPolyhedron, ::AbstractPolyhedron))
 

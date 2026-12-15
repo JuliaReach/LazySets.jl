@@ -65,7 +65,7 @@ Inherited from [`AbstractHyperrectangle`](@ref):
 * [`constraints_list`](@ref constraints_list(::AbstractHyperrectangle))
 * [`vertices_list`](@ref vertices_list(::AbstractHyperrectangle))
 * [`high`](@ref high(::LazySet))
-* [`low`](@ref low(::AbstractHyperrectangle))
+* [`low`](@ref low(::LazySet))
 * [`generators`](@ref generators(::AbstractHyperrectangle))
 * [`genmat`](@ref genmat(::AbstractHyperrectangle))
 * [`reflect`](@ref reflect(::AbstractHyperrectangle))

@@ -329,6 +329,18 @@ low(::LazySet)
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
+low(::LazySet, ::Int)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+low(::LazySet, ::Int)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
 norm(::LazySet, ::Real=Inf)
 ```
 ```@meta
@@ -566,7 +578,6 @@ CurrentModule = LazySets.API
 
 Undocumented implementations:
 
-* [`low`](@ref low(::LazySet, ::Int))
 * [`exact_sum`](@ref exact_sum(::LazySet, ::LazySet))
 * [`linear_combination`](@ref linear_combination(::LazySet, ::LazySet))
 
