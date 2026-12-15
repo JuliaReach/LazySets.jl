@@ -522,11 +522,12 @@ end
 
 ### Algorithm
 
-The default implementation checks `ispolyhedral(X)` and `isbounded(X)`. This is
-typically enough, but note that these functions may give a conservative result.
+This implementation first checks `ispolytopictype(typeof(X))`. If that is
+`false`, it checks `ispolyhedral(X)` and `isbounded(X)`. This is typically
+enough, but note that these functions may give a conservative result.
 """
 function ispolytopic(X::LazySet)
-    return ispolyhedral(X) && isbounded(X)
+    return ispolytopictype(typeof(X)) || (ispolyhedral(X) && isbounded(X))
 end
 
 """
