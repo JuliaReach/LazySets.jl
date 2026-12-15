@@ -378,7 +378,7 @@ rectify(::LazySet)
 CurrentModule = LazySets
 ```
 ```@docs
-rectify(::LazySet, ::Bool=false)
+rectify(::LazySet)
 ```
 ```@meta
 CurrentModule = LazySets.API
