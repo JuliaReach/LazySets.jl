@@ -63,7 +63,6 @@ swap(::CartesianProduct)
 σ(::AbstractVector, ::CartesianProduct)
 in(::AbstractVector, ::CartesianProduct)
 linear_map(::AbstractMatrix, ::CartesianProduct)
-volume(::CartesianProduct)
 project(::CartesianProduct{N,<:Interval,<:AbstractHyperrectangle}, ::AbstractVector{Int}) where {N}
 project(::CartesianProduct{N,<:Interval,<:AbstractZonotope}, ::AbstractVector{Int}) where {N}
 project(::CartesianProduct{N,<:Interval,<:Union{VPolygon,VPolytope}}, ::AbstractVector{Int}) where {N}
@@ -73,6 +72,7 @@ Undocumented implementations:
 * [`concretize`](@ref concretize(::LazySet))
 * [`constraints_list`](@ref constraints_list(::LazySet))
 * [`dim`](@ref dim(::LazySet))
+* [`volume`](@ref volume(::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
@@ -153,7 +153,6 @@ vertices_list(::CartesianProductArray)
 in(::AbstractVector, ::CartesianProductArray)
 linear_map(M::AbstractMatrix, ::CartesianProductArray)
 array(::CartesianProductArray)
-volume(::CartesianProductArray)
 block_structure(::CartesianProductArray)
 block_to_dimension_indices(::CartesianProductArray, vars::Vector{Int})
 substitute_blocks(::CartesianProductArray, ::CartesianProductArray, ::Vector{Tuple{Int,Int}})
@@ -162,6 +161,7 @@ Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
 * [`constraints_list`](@ref constraints_list(::LazySet))
+* [`volume`](@ref volume(::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
