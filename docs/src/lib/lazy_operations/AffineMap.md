@@ -26,3 +26,4 @@ Inherited from [`AbstractAffineMap`](@ref):
 
 Inherited from [`LazySet`](@ref):
 * [`reflect`](@ref reflect(::LazySet))
+* [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))

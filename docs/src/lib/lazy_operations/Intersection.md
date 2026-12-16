@@ -104,6 +104,7 @@ Inherited from [`LazySet`](@ref):
 * [`diameter`](@ref diameter(::LazySet, ::Real))
 * [`an_element`](@ref an_element(::LazySet))
 * [`reflect`](@ref reflect(::LazySet))
+* [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))
 
 ### Intersection cache
 
@@ -177,3 +178,4 @@ Inherited from [`LazySet`](@ref):
 * [`diameter`](@ref diameter(::LazySet, ::Real))
 * [`an_element`](@ref an_element(::LazySet))
 * [`reflect`](@ref reflect(::LazySet))
+* [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))

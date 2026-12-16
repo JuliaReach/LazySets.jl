@@ -91,6 +91,7 @@ Inherited from [`LazySet`](@ref):
 * [`diameter`](@ref diameter(::LazySet, ::Real))
 * [`an_element`](@ref an_element(::LazySet))
 * [`reflect`](@ref reflect(::LazySet))
+* [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))
 
 ## [``n``-ary Cartesian product (CartesianProductArray)](@id def_CartesianProductArray)
 
@@ -191,3 +192,4 @@ Inherited from [`LazySet`](@ref):
 * [`diameter`](@ref diameter(::LazySet, ::Real))
 * [`an_element`](@ref an_element(::LazySet))
 * [`reflect`](@ref reflect(::LazySet))
+* [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))
