@@ -58,10 +58,21 @@ CurrentModule = LazySets
 ```
 ```@docs
 vertices_list(::CartesianProduct)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+linear_map(::AbstractMatrix, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+linear_map(::AbstractMatrix, ::CartesianProduct)
 swap(::CartesianProduct)
 ρ(::AbstractVector, ::CartesianProduct)
 σ(::AbstractVector, ::CartesianProduct)
-linear_map(::AbstractMatrix, ::CartesianProduct)
 project(::CartesianProduct{N,<:Interval,<:AbstractHyperrectangle}, ::AbstractVector{Int}) where {N}
 project(::CartesianProduct{N,<:Interval,<:AbstractZonotope}, ::AbstractVector{Int}) where {N}
 project(::CartesianProduct{N,<:Interval,<:Union{VPolygon,VPolytope}}, ::AbstractVector{Int}) where {N}
@@ -148,9 +159,20 @@ CurrentModule = LazySets
 ```
 ```@docs
 vertices_list(::CartesianProductArray)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+linear_map(::AbstractMatrix, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+linear_map(::AbstractMatrix, ::CartesianProductArray)
 ρ(::AbstractVector, ::CartesianProductArray)
 σ(::AbstractVector, ::CartesianProductArray)
-linear_map(M::AbstractMatrix, ::CartesianProductArray)
 array(::CartesianProductArray)
 block_structure(::CartesianProductArray)
 block_to_dimension_indices(::CartesianProductArray, vars::Vector{Int})

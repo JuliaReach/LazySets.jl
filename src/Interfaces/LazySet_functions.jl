@@ -1402,16 +1402,20 @@ end
 
     linear_map(M::AbstractMatrix, P::LazySet; kwargs...)
 
+### Notes
+
+This implementation requires a polyhedral set; otherwise, it throws an `ArgumentError`.
+
 ### Algorithm
 
-The default implementation assumes that `P` is polyhedral and applies an
-algorithm based on the set type (see [`_linear_map_polyhedron`](@ref)).
+This implementation applies an algorithm based on the set type (see
+[`_linear_map_polyhedron`](@ref)).
 """
 @validate function linear_map(M::AbstractMatrix, P::LazySet; kwargs...)
     if ispolyhedral(P)
         return _linear_map_polyhedron(M, P; kwargs...)
     else
-        throw(ArgumentError("`linear_map` is not implemented for the given set"))
+        throw(ArgumentError("this implementation requires a polyhedral set"))
     end
 end
 

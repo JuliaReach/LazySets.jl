@@ -114,6 +114,7 @@ CurrentModule = LazySets
 ```@meta
 CurrentModule = LazySets.API
 ```
+* [`linear_map`](@ref linear_map(::AbstractMatrix, ::LazySet))
 * [`translate`](@ref translate(::LazySet, ::AbstractVector))
 * [`translate!`](@ref translate!(::LazySet, ::AbstractVector))
 * [`convex_hull`](@ref convex_hull(::LazySet, ::LazySet))
@@ -183,6 +184,5 @@ Inherited from [`AbstractSparsePolynomialZonotope`](@ref):
 * [`extrema`](@ref extrema(::AbstractSparsePolynomialZonotope))
 * [`ngens_dep`](@ref ngens_dep(::AbstractSparsePolynomialZonotope))
 * [`nparams`](@ref nparams(::AbstractSparsePolynomialZonotope))
-* [`linear_map`](@ref linear_map(::AbstractMatrix, ::LazySet))
 * [`ρ`](@ref ρ(::AbstractVector, ::AbstractSparsePolynomialZonotope))
 * [`minkowski_sum`](@ref minkowski_sum(::AbstractSparsePolynomialZonotope, ::AbstractSparsePolynomialZonotope))

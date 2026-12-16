@@ -22,7 +22,7 @@ Inherited from [`AbstractAffineMap`](@ref):
 * [`in`](@ref in(::AbstractVector, ::AbstractAffineMap))
 * [`vertices_list`](@ref vertices_list(::AbstractAffineMap))
 * [`constraints_list`](@ref constraints_list(::AbstractAffineMap))
-* [`linear_map`](@ref linear_map(::AbstractMatrix, ::AbstractAffineMap))
+* [`linear_map`](@ref linear_map(::AbstractMatrix, ::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`reflect`](@ref reflect(::LazySet))

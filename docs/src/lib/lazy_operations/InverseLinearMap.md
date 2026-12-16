@@ -54,9 +54,20 @@ CurrentModule = LazySets
 ```
 ```@docs
 in(::AbstractVector, ::InverseLinearMap)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+linear_map(::AbstractMatrix, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+linear_map(::AbstractMatrix, ::InverseLinearMap)
 σ(::AbstractVector, ::InverseLinearMap)
 ρ(::AbstractVector, ::InverseLinearMap)
-linear_map(::AbstractMatrix, ::InverseLinearMap)
 ```
 Undocumented implementations:
 
