@@ -277,6 +277,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test E2 isa EmptySet{N} && dim(E2) == 1
 
     # sample
+    @test_throws ArgumentError sample(E, -1)
     @test_throws ArgumentError sample(E)
     @test_throws ArgumentError sample(E, 2)
 

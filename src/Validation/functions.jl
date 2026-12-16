@@ -163,6 +163,15 @@ function validate_project(X::LazySet, block::AbstractVector{Int})
 end
 push!(VALIDATE_DICT, :project => (validate_project, args12))
 
+function validate_sample(X::LazySet, m::Int)
+    if m < 0
+        throw(ArgumentError("`sample` requires a nonnegative number of samples but " *
+                            "received $m"))
+    end
+    return true
+end
+push!(VALIDATE_DICT, :sample => (validate_sample, args12))
+
 # function validate_scale(α::Real, X::LazySet)
 #     # require nonnegative factor?
 # end

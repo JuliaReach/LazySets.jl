@@ -65,7 +65,7 @@ in(::AbstractVector, ::Ball2)
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
-sample(::LazySet, ::Int)
+sample(::LazySet, ::Int=1)
 ```
 ```@meta
 CurrentModule = LazySets.Ball2Module

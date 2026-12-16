@@ -649,6 +649,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test isidentical(Z2, Zonotope(zeros(N, 2), N[1 0 3; 4 0 6]))
 
     # sample
+    @test_throws ArgumentError sample(Z, -1)
     res = @inferred sample(Z)
     @test res isa Vector{N} && res ∈ Z
     res = @inferred sample(Z, 2)

@@ -155,6 +155,7 @@ for N in @tN([Float64, Float32])
 
     @static if isdefined(@__MODULE__, :Distributions)
         # uniform sampling
+        @test_throws ArgumentError sample(B, -1)
         s = sample(B, 100) # get 100 random elements in B
         @test all(si -> si ∈ B, s)
         # sampling without arguments returns a single vector
