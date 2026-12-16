@@ -692,7 +692,7 @@ end
 @validate function is_interior_point(v::AbstractVector{N}, H::AbstractHyperrectangle{N};
                                      p=N(Inf), ε=_rtol(N)) where {N<:Real}
     @inbounds for (i, vi) in enumerate(v)
-        if low(H, i) + ε >= v[i] || v[i] >= high(H, i) - ε
+        if low(H, i) + ε > vi || vi > high(H, i) - ε
             return false
         end
     end
