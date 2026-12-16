@@ -1,39 +1,50 @@
 @validate function project(cp::CartesianProduct, block::AbstractVector{Int}; kwargs...)
-    n1 = dim(cp.X)
-    if block[end] <= n1
-        # projection completely in the first block
-        return project(cp.X, block; kwargs...)
-    elseif block[1] > n1
-        # projection completely in the second block
-        return project(cp.Y, block .- n1; kwargs...)
+    return _project_cartesian_product((cp.X, cp.Y), block; kwargs...)
+end
+
+# projection of the Cartesian product of `sets` (a tuple or vector) to `block`
+#
+# The indices of `block` are grouped by the sets they belong to (in the order of
+# first appearance), and each set is projected to its group. The result is the
+# Cartesian product of these projections. If the indices of two sets are
+# interleaved in `block`, the result is permuted with a concrete linear map.
+function _project_cartesian_product(sets, block::AbstractVector{Int}; kwargs...)
+    offsets = cumsum(dim(X) for X in sets)  # last index of each set
+    components = [searchsortedfirst(offsets, bi) for bi in block]
+    projections = LazySet[]
+    order = Int[]  # positions in `block` in the order of the result
+    for k in unique(components)
+        positions = findall(==(k), components)
+        append!(order, positions)
+        offset = k == 1 ? 0 : offsets[k - 1]
+        push!(projections, project(sets[k], block[positions] .- offset; kwargs...))
     end
-    # projection is a new Cartesian product of the block-wise projections
-    for (i, bi) in enumerate(block)
-        if bi > n1
-            X = project(cp.X, block[1:(i - 1)]; kwargs...)
-            Y = project(cp.Y, block[i:end] .- n1; kwargs...)
-            return CartesianProduct(X, Y)
-        end
+
+    if length(projections) == 1
+        X = projections[1]
+    elseif length(projections) == 2
+        X = CartesianProduct(projections[1], projections[2])
+    else
+        X = CartesianProductArray([P for P in projections])  # tighter element type
     end
+
+    if !issorted(order)
+        # indices of different sets are interleaved: permute the dimensions
+        X = permute(X, invperm(order))
+    end
+    return X
 end
 
 """
+# Extended help
+
     project(cp::CartesianProduct{N,<:Interval,<:AbstractHyperrectangle},
             block::AbstractVector{Int};
             [kwargs...]) where {N}
 
-Concrete projection of the Cartesian product of an interval and a
-hyperrectangular set.
-
-### Input
-
-- `cp`    -- Cartesian product of an interval and a hyperrectangle
-- `block` -- block structure, a vector with the dimensions of interest
-
 ### Output
 
-A hyperrectangle representing the projection of the Cartesian product `cp` on
-the dimensions specified by `block`.
+A `Hyperrectangle`.
 """
 @validate function project(cp::CartesianProduct{N,<:Interval,<:AbstractHyperrectangle},
                            block::AbstractVector{Int}; kwargs...) where {N}
@@ -52,21 +63,15 @@ the dimensions specified by `block`.
 end
 
 """
+# Extended help
+
     project(cp::CartesianProduct{N,<:Interval,<:AbstractZonotope},
             block::AbstractVector{Int};
             [kwargs...]) where {N}
 
-Concrete projection of the Cartesian product of an interval and a zonotopic set.
-
-### Input
-
-- `cp`    -- Cartesian product of an interval and a zonotopic set
-- `block` -- block structure, a vector with the dimensions of interest
-
 ### Output
 
-A zonotope representing the projection of the Cartesian product `cp` on the
-dimensions specified by `block`.
+A `Zonotope`.
 """
 @validate function project(cp::CartesianProduct{N,<:Interval,<:AbstractZonotope},
                            block::AbstractVector{Int}; kwargs...) where {N}
@@ -82,22 +87,17 @@ dimensions specified by `block`.
 end
 
 """
-    project(cp::CartesianProduct{N,<:Interval,<:Union{VPolygon,VPolytope}
+# Extended help
+
+    project(cp::CartesianProduct{N,<:Interval,<:Union{VPolygon,VPolytope}},
             block::AbstractVector{Int};
             [kwargs...]) where {N}
 
-Concrete projection of the Cartesian product of an interval and a set in vertex
-representation.
-
-### Input
-
-- `cp`    -- Cartesian product of an interval and a `VPolygon` or a `VPolytope`
-- `block` -- block structure, a vector with the dimensions of interest
-
 ### Output
 
-A `VPolytope` representing the projection of the Cartesian product `cp` on the
-dimensions specified by `block`.
+The type of the result depends on the output dimension: in 1D it is an
+`Interval`, in 2D it is a `VPolygon`, and in all other cases it is a
+`VPolytope`.
 """
 @validate function project(cp::CartesianProduct{N,<:Interval,<:Union{VPolygon,VPolytope}},
                            block::AbstractVector{Int}; kwargs...) where {N}

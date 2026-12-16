@@ -681,20 +681,13 @@ julia> length(vertices_list(P))
 end
 
 """
+# Extended help
+
     project(P::AbstractPolyhedron, block::AbstractVector{Int}; [kwargs...])
-
-Concrete projection of a polyhedral set.
-
-### Input
-
-- `P`     -- set
-- `block` -- block structure, a vector with the dimensions of interest
 
 ### Output
 
-A polyhedron representing the projection of `P` on the dimensions specified by
-`block`.
-If `P` was bounded, the result is an `HPolytope`; otherwise the result is an
+If `P` is bounded, the result is an `HPolytope`; otherwise the result is an
 `HPolyhedron`.
 Note that there are more specific methods for specific input types, which give a
 different output type; e.g., projecting a `Ball1` results in a `Ball1`.

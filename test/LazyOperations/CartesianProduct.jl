@@ -209,6 +209,18 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test project(cp, [2]) == Singleton(N[12])
     @test project(cp, [3, 5]) == Singleton(N[13, 15])
     @test project(cp, [1, 4, 5]) == Singleton(N[11]) × Singleton(N[14, 15])
+    # unsorted block
+    @test project(cp, [5, 2, 1]) == Singleton(N[15]) × Singleton(N[12, 11])
+    # interleaved block (requires a permutation)
+    @static if isdefined(@__MODULE__, :Polyhedra)
+        H1 = Hyperrectangle(N[1, 2], N[1, 1])
+        H2 = Hyperrectangle(N[3, 4, 5], N[1, 1, 1])
+        @test isequivalent(project(H1 × H2, [3, 1, 4]), Hyperrectangle(N[3, 1, 4], N[1, 1, 1]))
+    end
+    if N <: AbstractFloat
+        cp2 = Ball2(N[0, 0], N(1)) × Ball2(N[0, 0], N(1))
+        @test_throws ArgumentError project(cp2, [1, 3, 2])
+    end
 
     # ==================================
     # Conversions of Cartesian Products
@@ -381,6 +393,18 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test project(cpa, [1, 4, 5]) == Singleton(N[11]) × Singleton(N[14, 15])
     @test project(cpa, [1, 4, 7]) ==
           CartesianProductArray([Singleton(N[11]), Singleton(N[14]), Singleton(N[17])])
+    # unsorted block
+    @test project(cpa, [7, 2]) == Singleton(N[17]) × Singleton(N[12])
+    @test project(cpa, [4, 3, 6, 1]) ==
+          CartesianProductArray([Singleton(N[14, 13]), Singleton(N[16]), Singleton(N[11])])
+    # interleaved block (requires a permutation)
+    @static if isdefined(@__MODULE__, :Polyhedra)
+        H1 = Hyperrectangle(N[1, 2], N[1, 1])
+        H2 = Hyperrectangle(N[3, 4, 5], N[1, 1, 1])
+        H3 = Hyperrectangle(N[6, 7], N[1, 1])
+        @test isequivalent(project(CartesianProductArray([H1, H2, H3]), [1, 6, 2]),
+                           Hyperrectangle(N[1, 6, 2], N[1, 1, 1]))
+    end
 
     # ========================================
     # Conversions of Cartesian Product Arrays

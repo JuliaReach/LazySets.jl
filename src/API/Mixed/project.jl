@@ -1,7 +1,7 @@
 @doc """
     project(X::LazySet, block::AbstractVector{Int})
 
-Project a set to a given block by using a concrete linear map.
+Project a set to a given block.
 
 ### Input
 
