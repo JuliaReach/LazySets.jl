@@ -515,3 +515,17 @@ end
 
 # isoperationtype
 @test !isoperationtype(HPolyhedron)
+
+@static if isdefined(@__MODULE__, :Polyhedra)
+    @testset "Vertices of a flat rational polyhedron (#4267)" begin
+        N = Rational{BigInt}
+        A = N[-1 0 0; 1 0 0; 0 -550 -1; 0 550 1; 0 1 0; 0 -1//450 0]
+        b = N[1, -1, 0, 50625, 0, 1]
+        expected = [N[-1, -450, 298125], N[-1, -450, 247500], N[-1, 0, 50625], N[-1, 0, 0]]
+
+        @test ispermutation(vertices_list(HPolytope(A, b); prune=true), expected)
+        V = convert(VPolytope, HPolyhedron(A, b))
+        @test V isa VPolytope{N}
+        @test ispermutation(vertices_list(V), expected)
+    end
+end
