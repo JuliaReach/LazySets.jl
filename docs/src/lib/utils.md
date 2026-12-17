@@ -52,7 +52,6 @@ LazySets.read_gen(::String)
 
 ```@docs
 _sample_unit_nsphere_muller!
-sample
 LazySets.AbstractSampler
 LazySets.CombinedSampler
 LazySets.FaceSampler

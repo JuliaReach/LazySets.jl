@@ -11,9 +11,9 @@ Random sampling with uniform distribution in `B` is computed using Muller's meth
 of normalized Gaussians. This method requires the package `Distributions`.
 See [`_sample_unit_nball_muller!`](@ref) for implementation details.
 """
-function sample(B::Ball2, nsamples::Int;
-                rng::AbstractRNG=GLOBAL_RNG,
-                seed::Union{Int,Nothing}=nothing)
+@validate function sample(B::Ball2, nsamples::Int;
+                          rng::AbstractRNG=GLOBAL_RNG,
+                          seed::Union{Int,Nothing}=nothing)
     n = dim(B)
     N = eltype(B)
     D = Vector{Vector{N}}(undef, nsamples) # preallocate output

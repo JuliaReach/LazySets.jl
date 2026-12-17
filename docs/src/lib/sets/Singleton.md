@@ -85,7 +85,7 @@ Inherited from [`LazySet`](@ref):
 * [`triangulate_faces`](@ref triangulate_faces(::LazySet))
 * [`affine_map`](@ref affine_map(::AbstractMatrix, ::LazySet, ::AbstractVector))
 * [`exponential_map`](@ref exponential_map(::AbstractMatrix, ::LazySet))
-* [`sample`](@ref sample(::LazySet))
+* [`sample`](@ref sample(::LazySet, ::Int=1))
 * [`translate`](@ref translate(::LazySet, ::AbstractVector))
 * [`convex_hull`](@ref convex_hull(::LazySet, ::LazySet))
 * [`isapprox`](@ref isapprox(::LazySet, ::LazySet))

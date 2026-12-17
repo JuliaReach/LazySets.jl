@@ -488,6 +488,18 @@ project(::LazySet, ::AbstractVector{Int}, ::Real, ::Int=dim(X))
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
+sample(::LazySet, ::Int=1)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+sample(::LazySet{N}, ::Int) where {N}
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
 scale(::Real, ::LazySet)
 ```
 ```@meta
