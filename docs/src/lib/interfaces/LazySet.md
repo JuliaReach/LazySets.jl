@@ -418,7 +418,8 @@ affine_map(::AbstractMatrix, ::LazySet, ::AbstractVector)
 CurrentModule = LazySets
 ```
 ```@docs
-affine_map(::Any, ::LazySet, ::AbstractVector)
+affine_map(::AbstractMatrix, ::LazySet, ::AbstractVector)
+affine_map(::UniformScaling, ::LazySet, ::AbstractVector)
 ```
 ```@meta
 CurrentModule = LazySets.API
