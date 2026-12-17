@@ -68,6 +68,18 @@ CurrentModule = LazySets
 ```
 ```@docs
 in(::AbstractVector, ::Intersection)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+linear_map(::AbstractMatrix, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+linear_map(::AbstractMatrix, ::Intersection)
 ρ(::AbstractVector, ::Intersection)
 ρ(::AbstractVector, ::Intersection{N, S1, S2}) where {N, S1<:LazySet, S2<:Union{HalfSpace, Hyperplane, Line2D}}
 ρ(::AbstractVector, ::Intersection{N, S1, S2}) where {N, S1<:LazySet, S2<:AbstractPolyhedron}
@@ -79,7 +91,6 @@ swap(::Intersection)
 use_precise_ρ
 _line_search
 _projection
-linear_map(::AbstractMatrix, ::Intersection)
 ```
 
 Undocumented implementations:

@@ -52,4 +52,4 @@ Inherited from [`AbstractAffineMap`](@ref):
 * [`isbounded`](@ref isbounded(::AbstractAffineMap))
 * [`in`](@ref in(::AbstractVector, ::AbstractAffineMap))
 * [`vertices_list`](@ref vertices_list(::AbstractAffineMap))
-* [`linear_map`](@ref linear_map(::AbstractMatrix, ::AbstractAffineMap))
+* [`linear_map`](@ref linear_map(::AbstractMatrix, ::LazySet))

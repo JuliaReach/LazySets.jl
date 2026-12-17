@@ -1,17 +1,20 @@
 """
+# Extended help
+
     linear_map(M::AbstractMatrix, cpa::CartesianProductArray)
-
-Concrete linear map of a Cartesian product of a finite number of (polyhedral)
-sets.
-
-### Input
-
-- `M`   -- matrix
-- `cpa` -- Cartesian product of a finite number of sets
 
 ### Output
 
-A polyhedron or polytope.
+A polytope if `cpa` is bounded and a polyhedron otherwise.
+
+### Notes
+
+This implementation requires that the wrapped sets are polyhedral.
+
+### Algorithm
+
+This implementation converts the Cartesian product to constraint representation
+and then calls `linear_map` on the corresponding polyhedron.
 """
 @validate function linear_map(M::AbstractMatrix, cpa::CartesianProductArray)
     return _linear_map_cartesian_product(M, cpa)

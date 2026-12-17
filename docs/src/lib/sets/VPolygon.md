@@ -67,6 +67,17 @@ CurrentModule = LazySets.VPolygonModule
 ```
 ```@docs
 in(::AbstractVector, ::VPolygon)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+linear_map(::AbstractMatrix, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets.VPolygonModule
+```
+```@docs
 linear_map(::AbstractMatrix, ::VPolygon)
 ```
 ```@meta

@@ -39,6 +39,18 @@ rand(::Type{Universe})
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
+linear_map(::AbstractMatrix, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets.UniverseModule
+```
+```@docs
+linear_map(::AbstractMatrix, ::Universe)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
 ρ(::AbstractVector, ::LazySet)
 ```
 ```@meta
@@ -92,7 +104,6 @@ CurrentModule = LazySets.API
 * [`distance`](@ref distance(::AbstractVector, ::LazySet))
 * [`exponential_map`](@ref exponential_map(::AbstractMatrix, ::LazySet))
 * [`in`](@ref in(::AbstractVector, ::LazySet))
-* [`linear_map`](@ref linear_map(::AbstractMatrix, ::LazySet))
 * [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))
 * [`project`](@ref project(::LazySet, ::AbstractVector{Int}))
 * [`rationalize`](@ref rationalize(::LazySet))
