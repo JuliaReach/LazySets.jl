@@ -243,7 +243,7 @@ end
 """
 # Extended help
 
-    in(x::AbstractVector, Z::AbstractZonotope; solver=nothing)
+    in(x::AbstractVector, Z::AbstractZonotope; [solver]=nothing)
 
 ### Input
 

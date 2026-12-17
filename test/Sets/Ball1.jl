@@ -100,10 +100,10 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # an_element & membership function
     e = an_element(b)
     answer = e ∈ b
-    @test answer == ∈(e, b, true) == ∈(e, b, false) == true
+    @test answer == ∈(e, b; failfast=true) == ∈(e, b; failfast=false) == true
     e += N[2 * b.radius, 1]
     answer = e ∈ b
-    @test answer == ∈(e, b, true) == ∈(e, b, false) == false
+    @test answer == ∈(e, b; failfast=true) == ∈(e, b; failfast=false) == false
 
     # translation
     @test translate(b, N[1, 2]) == Ball1(N[1, 2], N(2))

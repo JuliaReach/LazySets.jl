@@ -7,8 +7,8 @@
 
 This implementation exploits that the polygon's vertices are sorted in
 counter-clockwise fashion.
-Under this assumption we can just check if the vertex lies on the left of each
-edge, using the dot product.
+Under this assumption, it suffices to check whether the point lies on the left
+of each edge, using the dot product.
 
 ### Examples
 

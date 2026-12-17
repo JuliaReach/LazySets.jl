@@ -54,10 +54,21 @@ CurrentModule = LazySets
 ```
 ```@docs
 isuniversal(::Translation, ::Val{W}=Val(false)) where {W}
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+in(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+in(::AbstractVector, ::Translation)
 ρ(::AbstractVector, ::Translation)
 σ(::AbstractVector, ::Translation)
 linear_map(::AbstractMatrix, ::Translation)
-in(::AbstractVector, ::Translation)
 ```
 Undocumented implementations:
 

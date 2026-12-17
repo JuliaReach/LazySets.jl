@@ -82,6 +82,17 @@ tohrep(::HPOLYGON) where {HPOLYGON<:AbstractHPolygon}
 tovrep(::AbstractHPolygon)
 addconstraint!(::AbstractHPolygon, ::HalfSpace)
 addconstraint!(::Vector{<:HalfSpace}, ::HalfSpace)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+in(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 in(::AbstractVector, ::AbstractHPolygon)
 isredundant(::HalfSpace, ::HalfSpace, ::HalfSpace)
 ```

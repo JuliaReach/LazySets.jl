@@ -68,7 +68,7 @@ in(::AbstractVector, ::LazySet)
 CurrentModule = LazySets.Ball1Module
 ```
 ```@docs
-in(::AbstractVector, ::Ball1, ::Bool=false)
+in(::AbstractVector, ::Ball1)
 ```
 ```@meta
 CurrentModule = LazySets.API

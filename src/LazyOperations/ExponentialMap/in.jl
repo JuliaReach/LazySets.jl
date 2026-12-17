@@ -1,19 +1,13 @@
 """
-    in(x::AbstractVector, em::ExponentialMap;
-      [backend]=get_exponential_backend())
+# Extended help
 
-Check whether a given point is contained in an exponential map of a set.
+    in(x::AbstractVector, em::ExponentialMap;
+       [backend]=get_exponential_backend())
 
 ### Input
 
-- `x`       -- point/vector
-- `em`      -- exponential map of a set
 - `backend` -- (optional; default: `get_exponential_backend()`) exponentiation
                backend
-
-### Output
-
-`true` iff ``x ∈ em``.
 
 ### Algorithm
 

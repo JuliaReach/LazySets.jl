@@ -33,6 +33,17 @@ CurrentModule = LazySets
 ```
 ```@docs
 isempty(::Complement)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+in(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 in(::AbstractVector, ::Complement)
 ```
 

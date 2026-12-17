@@ -1,32 +1,25 @@
 """
+# Extended help
+
     in(x::AbstractVector, R::Rectification)
-
-Check whether a given point is contained in a rectification.
-
-### Input
-
-- `x` -- point/vector
-- `R` -- rectification
-
-### Output
-
-`true` iff ``x ∈ R``.
 
 ### Algorithm
 
-We first scan for negative entries in the vector.
+This implementation first scans for negative entries in the vector.
 If there are any, the vector is not contained in the rectification.
 
-Next we ask a membership query in the wrapped set.
+Next, this implementation checks membership in the wrapped set.
 If the answer is positive, the vector is contained in the rectification.
 (This holds because negative entries have been ruled out before.)
 
-Otherwise, we scan for zero entries in the vector.
+Otherwise, this implementation scans for zero entries in the vector.
 If there are none, membership reduces to membership in the wrapped set, and so
 the answer is negative.
 
 Finally, if there are zero entries in the vector and the vector is not contained
-in the wrapped set, we give up and throw an error.
+in the wrapped set, this implementation computes an exact representation of the
+rectification as a union of projections (cached in `R`) and checks membership in
+it.
 """
 @validate function in(x::AbstractVector, R::Rectification)
     N = promote_type(eltype(x), eltype(R))
