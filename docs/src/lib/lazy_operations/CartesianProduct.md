@@ -70,12 +70,23 @@ CurrentModule = LazySets
 ```
 ```@docs
 linear_map(::AbstractMatrix, ::CartesianProduct)
-swap(::CartesianProduct)
-ρ(::AbstractVector, ::CartesianProduct)
-σ(::AbstractVector, ::CartesianProduct)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+project(::LazySet, ::AbstractVector{Int})
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 project(::CartesianProduct{N,<:Interval,<:AbstractHyperrectangle}, ::AbstractVector{Int}) where {N}
 project(::CartesianProduct{N,<:Interval,<:AbstractZonotope}, ::AbstractVector{Int}) where {N}
 project(::CartesianProduct{N,<:Interval,<:Union{VPolygon,VPolytope}}, ::AbstractVector{Int}) where {N}
+swap(::CartesianProduct)
+ρ(::AbstractVector, ::CartesianProduct)
+σ(::AbstractVector, ::CartesianProduct)
 ```
 Undocumented implementations:
 

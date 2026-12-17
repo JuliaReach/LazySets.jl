@@ -15,9 +15,9 @@ Project a high-dimensional set to a given block by using a lazy linear map.
 
 A lazy `LinearMap` representing the projection of the set `S` to block `block`.
 """
-@inline function project(S::LazySet, block::AbstractVector{Int},
-                         set_type::Type{<:LinearMap}, n::Int=dim(S);
-                         kwargs...)
+@validate function project(S::LazySet, block::AbstractVector{Int},
+                           set_type::Type{<:LinearMap}, n::Int=dim(S);
+                           kwargs...)
     N = eltype(S)
     M = projection_matrix(block, n, N)
     return M * S

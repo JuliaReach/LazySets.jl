@@ -90,6 +90,17 @@ CurrentModule = LazySets
 ```
 ```@docs
 in(::AbstractVector, ::AbstractPolyhedron)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+project(::LazySet, ::AbstractVector{Int})
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 project(::AbstractPolyhedron, ::AbstractVector{Int})
 intersection(::AbstractPolyhedron{N}, ::AbstractPolyhedron{N}) where {N}
 minkowski_sum(::AbstractPolyhedron, ::AbstractPolyhedron)

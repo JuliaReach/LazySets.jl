@@ -468,6 +468,17 @@ CurrentModule = LazySets
 ```
 ```@docs
 permute(::LazySet, ::AbstractVector{Int})
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+project(::LazySet, ::AbstractVector{Int})
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 project(::LazySet, ::AbstractVector{Int}, ::Nothing=nothing, ::Int=dim(X))
 project(::LazySet, ::AbstractVector{Int}, ::Type{<:LazySet}, ::Int=dim(X))
 project(::LazySet, ::AbstractVector{Int}, ::Pair{<:UnionAll,<:Real}, ::Int=dim(X))
