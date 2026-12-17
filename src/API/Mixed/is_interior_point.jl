@@ -13,7 +13,7 @@ Check whether a point is contained in the interior of a set.
 
 ### Output
 
-`true` iff the point `v` is strictly contained in `X` with tolerance `ε`.
+`true` iff the ball of norm `p` with center `v` and radius `ε` is contained in `X`.
 """
 is_interior_point(::AbstractVector, ::LazySet)
 function is_interior_point end

@@ -437,7 +437,7 @@ exponential_map(::AbstractMatrix, ::LazySet)
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
-is_interior_point(::AbstractVector{<:Real}, ::LazySet)
+is_interior_point(::AbstractVector, ::LazySet)
 ```
 ```@meta
 CurrentModule = LazySets

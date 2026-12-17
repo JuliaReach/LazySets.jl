@@ -151,7 +151,7 @@ Inherited from [`AbstractHyperrectangle`](@ref):
 * [`volume`](@ref volume(::AbstractHyperrectangle))
 * [`distance`](@ref distance(::AbstractVector, ::LazySet))
 * [`in`](@ref in(::AbstractVector, ::AbstractHyperrectangle))
-* [`is_interior_point`](@ref is_interior_point(::AbstractVector, ::AbstractHyperrectangle))
+* [`is_interior_point`](@ref is_interior_point(::AbstractVector, ::LazySet))
 * [`project`](@ref project(::AbstractHyperrectangle, ::AbstractVector{Int}))
 * [`split`](@ref split(::AbstractHyperrectangle, ::AbstractVector{Int}))
 * [`ρ`](@ref ρ(::AbstractVector, ::AbstractHyperrectangle))

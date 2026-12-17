@@ -822,9 +822,8 @@ end
 
 ### Algorithm
 
-The default implementation determines `v ∈ interior(X)` with error tolerance
-`ε` by checking whether a `Ballp` of norm `p` with center `v` and radius `ε` is
-contained in `X`.
+This implementation checks whether the ball of norm `p` with center `v` and
+radius `ε` is contained in `X`.
 """
 @validate function is_interior_point(v::AbstractVector{N}, X::LazySet{N}; p=N(Inf),
                                      ε=_rtol(N)) where {N<:Real}
