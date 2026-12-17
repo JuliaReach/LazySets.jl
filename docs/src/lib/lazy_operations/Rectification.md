@@ -68,6 +68,7 @@ Undocumented implementations:
 * [`dim`](@ref dim(::LazySet))
 
 Inherited from [`LazySet`](@ref):
+* [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))
 
 ## Rectification cache
 

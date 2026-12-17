@@ -213,6 +213,18 @@ for N in @tN([Float64, Float32, Rational{Int}])
     B = BallInf(N[0, 0, 0], N(1))
     @test volume(B) ≈ N(8)
 
+    # permute (generic implementation)
+    B = BallInf(N[1, 2, 3], N(1))
+    @test_throws DimensionMismatch permute(B, [1, 2])
+    @test_throws ArgumentError permute(B, [1, 1, 2])
+    P = permute(B, [3, 1, 2])
+    B2 = BallInf(N[3, 1, 2], N(1))
+    @test P ⊆ B2
+    if N <: AbstractFloat || isdefined(@__MODULE__, :Polyhedra)
+        # for rational numbers, `B2 ⊆ P` requires Polyhedra
+        @test isequivalent(P, B2)
+    end
+
     # projection
     b4 = BallInf(N[4, 3, 2, 1], N(2))
     @test project(b4, [2, 4]) == BallInf(N[3, 1], N(2))

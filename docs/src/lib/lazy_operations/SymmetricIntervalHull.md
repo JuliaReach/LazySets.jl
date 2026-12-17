@@ -41,6 +41,7 @@ Undocumented implementations:
 
 Inherited from [`LazySet`](@ref):
 * [`diameter`](@ref diameter(::LazySet, ::Real))
+* [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))
 
 Inherited from [`AbstractPolytope`](@ref):
 * [`isbounded`](@ref isbounded(::LazySet))

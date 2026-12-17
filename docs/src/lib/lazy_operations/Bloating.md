@@ -90,3 +90,4 @@ Inherited from [`LazySet`](@ref):
 * [`high`](@ref high(::LazySet))
 * [`low`](@ref low(::LazySet))
 * [`reflect`](@ref reflect(::LazySet))
+* [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))

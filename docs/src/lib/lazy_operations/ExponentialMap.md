@@ -57,6 +57,7 @@ Inherited from [`LazySet`](@ref):
 * [`radius`](@ref radius(::LazySet, ::Real))
 * [`diameter`](@ref diameter(::LazySet, ::Real))
 * [`reflect`](@ref reflect(::LazySet))
+* [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))
 
 Inherited from [`AbstractAffineMap`](@ref):
 * [`an_element`](@ref an_element(::AbstractAffineMap))
@@ -104,6 +105,7 @@ Inherited from [`LazySet`](@ref):
 * [`radius`](@ref radius(::LazySet, ::Real))
 * [`diameter`](@ref diameter(::LazySet, ::Real))
 * [`reflect`](@ref reflect(::LazySet))
+* [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))
 
 Inherited from [`AbstractAffineMap`](@ref):
 * [`an_element`](@ref an_element(::AbstractAffineMap))

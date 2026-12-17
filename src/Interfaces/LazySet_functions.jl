@@ -1427,6 +1427,20 @@ end
 """
 # Extended help
 
+    permute(X::LazySet, p::AbstractVector{Int})
+
+### Algorithm
+
+This implementation applies `linear_map` with the permutation matrix.
+"""
+@validate function permute(X::LazySet, p::AbstractVector{Int})
+    M = projection_matrix(p, length(p), eltype(X))
+    return linear_map(M, X)
+end
+
+"""
+# Extended help
+
     scale(α::Real, X::LazySet)
 
 ### Algorithm

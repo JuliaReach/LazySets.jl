@@ -456,6 +456,18 @@ CurrentModule = LazySets
 ```
 ```@docs
 linear_map(::AbstractMatrix, ::LazySet; kwargs...)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+permute(::LazySet, ::AbstractVector{Int})
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+permute(::LazySet, ::AbstractVector{Int})
 project(::LazySet, ::AbstractVector{Int}, ::Nothing=nothing, ::Int=dim(X))
 project(::LazySet, ::AbstractVector{Int}, ::Type{<:LazySet}, ::Int=dim(X))
 project(::LazySet, ::AbstractVector{Int}, ::Pair{<:UnionAll,<:Real}, ::Int=dim(X))
