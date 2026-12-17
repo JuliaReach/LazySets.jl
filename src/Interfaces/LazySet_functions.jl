@@ -701,7 +701,7 @@ end
 
 ### Algorithm
 
-The default implementation applies the functions `exp` and `linear_map`.
+This implementation applies the functions `exp` and `linear_map`.
 """
 @validate function exponential_map(M::AbstractMatrix, X::LazySet)
     return linear_map(exp(M), X)
