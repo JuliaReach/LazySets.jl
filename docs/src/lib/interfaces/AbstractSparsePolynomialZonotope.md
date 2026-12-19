@@ -24,16 +24,9 @@ genmat_indep(::AbstractSparsePolynomialZonotope)
 This interface defines the following functions:
 
 ```@meta
-CurrentModule = LazySets.API
-```
-```@docs; canonical=false
-extrema(::LazySet)
-```
-```@meta
 CurrentModule = LazySets
 ```
 ```@docs
-extrema(::AbstractSparsePolynomialZonotope)
 nparams(::AbstractSparsePolynomialZonotope)
 ρ(::AbstractVector, ::AbstractSparsePolynomialZonotope)
 ```
@@ -73,6 +66,7 @@ Inherited from [`LazySet`](@ref):
 * `copy(::LazySet)`
 * [`diameter`](@ref diameter(::LazySet, ::Real=Inf))
 * [`eltype`](@ref eltype(::Type{<:LazySet}))
+* [`extrema`](@ref extrema(::LazySet))
 * [`extrema`](@ref extrema(::LazySet, ::Int))
 * [`high`](@ref high(::LazySet))
 * [`high`](@ref high(::LazySet, ::Int))
