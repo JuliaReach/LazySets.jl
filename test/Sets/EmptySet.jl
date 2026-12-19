@@ -94,14 +94,14 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test (@inferred eltype(typeof(E))) == N
 
     # extrema
-    @test_throws ArgumentError extrema(E)
+    @test (@inferred extrema(E)) == (N[Inf, Inf], N[-Inf, -Inf])
     @test_throws DimensionMismatch extrema(E, 3)
-    @test_throws ArgumentError extrema(E, 1)
+    @test (@inferred extrema(E, 1)) == (N(Inf), N(-Inf))
 
     # high
-    @test_throws ArgumentError high(E)
+    @test (@inferred high(E)) == N[-Inf, -Inf]
     @test_throws DimensionMismatch high(E, 3)
-    @test_throws ArgumentError high(E, 1)
+    @test (@inferred high(E, 1)) == N(-Inf)
 
     # isbounded
     @test @inferred isbounded(E)
@@ -146,9 +146,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test !res && w isa Vector{N} && w ∉ E
 
     # low
-    @test_throws ArgumentError low(E)
+    @test (@inferred low(E)) == N[Inf, Inf]
     @test_throws DimensionMismatch low(E, 3)
-    @test_throws ArgumentError low(E, 1)
+    @test (@inferred low(E, 1)) == N(Inf)
 
     # norm
     @test_throws ArgumentError norm(E, N(1 // 2))
