@@ -97,8 +97,8 @@ for T in subtypes(AbstractHPolygon, true)
 
         A polygon in constraint representation.
         """
-        function convert(T::Type{$T}, P::VPolygon)
-            return VPolygonModule.tohrep(P, T)
+        function convert(::Type{$T}, P::VPolygon)
+            return VPolygonModule.tohrep(P)
         end
 
         """

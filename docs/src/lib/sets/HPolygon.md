@@ -14,6 +14,18 @@ HPolygon
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
+rand(::Type{<:LazySet})
+```
+```@meta
+CurrentModule = LazySets.HPolygonModule
+```
+```@docs
+rand(::Type{HPolygon})
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
 ρ(::AbstractVector, ::LazySet)
 ```
 ```@meta
@@ -131,9 +143,8 @@ Inherited from [`AbstractHPolygon`](@ref):
 * [`constraints_list`](@ref constraints_list(::AbstractHPolygon))
 * [`isbounded`](@ref isbounded(::AbstractHPolygon))
 * [`normalize`](@ref normalize(::AbstractHPolygon{N}, p::Real=N(2)) where {N})
-* [`rand`](@ref rand(::Type{HPOLYGON}) where {HPOLYGON<:AbstractHPolygon})
 * [`remove_redundant_constraints!`](@ref remove_redundant_constraints!(::AbstractHPolygon))
-* [`tohrep`](@ref tohrep(::HPOLYGON) where {HPOLYGON<:AbstractHPolygon})
+* [`tohrep`](@ref tohrep(::AbstractHPolygon))
 * [`tovrep`](@ref tovrep(::AbstractHPolygon))
 * [`vertices_list`](@ref vertices_list(::AbstractHPolygon))
 * [`addconstraint!`](@ref addconstraint!(::AbstractHPolygon, ::HalfSpace))
