@@ -1,7 +1,7 @@
-function low(::EmptySet)
-    return throw(ArgumentError("the lower bound of an empty set is undefined"))
+function low(∅::EmptySet{N}) where {N}
+    return fill(N(Inf), dim(∅))
 end
 
-@validate function low(∅::EmptySet, i::Int)
-    throw(ArgumentError("the lower bound of an empty set is undefined"))
+@validate function low(∅::EmptySet{N}, i::Int) where {N}
+    return N(Inf)
 end

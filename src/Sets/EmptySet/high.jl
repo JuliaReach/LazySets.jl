@@ -1,8 +1,7 @@
-# TODO make consistent with other empty sets (e.g., `VPolytope` without vertices returns `-Inf`)
-function high(::EmptySet)
-    return throw(ArgumentError("the upper bound of an empty set is undefined"))
+function high(∅::EmptySet{N}) where {N}
+    return fill(N(-Inf), dim(∅))
 end
 
-@validate function high(∅::EmptySet, i::Int)
-    throw(ArgumentError("the upper bound of an empty set is undefined"))
+@validate function high(∅::EmptySet{N}, i::Int) where {N}
+    return N(-Inf)
 end

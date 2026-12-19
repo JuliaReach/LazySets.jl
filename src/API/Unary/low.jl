@@ -16,6 +16,8 @@ dimension.
 ### Notes
 
 The resulting value is the lower end of the projection.
+
+If `X` is empty, the result is `Inf`.
 """
 low(::LazySet, ::Int)
 function low end

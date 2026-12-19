@@ -19,6 +19,8 @@ The result is equivalent to `(low(X, i), high(X, i))`, but sometimes it can be
 computed more efficiently.
 
 The resulting values are the lower and upper ends of the projection.
+
+If `X` is empty, the result is `(Inf, -Inf)`.
 """
 extrema(::LazySet, ::Int)
 
