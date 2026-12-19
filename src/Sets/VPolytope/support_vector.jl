@@ -15,9 +15,10 @@ end
 
 function _σ_vertices(d, vlist)
     m = length(vlist)
-    # @validate ensures `m > 0`
-
-    if m == 1
+    # `@validate` excludes an empty `VPolytope` (dimension -1) but not an empty `Polygon`
+    if m == 0
+        throw(ArgumentError("the support vector of an empty set is undefined"))
+    elseif m == 1
         @inbounds return vlist[1]
     end
 

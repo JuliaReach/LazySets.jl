@@ -165,6 +165,7 @@ CurrentModule = LazySets
 ```
 ```@docs
 in(::AbstractVector, ::IntersectionArray)
+ρ(::AbstractVector, ::IntersectionArray)
 σ(::AbstractVector, ::IntersectionArray)
 array(::IntersectionArray)
 ```

@@ -296,7 +296,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # support_function
     @test_throws DimensionMismatch ρ(N[1], E)
     for x in (N[-1, 2], N[2, 0], N[0, 0])
-        @test_throws ArgumentError ρ(x, E)
+        @test (@inferred ρ(x, E)) == N(-Inf)
     end
 
     # support_vector

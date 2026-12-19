@@ -12,6 +12,11 @@ Evaluate the support function of a rectification in a given direction.
 
 The support value of the rectification in the given direction.
 
+### Notes
+
+If the wrapped set is empty, this method may throw an error instead of
+returning `-Inf` because it may evaluate the support vector.
+
 ### Algorithm
 
 We use different procedures for different types of input sets.

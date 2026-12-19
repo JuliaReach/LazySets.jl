@@ -15,6 +15,9 @@ A support vector of `X` in direction `d`.
 ### Notes
 
 The convenience alias `support_vector` is also available.
+
+If `X` is empty, the support vector is undefined, and an `ArgumentError` is
+thrown.
 """
 σ(::AbstractVector, ::LazySet)
 function σ end

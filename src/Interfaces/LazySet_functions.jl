@@ -403,6 +403,11 @@ end
 
     ρ(d::AbstractVector, X::LazySet)
 
+### Notes
+
+If `X` is empty, this implementation throws an error instead of returning
+`-Inf`.
+
 ### Algorithm
 
 The default implementation computes a support vector via `σ`.

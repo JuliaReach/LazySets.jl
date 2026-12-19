@@ -154,7 +154,12 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # empty polyhedron with solver status `LOCALLY_INFEASIBLE`
     P = HPolyhedron(HalfSpace[HalfSpace(N[2, 2], N(-2)), HalfSpace(N[-2, -2], N(-34))])
-    @test_throws ArgumentError ρ(N[0, 1], P)
+    @test ρ(N[0, 1], P) == N(-Inf)
+
+    # support function and support vector of an empty polyhedron
+    P = HPolyhedron([HalfSpace(N[1, 0], N(0)), HalfSpace(N[-1, 0], N(-1))])
+    @test ρ(N[1, 0], P) == N(-Inf)
+    @test_throws ArgumentError σ(N[1, 0], P)
 
     @static if isdefined(@__MODULE__, :Polyhedra)
         # concrete linear map of a bounded polyhedron by a non-invertible matrix

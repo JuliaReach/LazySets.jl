@@ -15,7 +15,7 @@ using ReachabilityBase.Distribution: reseed!
 
 @reexport import ..API: an_element, area, extrema, high, isoperationtype, low,
                         rand, vertices_list, in, linear_map, permute, scale,
-                        scale!, σ, translate, translate!, minkowski_sum
+                        scale!, ρ, σ, translate, translate!, minkowski_sum
 @reexport import ..LazySets: remove_redundant_vertices, tohrep, tovrep
 import Base: convert
 @reexport using ..API
@@ -38,6 +38,7 @@ include("linear_map.jl")
 include("permute.jl")
 # include("project.jl")
 include("scale.jl")
+include("support_function.jl")
 include("support_vector.jl")
 include("translate.jl")
 # include("convex_hull.jl")

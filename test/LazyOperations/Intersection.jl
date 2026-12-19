@@ -151,6 +151,13 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # isempty
     @test !isempty(IArr)
 
+    # support function
+    d = N[1, 0]
+    @test ρ(d, IArr) == ρ(d, concretize(IArr))
+    IArr_empty = IntersectionArray([BallInf(zeros(N, 2), N(1)), BallInf(N[5, 5], N(1))])
+    @test ρ(d, IArr_empty) == N(-Inf)
+    @test_throws ArgumentError σ(d, IArr_empty)
+
     # membership
     @test ones(N, 2) ∈ IArr && N[5, 5] ∉ IArr
 
@@ -202,6 +209,11 @@ for N in [Float64]
     H2 = HalfSpace(N[1], N(0))
     IArr = IntersectionArray([H2])
     @test constraints_list(IArr) == [H2]
+
+    # empty intersection of a compact set and a half-space
+    X = Ball1(zeros(N, 2), N(1))
+    H = HalfSpace(N[1, 0], N(-2))  # x <= -2
+    @test ρ(N[1, 0], X ∩ H) == ρ(N[1, 0], H ∩ X) == N(-Inf)
 
     # HalfSpace vs. Ball1 intersection
     X = Ball1(zeros(2), N(1))

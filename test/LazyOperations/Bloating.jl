@@ -71,7 +71,7 @@ for N in @tN([Float64, Float32])
             @test ρ(d, X⁻) == dot(d, σ(d, X⁻))
         end
         @test_throws ArgumentError σ(N[1], Y)
-        @test_throws ArgumentError ρ(N[1], Y)
+        @test ρ(N[1], Y) == N(-Inf)
         d = N[1, 99 // 100]
         @test σ(d, X) == σ(d, B + Bp)
         @test ρ(d, X) == ρ(d, B + Bp)

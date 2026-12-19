@@ -13,6 +13,11 @@ a given direction.
 
 An upper bound on the support function in the given direction.
 
+### Notes
+
+In particular, if the intersection is empty but neither of the two sets is
+empty, the result is not `-Inf`.
+
 ### Algorithm
 
 The support function of an intersection of ``X`` and ``Y`` is upper-bounded by
@@ -37,7 +42,7 @@ function ρ_helper(d::AbstractVector{M},
 
     # if the intersection is empty => stop
     if isempty(cap)
-        throw(ArgumentError("the intersection is empty"))
+        return promote_type(M, N)(-Inf)
     end
 
     if !use_precise_ρ(cap) || algorithm == "simple"
@@ -177,6 +182,9 @@ This algorithm is inspired from [FrehseR12](@citet).
 ### Notes
 
 This method relies on the `constraints_list` of the polyhedron.
+
+If the intersection is empty but the intersection of the compact set with each
+individual half-space is not empty, the result is not `-Inf`.
 """
 @validate function ρ(d::AbstractVector, cap::Intersection{N,S1,S2};
                      kwargs...) where {N,S1<:LazySet,S2<:AbstractPolyhedron}

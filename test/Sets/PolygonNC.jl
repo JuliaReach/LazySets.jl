@@ -18,6 +18,10 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # an_element
     @test_throws ArgumentError an_element(P_empty)
+
+    # support function and support vector of an empty polygon
+    @test ρ(N[1, 0], P_empty) == N(-Inf)
+    @test_throws ArgumentError σ(N[1, 0], P_empty)
     x = an_element(P)
     @test x isa Vector{N} && x ∈ P
 

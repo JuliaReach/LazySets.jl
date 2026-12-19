@@ -29,13 +29,22 @@ search by default.
 """
 @validate function σ(d::AbstractVector, P::HPolygon;
                      linear_search::Bool=(length(P.constraints) < BINARY_SEARCH_THRESHOLD))
-    linear_search = true  # TODO fix binary search and then remove this line
-    n = length(P.constraints)
-    @assert n > 0 "the polygon has no constraints"
-    if n >= 2 && isempty(P)
+    if _isempty_hpolygon(P)
         throw(ArgumentError("the support vector is undefined because the polygon is empty"))
     end
+    return _σ_nonempty(d, P, linear_search)
+end
 
+function _isempty_hpolygon(P::HPolygon)
+    m = length(P.constraints)
+    @assert m > 0 "the polygon has no constraints"
+    return m >= 2 && isempty(P)
+end
+
+# support vector of a non-empty polygon
+function _σ_nonempty(d::AbstractVector, P::HPolygon, linear_search::Bool)
+    linear_search = true  # TODO fix binary search and then remove this line
+    n = length(P.constraints)
     if linear_search
         # linear search
         k = 1
