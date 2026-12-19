@@ -12,6 +12,12 @@ Evaluate the support function of a Cartesian product of a finite number of sets.
 
 The evaluation of the support function in the given direction.
 If the direction has norm zero, the result depends on the wrapped sets.
+
+### Notes
+
+If `d` is an `AbstractSparseVector` or a `SingleEntryVector`, the sets
+corresponding to zero blocks in `d` are skipped. If one of those sets is empty,
+the result is not `-Inf`, as it should be for an empty set.
 """
 @validate function ρ(d::AbstractVector, cpa::CartesianProductArray)
     N = promote_type(eltype(d), eltype(cpa))
@@ -19,7 +25,10 @@ If the direction has norm zero, the result depends on the wrapped sets.
     i0 = 1
     for Xi in cpa.array
         i1 = i0 + dim(Xi) - 1
-        sfun += ρ(d[i0:i1], Xi)
+        sfun = _add_ρ(sfun, ρ(d[i0:i1], Xi))
+        if sfun == -Inf
+            break  # empty set
+        end
         i0 = i1 + 1
     end
     return sfun
@@ -43,7 +52,10 @@ end
         i1 = i0 + dim(Xi) - 1
         if next_dim <= i1
             # there is a non-zero entry in this block
-            sfun += ρ(d[i0:i1], Xi)
+            sfun = _add_ρ(sfun, ρ(d[i0:i1], Xi))
+            if sfun == -Inf
+                break  # empty set
+            end
 
             # find next index outside the current block
             next_idx += 1

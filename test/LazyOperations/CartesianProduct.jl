@@ -298,6 +298,13 @@ for N in @tN([Float64, Float32, Rational{Int}])
         @test ρ(dd, cpa) == ρ(ds, cpa) == dot(svec, dd)
     end
 
+    # support function with an empty set (also with an unbounded set)
+    E, U = EmptySet{N}(1), Universe{N}(1)
+    @test ρ(N[1, 1], CartesianProduct(U, E)) == ρ(N[1, 1], CartesianProduct(E, U)) == N(-Inf)
+    cpa_empty = CartesianProductArray([U, E, U])
+    d_empty = N[1, 1, 1]
+    @test ρ(d_empty, cpa_empty) == ρ(sparse(d_empty), cpa_empty) == N(-Inf)
+
     # center
     @test center(cpa) == N[1, 2, 3, 4]
 

@@ -14,6 +14,18 @@ HPolygon
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
+ρ(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets.HPolygonModule
+```
+```@docs
+ρ(::AbstractVector, ::HPolygon)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
 σ(::AbstractVector, ::LazySet)
 ```
 ```@meta
@@ -78,7 +90,6 @@ Inherited from [`LazySet`](@ref):
 * [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))
 * [`sample`](@ref sample(::LazySet, ::Int=1))
 * [`scale`](@ref scale(::Real, ::LazySet))
-* [`ρ`](@ref ρ(::AbstractVector, ::LazySet))
 * [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
 * [`convex_hull`](@ref convex_hull(::LazySet, ::LazySet))
 * [`exact_sum`](@ref exact_sum(::LazySet, ::LazySet))

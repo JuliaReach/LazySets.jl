@@ -21,6 +21,8 @@ We have the following identity based on the support vector ``σ``:
 ```math
     ρ(d, X) = d ⋅ σ(d, X)
 ```
+
+If `X` is empty, the result is `-Inf`.
 """
 ρ(::AbstractVector, ::LazySet)
 function ρ end

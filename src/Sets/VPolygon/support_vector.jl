@@ -24,7 +24,9 @@ The binary search runs in ``O(log n)`` and we follow
 based on an algorithm described in [ORourke98](@citet).
 """
 @validate function σ(d::AbstractVector, P::VPolygon)
-    @assert !isempty(P.vertices) "the polygon has no vertices"
+    if isempty(P.vertices)
+        throw(ArgumentError("the support vector of an empty set is undefined"))
+    end
     return P.vertices[_σ_helper(d, P)]
 end
 

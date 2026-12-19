@@ -259,3 +259,11 @@ function _minkowski_sum_vrep_nd end
 
 _to_colVector(M::AbstractMatrix) = convert(Vector, [M[:, j] for j in axes(M, 2)])
 _to_colVector(M::Matrix) = [M[:, j] for j in axes(M, 2)]
+
+# sum of two support-function values
+# A value `-Inf` means that the corresponding set is empty, and then the sum is
+# `-Inf` (even if the other value is `Inf`, for which `+` would give `NaN`).
+function _add_ρ(a, b)
+    T = promote_type(typeof(a), typeof(b))
+    return (a == -Inf || b == -Inf) ? T(-Inf) : T(a + b)
+end

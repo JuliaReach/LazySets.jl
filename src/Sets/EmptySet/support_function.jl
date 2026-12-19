@@ -1,3 +1,4 @@
 @validate function ρ(d::AbstractVector, ∅::EmptySet)
-    throw(ArgumentError("the support function of an empty set is undefined"))
+    N = promote_type(eltype(d), eltype(∅))
+    return N(-Inf)
 end

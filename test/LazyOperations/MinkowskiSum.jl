@@ -101,6 +101,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
     ms = MinkowskiSum(Singleton(N[1]), MinkowskiSum(Singleton(N[2]), Singleton(N[3])))
     @test ρ(N[1], ms) == N(6)
     @test ρ(N[-1], ms) == N(-6)
+    # empty set (also with an unbounded set)
+    E, U = EmptySet{N}(1), Universe{N}(1)
+    @test ρ(N[1], MinkowskiSum(E, Singleton(N[1]))) == N(-Inf)
+    @test ρ(N[1], MinkowskiSum(U, E)) == ρ(N[1], MinkowskiSum(E, U)) == N(-Inf)
+    @test ρ(N[1], MinkowskiSumArray([U, E, U])) == N(-Inf)
 
     # boundedness
     @test isbounded(ms) && isboundedtype(typeof(ms))

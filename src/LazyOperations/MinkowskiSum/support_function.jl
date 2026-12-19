@@ -19,5 +19,5 @@ and ``Y`` is the sum of the support functions of ``X`` and ``Y`` in direction
 ``d``.
 """
 @validate function ρ(d::AbstractVector, ms::MinkowskiSum)
-    return ρ(d, ms.X) + ρ(d, ms.Y)
+    return _add_ρ(ρ(d, ms.X), ρ(d, ms.Y))
 end

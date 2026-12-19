@@ -101,6 +101,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     addconstraint!(Hempty, HalfSpace(N[0, -1], N(-2)))
     @test isempty(Hempty)
     @test_throws ArgumentError σ(N[1, 0], Hempty)
+    @test ρ(N[1, 0], Hempty) == N(-Inf)
 
     # boundedness
     @test isbounded(p)
@@ -286,6 +287,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
           extrema(p2, 2) == (N(2), N(2))
     # empty polygon
     p2 = VPolygon{N}()
+    @test ρ(N[1, 0], p2) == N(-Inf)
+    @test_throws ArgumentError σ(N[1, 0], p2)
     @test low(p2) == N[Inf, Inf] && low(p2, 1) == N(Inf) && low(p2, 2) == N(Inf)
     @test high(p2) == N[-Inf, -Inf] && high(p2, 1) == N(-Inf) && high(p2, 2) == N(-Inf)
     @test extrema(p2) == (N[Inf, Inf], N[-Inf, -Inf]) && extrema(p2, 1) == (N(Inf), N(-Inf)) &&

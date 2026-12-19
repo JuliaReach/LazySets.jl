@@ -12,10 +12,16 @@ Evaluate the support function of a Cartesian product.
 
 The evaluation of the support function in the given direction.
 If the direction has norm zero, the result depends on the wrapped sets.
+
+### Notes
+
+If `d` is a `SingleEntryVector`, only the set corresponding to the nonzero entry
+is evaluated. If the other set is empty, the result is not `-Inf`, as it should
+be for an empty set.
 """
 @validate function ρ(d::AbstractVector, cp::CartesianProduct)
     n1 = dim(cp.X)
-    return ρ(d[1:n1], cp.X) + ρ(d[(n1 + 1):length(d)], cp.Y)
+    return _add_ρ(ρ(d[1:n1], cp.X), ρ(d[(n1 + 1):length(d)], cp.Y))
 end
 
 # faster version for single-entry vectors

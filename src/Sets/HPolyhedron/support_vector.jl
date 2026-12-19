@@ -16,15 +16,19 @@ If `P` is unbounded in the given direction, there are two cases:
 - If `P` is an `HPolyedron`, the result contains `±Inf` entries.
 """
 @validate function σ(d::AbstractVector{M}, P::HPoly{N}; solver=default_lp_solver(M, N)) where {M,N}
-    lp, unbounded = σ_helper(d, P, solver)
-    if unbounded
+    lp = σ_helper(d, P, solver)
+    if isnothing(lp) || is_lp_unbounded(lp.status)
         if P isa HPolytope
             throw(ArgumentError("the support vector in direction $(d) is undefined because " *
                                 "the polytope is unbounded"))
         end
         return _σ_unbounded_lp(d, P, lp)
-    else
+    elseif is_lp_infeasible(lp.status; strict=true)
+        throw(ArgumentError("the support vector is undefined because the polyhedron is empty"))
+    elseif is_lp_optimal(lp.status)
         return lp.sol
+    else
+        throw(ArgumentError("got unexpected LP status $(lp.status)"))
     end
 end
 
@@ -59,23 +63,11 @@ function σ_helper(d::AbstractVector, P::HPoly, solver)
 
     (A, b) = tosimplehrep(P)
     if length(b) == 0
-        unbounded = true
-        lp = nothing
-    else
-        sense = '<'
-        l = -Inf
-        u = Inf
-        lp = linprog(c, A, sense, b, l, u, solver)
-        if is_lp_infeasible(lp.status; strict=true)
-            throw(ArgumentError("the support vector is undefined because " *
-                                "the polyhedron is empty"))
-        elseif is_lp_unbounded(lp.status)
-            unbounded = true
-        elseif is_lp_optimal(lp.status)
-            unbounded = false
-        else
-            throw(ArgumentError("got unexpected LP status $(lp.status)"))
-        end
+        # no constraints: the polyhedron is the universe
+        return nothing
     end
-    return (lp, unbounded)
+    sense = '<'
+    l = -Inf
+    u = Inf
+    return linprog(c, A, sense, b, l, u, solver)
 end
