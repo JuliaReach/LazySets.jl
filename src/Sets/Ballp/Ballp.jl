@@ -68,5 +68,5 @@ struct Ballp{N<:AbstractFloat,VN<:AbstractVector{N}} <: AbstractBallp{N}
     end
 end
 
-# see ext/LazySets/LazySetsBallpExt.jl
+# see ext/LazySets/BallpExt.jl
 _Ballp_special_cases(p, center, radius) = error()

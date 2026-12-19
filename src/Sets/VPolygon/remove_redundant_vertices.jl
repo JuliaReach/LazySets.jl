@@ -24,4 +24,4 @@ function remove_redundant_vertices(P::VPolygon;
     return remove_redundant_vertices!(copy(P); algorithm=algorithm)
 end
 
-# see ext/LazySets/LazySetsVPolygonExt.jl
+# see ext/LazySets/VPolygonExt.jl

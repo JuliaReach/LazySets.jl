@@ -1,1 +1,1 @@
-# see ext/LazySets/LazySetsEmptySetExt.jl
+# see ext/LazySets/EmptySetExt.jl

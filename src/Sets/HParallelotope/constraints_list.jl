@@ -3,5 +3,5 @@ function constraints_list(P::HParallelotope{N,VN}) where {N,VN}
     return _constraints_list_hparallelotope(D, c, N, VN)
 end
 
-# see ext/LazySets/LazySetsHParallelotopeExt.jl
+# see ext/LazySets/HParallelotopeExt.jl
 _constraints_list_hparallelotope(D, c, N, VN) = error()

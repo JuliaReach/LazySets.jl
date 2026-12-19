@@ -13,7 +13,7 @@ function an_element(hs::HalfSpace)
 end
 
 # COV_EXCL_START
-# see ext/LazySets/LazySetsHalfSpaceExt.jl
+# see ext/LazySets/HalfSpaceExt.jl
 function _an_element_halfspace(a, b;
                                nonzero_entry_a::Int=findfirst(!iszero, a),
                                direction_inside::Bool)

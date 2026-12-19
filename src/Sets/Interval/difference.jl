@@ -1,1 +1,1 @@
-# see ext/LazySets/LazySetsIntervalExt.jl
+# see ext/LazySets/IntervalExt.jl

@@ -7,6 +7,6 @@ function _difference_universe(U::Universe, X::LazySet)
 end
 
 # COV_EXCL_START
-# see ext/LazySets/LazySetsUniverseExt.jl
+# see ext/LazySets/UniverseExt.jl
 _difference_universe2(X, U) = error()
 # COV_EXCL_STOP

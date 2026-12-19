@@ -1,1 +1,1 @@
-# see ext/LazySets/LazySetsStarExt.jl
+# see ext/LazySets/StarExt.jl
