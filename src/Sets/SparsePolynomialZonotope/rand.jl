@@ -1,1 +1,1 @@
-# see ext/LazySets/LazySetsSparsePolynomialZonotopeExt.jl
+# see ext/LazySets/SparsePolynomialZonotopeExt.jl

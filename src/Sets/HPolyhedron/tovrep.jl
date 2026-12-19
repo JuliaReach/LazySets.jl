@@ -1,1 +1,1 @@
-# see ext/LazySets/LazySetsHPolyhedronExt.jl
+# see ext/LazySets/HPolyhedronExt.jl

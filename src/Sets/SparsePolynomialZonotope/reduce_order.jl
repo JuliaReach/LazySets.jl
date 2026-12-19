@@ -34,5 +34,5 @@ function reduce_order(P::SparsePolynomialZonotope, r::Real,
     return _absorb_generators_spz(P, norms, threshold, method)
 end
 
-# see ext/LazySets/LazySetsSparsePolynomialZonotopeExt.jl
+# see ext/LazySets/SparsePolynomialZonotopeExt.jl
 _absorb_generators_spz(P, norms, threshold, method) = error()

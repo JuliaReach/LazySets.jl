@@ -1,1 +1,1 @@
-# see ext/LazySets/LazySetsTetrahedronExt.jl
+# see ext/LazySets/TetrahedronExt.jl

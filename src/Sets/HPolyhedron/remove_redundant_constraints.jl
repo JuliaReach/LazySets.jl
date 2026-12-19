@@ -1,4 +1,4 @@
-# see ext/LazySets/LazySetsHPolyhedronExt.jl
+# see ext/LazySets/HPolyhedronExt.jl
 
 """
     remove_redundant_constraints!(P::HPoly{N}; [backend]=nothing) where {N}

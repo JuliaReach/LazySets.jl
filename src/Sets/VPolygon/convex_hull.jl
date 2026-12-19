@@ -1,1 +1,1 @@
-# see ext/LazySets/LazySetsVPolygonExt.jl
+# see ext/LazySets/VPolygonExt.jl

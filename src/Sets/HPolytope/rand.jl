@@ -1,1 +1,1 @@
-# see ext/LazySets/LazySetsHPolytopeExt.jl
+# see ext/LazySets/HPolytopeExt.jl

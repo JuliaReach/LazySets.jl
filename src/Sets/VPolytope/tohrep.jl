@@ -1,4 +1,4 @@
-# see ext/LazySets/LazySetsVPolytopeExt.jl
+# see ext/LazySets/VPolytopeExt.jl
 
 # see ext/Polyhedra/PolyhedraVPolytopeExt.jl
 function _tohrep(P; backend)

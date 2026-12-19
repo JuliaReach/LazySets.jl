@@ -1,1 +1,1 @@
-# see ext/LazySets/LazySetsLineSegmentExt.jl
+# see ext/LazySets/LineSegmentExt.jl
