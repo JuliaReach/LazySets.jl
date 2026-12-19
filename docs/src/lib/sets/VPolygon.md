@@ -53,7 +53,7 @@ CurrentModule = LazySets.VPolygonModule
 rand(::Type{VPolygon})
 remove_redundant_vertices(::VPolygon; ::String="monotone_chain")
 remove_redundant_vertices!(::VPolygon; ::String="monotone_chain")
-tohrep(::VPolygon, ::Type{HPOLYGON}=HPolygon) where {HPOLYGON<:AbstractHPolygon}
+tohrep(::VPolygon)
 tovrep(::VPolygon)
 ```
 ```@meta

@@ -1,18 +1,17 @@
 """
-    tohrep(P::VPolygon, ::Type{HPOLYGON}=HPolygon) where {HPOLYGON<:AbstractHPolygon}
+    tohrep(P::VPolygon)
 
 Build a constraint representation of the given polygon.
 
 ### Input
 
-- `P`        -- polygon in vertex representation
-- `HPOLYGON` -- (optional, default: `HPolygon`) type of target polygon
+- `P` -- polygon in vertex representation
 
 ### Output
 
-An `HPOLYGON` (polygon in constraint representation).
+An `HPolygon` (polygon in constraint representation).
 """
-function tohrep(P::VPolygon, ::Type{HPOLYGON}=HPolygon) where {HPOLYGON<:AbstractHPolygon}
+function tohrep(P::VPolygon)
     clist = constraints_list(P; sort_constraints=true)  # implementation sorts the constraints
-    return HPOLYGON(clist; sort_constraints=false)
+    return HPolygon(clist; sort_constraints=false)
 end

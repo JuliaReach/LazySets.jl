@@ -52,7 +52,7 @@ function tovrep(P::AbstractHPolygon)
 end
 
 """
-    tohrep(P::HPOLYGON) where {HPOLYGON<:AbstractHPolygon}
+    tohrep(P::AbstractHPolygon)
 
 Build a constraint representation of the given polygon.
 
@@ -64,7 +64,7 @@ Build a constraint representation of the given polygon.
 
 The identity, i.e., the same polygon instance.
 """
-function tohrep(P::HPOLYGON) where {HPOLYGON<:AbstractHPolygon}
+function tohrep(P::AbstractHPolygon)
     return P
 end
 
@@ -223,41 +223,6 @@ This implementation checks whether the point lies inside each constraint.
         end
     end
     return true
-end
-
-"""
-# Extended help
-
-    rand(::Type{HPOLYGON}; [N]::Type{<:Real}=Float64, [dim]::Int=2,
-         [rng]::AbstractRNG=GLOBAL_RNG, [seed]::Union{Int, Nothing}=nothing,
-         [num_constraints]::Int=-1) where {HPOLYGON<:AbstractHPolygon}
-
-### Input
-
-- `num_constraints` -- (optional, default: `-1`) number of constraints of the
-                       polygon (must be 3 or bigger; see comment below)
-
-### Algorithm
-
-We create a random polygon in vertex representation and convert it to constraint
-representation.
-See [`rand(::Type{VPolygon})`](@ref).
-For non-flat polygons the number of vertices and the number of constraints are
-identical.
-"""
-function rand(::Type{HPOLYGON};
-              N::Type{<:Real}=Float64,
-              dim::Int=2,
-              rng::AbstractRNG=GLOBAL_RNG,
-              seed::Union{Int,Nothing}=nothing,
-              num_constraints::Int=-1) where {HPOLYGON<:AbstractHPolygon}
-    @assert dim == 2 "cannot create a random $HPOLYGON of dimension $dim"
-    @assert num_constraints < 0 || num_constraints >= 3 "cannot construct a " *
-                                                        "random $HPOLYGON with only $num_constraints constraints"
-    rng = reseed!(rng, seed)
-    vpolygon = rand(VPolygon; N=N, dim=dim, rng=rng, seed=seed,
-                    num_vertices=num_constraints)
-    return convert(HPOLYGON, vpolygon)
 end
 
 """
