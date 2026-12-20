@@ -1,17 +1,7 @@
 """
+# Extended help
+
     σ(d::AbstractVector, ms::MinkowskiSum)
-
-Return a support vector of a Minkowski sum of two sets.
-
-### Input
-
-- `d`  -- direction
-- `ms` -- Minkowski sum of two sets
-
-### Output
-
-A support vector in the given direction.
-If the direction has norm zero, the result depends on the summand sets.
 
 ### Algorithm
 

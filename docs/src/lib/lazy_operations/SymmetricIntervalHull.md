@@ -30,6 +30,17 @@ CurrentModule = LazySets
 ```
 ```@docs
 center(::SymmetricIntervalHull, ::Int)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+σ(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 σ(::AbstractVector, ::SymmetricIntervalHull)
 radius_hyperrectangle(::SymmetricIntervalHull)
 radius_hyperrectangle(::SymmetricIntervalHull, ::Int)
@@ -59,7 +70,6 @@ Inherited from [`AbstractZonotope`](@ref):
 
 Inherited from [`AbstractHyperrectangle`](@ref):
 * [`ρ`](@ref ρ(::AbstractVector, ::LazySet))
-* [`σ`](@ref σ(::AbstractVector, ::AbstractHyperrectangle))
 * [`in`](@ref in(::AbstractVector, ::AbstractHyperrectangle))
 * [`norm`](@ref norm(::AbstractHyperrectangle, ::Real))
 * [`radius`](@ref radius(::AbstractHyperrectangle, ::Real))

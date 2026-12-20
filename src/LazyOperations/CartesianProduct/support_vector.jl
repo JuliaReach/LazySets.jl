@@ -1,18 +1,3 @@
-"""
-    σ(d::AbstractVector, cp::CartesianProduct)
-
-Return a support vector of a Cartesian product.
-
-### Input
-
-- `d`  -- direction
-- `cp` -- Cartesian product
-
-### Output
-
-A support vector in the given direction.
-If the direction has norm zero, the result depends on the wrapped sets.
-"""
 @validate function σ(d::AbstractVector, cp::CartesianProduct)
     n1 = dim(cp.X)
     return [σ(d[1:n1], cp.X); σ(d[(n1 + 1):length(d)], cp.Y)]

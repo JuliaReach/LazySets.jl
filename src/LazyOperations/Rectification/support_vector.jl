@@ -1,36 +1,12 @@
-"""
-    σ(d::AbstractVector, R::Rectification)
-
-Return a support vector of a rectification.
-
-### Input
-
-- `d` -- direction
-- `R` -- rectification
-
-### Output
-
-A support vector in the given direction.
-If the direction has norm zero, the result depends on the wrapped set.
-"""
 @validate function σ(d::AbstractVector, R::Rectification)
     _compute_exact_representation!(R)
     return σ(d, R.cache.set)
 end
 
 """
+# Extended help
+
     σ(d::AbstractVector, R::Rectification{N, <:AbstractHyperrectangle}) where {N}
-
-Return a support vector of the rectification of a hyperrectangular set.
-
-### Input
-
-- `d` -- direction
-- `R` -- rectification of a hyperrectangular set
-
-### Output
-
-A support vector in the given direction.
 
 ### Algorithm
 
@@ -42,18 +18,9 @@ be a hyperrectangle. Then ``σ_{R(H)}(d) = R(σ_{H}(d))``.
 end
 
 """
+# Extended help
+
     σ(d::AbstractVector, R::Rectification{N, <:CartesianProduct}) where {N}
-
-Return a support vector of the rectification of a Cartesian product of two sets.
-
-### Input
-
-- `d` -- direction
-- `R` -- rectification of a Cartesian product of two sets
-
-### Output
-
-A support vector in the given direction.
 
 ### Notes
 
@@ -77,20 +44,10 @@ concatenates vectors ``x`` and ``y``.
 end
 
 """
+# Extended help
+
     σ(d::AbstractVector,
       R::Rectification{N, <:CartesianProductArray}) where {N}
-
-Return a support vector of the rectification of a Cartesian product of a
-finite number of sets.
-
-### Input
-
-- `d` -- direction
-- `R` -- rectification of a Cartesian product of a finite number of sets
-
-### Output
-
-A support vector in the given direction.
 
 ### Notes
 

@@ -42,7 +42,6 @@ CurrentModule = LazySets
 ```
 ```@docs
 ρ(::AbstractVector, ::ResetMap)
-σ(::AbstractVector, ::ResetMap)
 matrix(::ResetMap)
 vector(::ResetMap)
 set(::ResetMap)
@@ -51,6 +50,7 @@ Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
 * [`dim`](@ref dim(::LazySet))
+* [`σ`](@ref σ(::AbstractVector, ::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))

@@ -2,7 +2,7 @@
 # Extended help
 
     σ(d::AbstractVector{M}, P::HPoly{N};
-      solver=default_lp_solver(M, N) where {M, N}
+      solver=default_lp_solver(M, N)) where {M, N}
 
 ### Input
 
@@ -13,7 +13,7 @@
 
 If `P` is unbounded in the given direction, there are two cases:
 - If `P` is an `HPolytope`, we throw an error.
-- If `P` is an `HPolyedron`, the result contains `±Inf` entries.
+- If `P` is an `HPolyhedron`, the result contains `±Inf` entries.
 """
 @validate function σ(d::AbstractVector{M}, P::HPoly{N}; solver=default_lp_solver(M, N)) where {M,N}
     lp = σ_helper(d, P, solver)

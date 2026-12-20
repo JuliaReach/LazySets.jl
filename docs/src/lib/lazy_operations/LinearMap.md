@@ -55,7 +55,6 @@ CurrentModule = LazySets
 ```
 ```@docs
 in(::AbstractVector, ::LinearMap)
-σ(::AbstractVector, ::LinearMap)
 project(S::LazySet, ::AbstractVector{Int}, ::Type{<:LinearMap}, ::Int=dim(S))
 ```
 ```@meta
@@ -69,6 +68,18 @@ CurrentModule = LazySets
 ```
 ```@docs
 ρ(::AbstractVector, ::LinearMap)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+σ(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+σ(::AbstractVector, ::LinearMap)
 ```
 Undocumented implementations:
 

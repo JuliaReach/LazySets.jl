@@ -92,8 +92,19 @@ CurrentModule = LazySets
 ```
 ```@docs
 ρ(::AbstractVector, ::MinkowskiSum)
-swap(::MinkowskiSum)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+σ(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 σ(::AbstractVector, ::MinkowskiSum)
+swap(::MinkowskiSum)
 ```
 Undocumented implementations:
 
@@ -173,12 +184,12 @@ CurrentModule = LazySets
 ```
 ```@docs
 ρ(::AbstractVector, ::MinkowskiSumArray)
-σ(::AbstractVector, ::MinkowskiSumArray)
 array(::MinkowskiSumArray)
 ```
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`σ`](@ref σ(::AbstractVector, ::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
@@ -228,6 +239,17 @@ CurrentModule = LazySets
 ```
 ```@docs
 isempty(::CachedMinkowskiSumArray)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+σ(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 σ(::AbstractVector, ::CachedMinkowskiSumArray)
 array(::CachedMinkowskiSumArray)
 forget_sets!(::CachedMinkowskiSumArray)
