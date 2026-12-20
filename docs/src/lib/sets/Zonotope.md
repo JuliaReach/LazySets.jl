@@ -46,18 +46,6 @@ remove_redundant_generators(::Zonotope)
 remove_zero_generators(::Zonotope)
 linear_map!(::Zonotope, ::AbstractMatrix, ::Zonotope)
 ```
-```@meta
-CurrentModule = LazySets.API
-```
-```@docs; canonical=false
-scale!(::Real, ::LazySet)
-```
-```@meta
-CurrentModule = LazySets.ZonotopeModule
-```
-```@docs
-scale!(::Real, ::Zonotope)
-```
 
 ```@meta
 CurrentModule = LazySets.API
@@ -88,6 +76,7 @@ CurrentModule = LazySets
 CurrentModule = LazySets.API
 ```
 * [`scale`](@ref scale(::Real, ::LazySet))
+* [`scale!`](@ref scale!(::Real, ::LazySet))
 ```@meta
 CurrentModule = LazySets
 ```
