@@ -129,6 +129,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     scale!(N(2), L3)
     @test isequivalent(L2, Line2D(L.a, 2 * L.b)) && isequivalent(L2, L3)
     @test scale(N(0), L) == ZeroSet{N}(2)
+    @test_throws ArgumentError scale!(N(0), copy(L))
 
     # translation
     @test translate(l1, N[1, 2]) == Line2D(a1, N(3))
