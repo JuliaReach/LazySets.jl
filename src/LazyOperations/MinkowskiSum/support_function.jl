@@ -1,16 +1,7 @@
 """
+# Extended help
+
     ρ(d::AbstractVector, ms::MinkowskiSum)
-
-Evaluate the support function of a Minkowski sum of two sets.
-
-### Input
-
-- `d`  -- direction
-- `ms` -- Minkowski sum of two sets
-
-### Output
-
-The evaluation of the support function in the given direction.
 
 ### Algorithm
 

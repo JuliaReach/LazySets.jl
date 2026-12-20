@@ -1,13 +1,7 @@
 """
+# Extended help
+
     ρ(d::AbstractVector, cap::Intersection)
-
-Return an upper bound on the support function of the intersection of two sets in
-a given direction.
-
-### Input
-
-- `d`   -- direction
-- `cap` -- intersection of two sets
 
 ### Output
 
@@ -86,19 +80,15 @@ function use_precise_ρ(cap::Intersection)
 end
 
 """
+# Extended help
+
     ρ(d::AbstractVector, cap::Intersection{N, S1, S2};
       algorithm::String="line_search", kwargs...
      ) where {N, S1<:LazySet,
                  S2<:Union{HalfSpace, Hyperplane, Line2D}}
 
-Evaluate the support function of the intersection of a compact set and a
-half-space/hyperplane/line in a given direction.
-
 ### Input
 
-- `d`         -- direction
-- `cap`       -- lazy intersection of a compact set and a half-space/hyperplane/
-                 line
 - `algorithm` -- (optional, default: `"line_search"`): the algorithm to
                  calculate the support function; valid options are:
 
@@ -113,11 +103,6 @@ half-space/hyperplane/line in a given direction.
                          hyperplane's normal vector `n`
     * `"simple"`      -- take the ``\\min`` of the support-function evaluation
                          of each operand
-
-### Output
-
-The scalar value of the support function of the set `cap` in the given
-direction.
 
 ### Notes
 
@@ -154,16 +139,13 @@ end
 end
 
 """
+# Extended help
+
     ρ(d::AbstractVector, cap::Intersection{N, S1, S2};
       kwargs...) where {N, S1<:LazySet, S2<:AbstractPolyhedron}
 
-Return an upper bound on the support function of the intersection between a
-compact set and a polyhedron along a given direction.
-
 ### Input
 
-- `d`      -- direction
-- `cap`    -- intersection of a compact set and a polyhedron
 - `kwargs` -- additional arguments that are passed to the support-function
               algorithm
 
@@ -225,21 +207,15 @@ function ρ_helper(d::AbstractVector, cap::Intersection{N,S1,S2};
 end
 
 """
+# Extended help
+
     ρ(d::AbstractVector, cap::Intersection{N, S1, S2}; kwargs...
      ) where {N, S1<:AbstractPolyhedron, S2<:AbstractPolyhedron}
 
-Evaluate the support function of the intersection between two polyhedral sets.
-
 ### Input
 
-- `d`      -- direction
-- `cap`    -- intersection of two polyhedral sets
 - `kwargs` -- additional arguments that are passed to the support-function
               algorithm
-
-### Output
-
-The evaluation of the support function in the given direction.
 
 ### Algorithm
 

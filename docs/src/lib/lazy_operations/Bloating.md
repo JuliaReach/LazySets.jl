@@ -79,12 +79,12 @@ CurrentModule = LazySets
 ```@docs
 ispolyhedral(::Bloating)
 σ(::AbstractVector, ::Bloating)
-ρ(::AbstractVector, ::Bloating)
 ```
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
 * [`dim`](@ref dim(::LazySet))
+* [`ρ`](@ref ρ(::AbstractVector, ::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`high`](@ref high(::LazySet))

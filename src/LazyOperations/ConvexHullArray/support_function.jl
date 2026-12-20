@@ -1,18 +1,7 @@
 """
+# Extended help
+
     ρ(d::AbstractVector, cha::ConvexHullArray)
-
-Evaluate the support function of a convex hull of a finite number of sets in a
-given direction.
-
-### Input
-
-- `d`   -- direction
-- `cha` -- convex hull of a finite number of sets
-
-### Output
-
-The evaluation of the support function of the convex hull of a finite number of
-sets in the given direction.
 
 ### Algorithm
 

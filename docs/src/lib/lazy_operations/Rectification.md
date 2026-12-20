@@ -54,12 +54,23 @@ CurrentModule = LazySets
 ```
 ```@docs
 in(::AbstractVector, ::Rectification)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+ρ(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+ρ(::AbstractVector, ::Rectification)
 set(::Rectification)
 σ(::AbstractVector, ::Rectification)
 σ(::AbstractVector, ::Rectification{N, <:AbstractHyperrectangle}) where {N}
 σ(::AbstractVector, ::Rectification{N, <:CartesianProduct}) where {N}
 σ(::AbstractVector, ::Rectification{N, <:CartesianProductArray}) where {N}
-ρ(::AbstractVector, ::Rectification)
 to_union_of_projections(::Rectification, ::Bool=false)
 ```
 Undocumented implementations:
