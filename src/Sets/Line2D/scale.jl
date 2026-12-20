@@ -1,6 +1,4 @@
-function scale(α::Real, L::Line2D)
-    return Line2D(copy(L.a), α * L.b)
-end
+# see ext/LazySets/Line2DExt.jl
 
 function scale!(α::Real, L::Line2D)
     L.a ./= α

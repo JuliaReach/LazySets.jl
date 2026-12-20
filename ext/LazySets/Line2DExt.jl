@@ -9,7 +9,8 @@ using LazySets.HyperplaneModule: _constraints_list_hyperplane,
 using LazySets.Line2DModule: Line2D
 using LazySets.SingletonModule: Singleton
 using LazySets.UniverseModule: Universe
-import LazySets.API: constraints_list, isuniversal, project, σ
+using LazySets.ZeroSetModule: ZeroSet
+import LazySets.API: constraints_list, isuniversal, project, scale, σ
 import LazySets: _linear_map_hrep_helper
 
 function constraints_list(L::Line2D)
@@ -72,6 +73,13 @@ end
     end
     @assert length(cdims) == 2 "the line should be constrained in both dimensions"
     return Universe{N}(1)
+end
+
+function scale(α::Real, L::Line2D{N}) where {N}
+    if iszero(α)
+        return ZeroSet{N}(2)
+    end
+    return Line2D(copy(L.a), α * L.b)
 end
 
 @validate function σ(d::AbstractVector, L::Line2D)
