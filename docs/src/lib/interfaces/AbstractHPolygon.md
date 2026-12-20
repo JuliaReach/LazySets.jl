@@ -57,18 +57,6 @@ isbounded(::AbstractHPolygon)
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
-rand(::Type{<:LazySet})
-```
-```@meta
-CurrentModule = LazySets
-```
-```@docs
-rand(::Type{HPOLYGON}) where {HPOLYGON<:AbstractHPolygon}
-```
-```@meta
-CurrentModule = LazySets.API
-```
-```@docs; canonical=false
 vertices_list(::LazySet)
 ```
 ```@meta
@@ -78,7 +66,7 @@ CurrentModule = LazySets
 vertices_list(::AbstractHPolygon)
 normalize(P::AbstractHPolygon{N}, p::Real=N(2)) where {N}
 remove_redundant_constraints!(::AbstractHPolygon)
-tohrep(::HPOLYGON) where {HPOLYGON<:AbstractHPolygon}
+tohrep(::AbstractHPolygon)
 tovrep(::AbstractHPolygon)
 addconstraint!(::AbstractHPolygon, ::HalfSpace)
 addconstraint!(::Vector{<:HalfSpace}, ::HalfSpace)
