@@ -139,59 +139,6 @@ function _remove_redundant_generators_polyzono(c, G, E)
     return cnew, Gnew, Enew
 end
 
-"""
-# Extended help
-
-    extrema(P::AbstractSparsePolynomialZonotope; [algorithm]::String="zonotope")
-
-### Input
-
-- `algorithm` -- (optional; default: `"zonotope"`) algorithm; possible values:
-  - `"zonotope"` -- compute an interval enclosure following
-                    [KochdumperSAB23; Proposition 1](@citet)
-  - `"lowhigh"`  -- use `low` and `high`
-
-### Output
-
-Two vectors with lower and upper bounds of `P` in each dimension. The bounds
-are not necessarily tight.
-"""
-function extrema(P::AbstractSparsePolynomialZonotope; algorithm::String="zonotope")
-    # TODO this should be turned into `overapproximate` for consistency
-    if algorithm == "zonotope"
-        return _extrema_polynomial_zonotope(P)
-    elseif algorithm == "lowhigh"
-        return _extrema_lowhigh(P)
-    else
-        throw(ArgumentError("unknown algorithm \"$algorithm\""))
-    end
-end
-
-# See [KochdumperSAB23; Proposition 1](@citet).
-function _extrema_polynomial_zonotope(P::AbstractSparsePolynomialZonotope{N}) where {N}
-    G = genmat_dep(P)
-    E = expmat(P)
-    n = dim(P)
-    g₁ = zeros(N, n)
-    g₂ = zeros(N, n)
-    g₃ = zeros(N, n)
-    for (j, Gj) in enumerate(eachcol(G))
-        if all(iseven.(@view E[:, j]))
-            g₁ .+= Gj
-            g₂ .+= abs.(Gj)
-        else
-            g₃ .+= abs.(Gj)
-        end
-    end
-    g₄ = zeros(N, n)
-    for GIj in eachcol(genmat_indep(P))
-        g₄ .+= abs.(GIj)
-    end
-    c = center(P) + N(1 / 2) .* g₁
-    r = N(1 / 2) .* g₂ + g₃ + g₄
-    return (c .- r, c .+ r)
-end
-
 @validate function linear_map(M::AbstractMatrix, P::AbstractSparsePolynomialZonotope)
     return SparsePolynomialZonotope(M * center(P),
                                     M * genmat_dep(P),

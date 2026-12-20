@@ -118,17 +118,18 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     P = SimpleSparsePolynomialZonotope(zeros(N, 2), N[2 0 1; 1 2 1], [1 0 1; 0 1 3])
 
+    # box approximation
+    H1 = overapproximate(S, Hyperrectangle; algorithm="zonotope")
+    @test H1 == overapproximate(S, Hyperrectangle)  # default algorithm
+    @test H1 == Hyperrectangle(N[3, 1], N[2, 3])
+    @test_throws ArgumentError overapproximate(S, Hyperrectangle; algorithm="???")
     @static if isdefined(@__MODULE__, :RangeEnclosures)
-        # extrema approximation
-        l1, u1 = extrema(S; algorithm="zonotope")
-        @test (l1, u1) == extrema(S)  # default algorithm
-        @test_throws ArgumentError extrema(S; algorithm="???")
-        H1 = Hyperrectangle(; low=l1, high=u1)
-        l2, u2 = extrema(S; algorithm="lowhigh")
-        H2 = Hyperrectangle(; low=l2, high=u2)
-        @test H2 ⊆ H1 == Hyperrectangle(N[3, 1], N[2, 3])
+        H2 = overapproximate(S, Hyperrectangle; algorithm="lowhigh")
+        @test H2 ⊆ H1
+    end
 
-        # support function (enclosure)
+    # support function (enclosure)
+    @static if isdefined(@__MODULE__, :RangeEnclosures)
         for (d, v) in [(N[1, 0], N(3)), (N[1, 1], N(7)), (N[1, -1], N(3))]
             v1 = ρ(d, P)  # default enclosure method
             v2 = ρ(d, P; enclosure_method=RangeEnclosures.NaturalEnclosure())

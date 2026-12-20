@@ -925,3 +925,57 @@ function _circumsphere_trivial(R, B0)
     end
     return throw(ArgumentError("this case is not implemented yet"))  # TODO add higher-dimensional cases
 end
+
+"""
+# Extended help
+
+    overapproximate(P::AbstractSparsePolynomialZonotope{N}, ::Type{<:Hyperrectangle};
+                    [algorithm]::String="zonotope")
+
+### Input
+
+- `algorithm` -- (optional; default: `"zonotope"`) algorithm; possible values:
+  - `"zonotope"` -- compute an interval enclosure following
+                    [KochdumperSAB23; Proposition 1](@citet)
+  - `"lowhigh"`  -- use `extrema` (which uses RangeEnclosures)
+
+### Notes
+
+The output is not tight in general.
+"""
+function overapproximate(P::AbstractSparsePolynomialZonotope{N}, ::Type{<:Hyperrectangle};
+                         algorithm::String="zonotope") where {N}
+    if algorithm == "zonotope"
+        return _overapproximate_box_polynomial_zonotope(P)
+    elseif algorithm == "lowhigh"
+        l, h = _extrema_lowhigh(P)
+        return Hyperrectangle(; low=l, high=h)
+    else
+        throw(ArgumentError("unknown algorithm \"$algorithm\""))
+    end
+end
+
+# See [KochdumperSAB23; Proposition 1](@citet).
+function _overapproximate_box_polynomial_zonotope(P::AbstractSparsePolynomialZonotope{N}) where {N}
+    G = genmat_dep(P)
+    E = expmat(P)
+    n = dim(P)
+    g₁ = zeros(N, n)
+    g₂ = zeros(N, n)
+    g₃ = zeros(N, n)
+    for (j, Gj) in enumerate(eachcol(G))
+        if all(iseven, @view E[:, j])
+            g₁ .+= Gj
+            g₂ .+= abs.(Gj)
+        else
+            g₃ .+= abs.(Gj)
+        end
+    end
+    g₄ = zeros(N, n)
+    for GIj in eachcol(genmat_indep(P))
+        g₄ .+= abs.(GIj)
+    end
+    c = center(P) + N(1 / 2) .* g₁
+    r = N(1 / 2) .* g₂ + g₃ + g₄
+    return Hyperrectangle(c, r)
+end

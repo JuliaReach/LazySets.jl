@@ -195,30 +195,32 @@ for N in @tN([Float64, Float32, Rational{Int}])
             v2 = ρ(d, PZ2; enclosure_method=RangeEnclosures.NaturalEnclosure())
             @test v <= v1 <= v2
         end
-
-        # extrema approximation
-        PZ = SparsePolynomialZonotope(N[-1, 2], N[1 2 0 2; 0 1 2 -1], N[1 0; 2 0],
-                                      [1 0 1 2; 0 0 0 1])
-        l1, u1 = extrema(PZ; algorithm="zonotope")
-        @test (l1, u1) == extrema(PZ)  # default algorithm
-        @test_throws ArgumentError extrema(PZ; algorithm="???")
-        H1 = Hyperrectangle(; low=l1, high=u1)
-        l2, u2 = extrema(PZ; algorithm="lowhigh")
-        H2 = Hyperrectangle(; low=l2, high=u2)
-        @test H2 ⊆ H1 == Hyperrectangle(N[0, 5 // 2], N[5, 11 // 2])
-        # another example
-        PZ = SparsePolynomialZonotope(N[-1 / 2, -1 / 2], N[1 1 1 1; 1 0 -1 1],
-                                      Matrix{N}(undef, 2, 0), [1 0 1 2; 0 1 1 0])
-        l1, u1 = extrema(PZ; algorithm="zonotope")
-        H1 = Hyperrectangle(; low=l1, high=u1)
-        l2, u2 = extrema(PZ; algorithm="lowhigh")
-        H2 = Hyperrectangle(; low=l2, high=u2)
-        @test H2 ⊆ H1 == Hyperrectangle(N[0, 0], N[7 // 2, 5 // 2])
-        Z = Zonotope(N[0, 0], N[3//2 1 1; 3//2 0 -1])
-        @test isequivalent(overapproximate(PZ, Zonotope), Z)
-        SSPZ2 = convert(SimpleSparsePolynomialZonotope, PZ)
-        @test isequivalent(overapproximate(SSPZ2, Zonotope, dom2), Z)
     end
+
+    # box approximation
+    PZ = SparsePolynomialZonotope(N[-1, 2], N[1 2 0 2; 0 1 2 -1], N[1 0; 2 0],
+                                  [1 0 1 2; 0 0 0 1])
+    H1 = overapproximate(PZ, Hyperrectangle; algorithm="zonotope")
+    @test H1 == overapproximate(PZ, Hyperrectangle)  # default algorithm
+    @test H1 == Hyperrectangle(N[0, 5 // 2], N[5, 11 // 2])
+    @test_throws ArgumentError overapproximate(PZ, Hyperrectangle; algorithm="???")
+    @static if isdefined(@__MODULE__, :RangeEnclosures)
+        H2 = overapproximate(PZ, Hyperrectangle; algorithm="lowhigh")
+        @test H2 ⊆ H1
+    end
+    # another example
+    PZ = SparsePolynomialZonotope(N[-1 / 2, -1 / 2], N[1 1 1 1; 1 0 -1 1],
+                                  Matrix{N}(undef, 2, 0), [1 0 1 2; 0 1 1 0])
+    H1 = overapproximate(PZ, Hyperrectangle)
+    @test H1 == Hyperrectangle(N[0, 0], N[7 // 2, 5 // 2])
+    @static if isdefined(@__MODULE__, :RangeEnclosures)
+        H2 = overapproximate(PZ, Hyperrectangle; algorithm="lowhigh")
+        @test H2 ⊆ H1
+    end
+    Z = Zonotope(N[0, 0], N[3//2 1 1; 3//2 0 -1])
+    @test isequivalent(overapproximate(PZ, Zonotope), Z)
+    SSPZ2 = convert(SimpleSparsePolynomialZonotope, PZ)
+    @test isequivalent(overapproximate(SSPZ2, Zonotope, dom2), Z)
 
     # linear_combination
     # example from slide 13 of Niklas talk at JuliaReach & JuliaIntervals Days 3
