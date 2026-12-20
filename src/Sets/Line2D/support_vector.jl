@@ -1,1 +1,1 @@
-# see ext/LazySets/LazySetsLine2DExt.jl
+# see ext/LazySets/Line2DExt.jl

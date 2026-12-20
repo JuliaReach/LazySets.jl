@@ -1,4 +1,4 @@
-# see ext/LazySets/LazySetsHyperplaneExt.jl
+# see ext/LazySets/HyperplaneExt.jl
 
 """
     project(x::AbstractVector, H::Hyperplane)

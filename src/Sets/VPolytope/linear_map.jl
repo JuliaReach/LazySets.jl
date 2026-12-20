@@ -17,7 +17,7 @@ a polytope in vertex representation. The output type is again a `VPolytope`.
     return _linear_map_vrep(M, P; apply_convex_hull=apply_convex_hull)
 end
 
-# see ext/LazySets/LazySetsVPolytopeExt.jl
+# see ext/LazySets/VPolytopeExt.jl
 function _linear_map_vrep(M::AbstractMatrix, P,
                           algo::LinearMapVRep=LinearMapVRep(nothing);  # ignored
                           apply_convex_hull::Bool=false)

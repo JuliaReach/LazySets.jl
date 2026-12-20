@@ -64,5 +64,5 @@ struct HParallelotope{N,VN<:AbstractVector{N},MN<:AbstractMatrix{N}} <: Abstract
     end
 end
 
-# see ext/LazySets/LazySetsHPolyhedronExt.jl
+# see ext/LazySets/HPolyhedronExt.jl
 _HPolyhedron(clist) = error()

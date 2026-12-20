@@ -2,5 +2,5 @@
     return _isdisjoint_hyperplane_hyperplane(hp1, hp2, witness)
 end
 
-# see ext/LazySets/LazySetsHyperplaneExt.jl
+# see ext/LazySets/HyperplaneExt.jl
 _isdisjoint_hyperplane_hyperplane(hp1, hp2, witness=Val(false)) = error()

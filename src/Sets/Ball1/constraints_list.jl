@@ -1,1 +1,1 @@
-# see ext/LazySets/LazySetsBall1Ext.jl
+# see ext/LazySets/Ball1Ext.jl

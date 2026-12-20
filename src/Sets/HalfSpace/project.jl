@@ -1,1 +1,1 @@
-# see ext/LazySets/LazySetsHalfSpaceExt.jl
+# see ext/LazySets/HalfSpaceExt.jl

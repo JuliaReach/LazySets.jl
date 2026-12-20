@@ -1,4 +1,4 @@
-# see ext/LazySets/LazySetsUniverseExt.jl
+# see ext/LazySets/UniverseExt.jl
 
 function scale!(α::Real, U::Universe)
     if iszero(α)
