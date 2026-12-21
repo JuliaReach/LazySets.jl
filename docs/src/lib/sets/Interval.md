@@ -222,4 +222,4 @@ Inherited from [`AbstractHyperrectangle`](@ref):
 * [`genmat`](@ref genmat(::AbstractHyperrectangle))
 * [`isflat`](@ref isflat(::AbstractHyperrectangle, ::Int))
 * [`is_interior_point`](@ref is_interior_point(::AbstractVector, ::LazySet))
-* [`cartesian_product`](@ref cartesian_product(::AbstractHyperrectangle, ::AbstractHyperrectangle))
+* [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))

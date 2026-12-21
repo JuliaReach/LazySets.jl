@@ -45,6 +45,18 @@ CurrentModule = LazySets
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
+cartesian_product(::LazySet, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+cartesian_product(::AbstractSparsePolynomialZonotope, ::AbstractSparsePolynomialZonotope)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
 linear_combination(::LazySet, ::LazySet)
 ```
 ```@meta
@@ -106,7 +118,6 @@ Inherited from [`LazySet`](@ref):
 * [`project`](@ref project(::LazySet, ::AbstractVector{Int}))
 * [`sample`](@ref sample(::LazySet, ::Int=1))
 * [`scale`](@ref scale(::Real, ::LazySet))
-* [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
 * [`convex_hull`](@ref convex_hull(::LazySet, ::LazySet))
 * [`exact_sum`](@ref exact_sum(::LazySet, ::LazySet))
 * [`isapprox`](@ref isapprox(::LazySet, ::LazySet))
