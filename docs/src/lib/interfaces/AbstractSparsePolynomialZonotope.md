@@ -96,7 +96,6 @@ Inherited from [`LazySet`](@ref):
 * [`reflect`](@ref reflect(::LazySet))
 * [`tosimplehrep`](@ref tosimplehrep(::LazySet))
 * [`translate`](@ref translate(::LazySet, ::AbstractVector))
-* [`translate!`](@ref translate!(::LazySet, ::AbstractVector))
 * [`triangulate`](@ref triangulate(::LazySet))
 * [`triangulate_faces`](@ref triangulate_faces(::LazySet))
 * [`vertices`](@ref vertices(::LazySet))
