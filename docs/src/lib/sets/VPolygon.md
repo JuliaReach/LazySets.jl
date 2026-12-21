@@ -108,7 +108,7 @@ convex_hull(::VPolygon, ::VPolygon)
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
-intersection(::LazySet, ::LazySet; ::Bool=true)
+intersection(::LazySet, ::LazySet)
 ```
 ```@meta
 CurrentModule = LazySets.VPolygonModule

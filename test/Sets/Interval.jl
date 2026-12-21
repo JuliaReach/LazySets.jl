@@ -495,6 +495,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # overlapping
     Y = intersection(X, Interval(N(1), N(3)))
     @test isidentical(Y, Interval(N(1), N(2)))
+    # nonconvex set
+    @test_throws ArgumentError intersection(X, Complement(Interval(N(1), N(2))))
 
     # isapprox
     @test @inferred X ≈ X

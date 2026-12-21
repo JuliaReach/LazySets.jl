@@ -493,6 +493,9 @@ for N in @tN([Float64, Float32])
     cpa1_box = overapproximate(cpa1)
     cpa2_box = overapproximate(cpa2)
 
+    # intersection with different block structure
+    @test_throws ArgumentError intersection(cpa1, CartesianProductArray([h1, h2]))
+
     @test !is_intersection_empty(cpa1, cpa2) &&
           !is_intersection_empty(cpa1_box, cpa2_box)
     @test is_intersection_empty(cpa1, G_empty) &&

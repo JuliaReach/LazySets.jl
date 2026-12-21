@@ -107,6 +107,17 @@ CurrentModule = LazySets.HPolyhedronModule
 ```
 ```@docs
 translate!(::HPoly, ::AbstractVector)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+convex_hull(::LazySet, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets.HPolyhedronModule
+```
+```@docs
 convex_hull(::HPoly, ::HPoly)
 ```
 
@@ -182,7 +193,7 @@ Inherited from [`AbstractPolyhedron`](@ref):
 * [`vertices_list`](@ref vertices_list(::AbstractPolyhedron))
 * [`in`](@ref in(::AbstractVector, ::AbstractPolyhedron))
 * [`project`](@ref project(::AbstractPolyhedron, ::AbstractVector{Int}))
-* [`intersection`](@ref intersection(::AbstractPolyhedron, ::AbstractPolyhedron))
+* [`intersection`](@ref intersection(::AbstractPolyhedron{N}, ::AbstractPolyhedron{N}) where {N})
 * [`isdisjoint`](@ref isdisjoint(::AbstractPolyhedron, ::AbstractPolyhedron))
 * [`issubset`](@ref issubset(::LazySet, ::AbstractPolyhedron))
 * [`minkowski_sum`](@ref minkowski_sum(::AbstractPolyhedron, ::AbstractPolyhedron))
