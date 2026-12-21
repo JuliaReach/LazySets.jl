@@ -68,20 +68,30 @@ end
     return _difference_emptyset2(X, ∅)
 end
 
-# idea: successively carve out a constraint of Q from P and collect the complement intersections
-#
-# let S := []
-# let R := P
-# for each constraint H of Q
-# - add (R \ H^C) to S  (H^C is the complement of H)
-# - let R := R \ H
-#
-# at the end, the following holds:
-# - R = P ∩ Q
-# - S = P \ Q in the form of a union of disjoint polyhedra
+"""
+# Extended help
+
+    difference(P::LazySet, Q::LazySet)
+
+### Output
+
+A `UnionSetArray` of polyhedral sets.
+
+### Notes
+
+This implementation requires that `P` and `Q` are polyhedral.
+
+### Algorithm
+
+This implementation successively carves out the constraints of `Q` from `P`.
+Let ``R = P``. For each constraint ``H`` of `Q` (unless ``R ⊆ H``), we add
+``R ∩ \\overline{H}`` to the result, where ``\\overline{H}`` is the (closed)
+complement of ``H``, and then set ``R = R ∩ H``.
+"""
 @validate function difference(P::LazySet, Q::LazySet)
-    @assert ispolyhedral(P) && ispolyhedral(Q) "this implementation assumes polyhedral sets but " *
-                                               "got $P and $Q"
+    if !ispolyhedral(P) || !ispolyhedral(Q)
+        throw(ArgumentError("this implementation requires polyhedral sets"))
+    end
 
     N = promote_type(eltype(P), eltype(Q))
     sets = Vector{LazySet{N}}()
