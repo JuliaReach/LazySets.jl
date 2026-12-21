@@ -89,6 +89,7 @@ Undocumented implementations:
 * [`convex_hull`](@ref convex_hull(::LazySet))
 * [`dim`](@ref dim(::LazySet))
 * [`in`](@ref in(::AbstractVector, ::LazySet))
+* [`translate`](@ref translate(::LazySet, ::AbstractVector))
 
 ## [``n``-ary set union (UnionSetArray)](@id def_UnionSetArray)
 
@@ -186,3 +187,4 @@ Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
 * [`in`](@ref in(::AbstractVector, ::LazySet))
+* [`translate`](@ref translate(::LazySet, ::AbstractVector))

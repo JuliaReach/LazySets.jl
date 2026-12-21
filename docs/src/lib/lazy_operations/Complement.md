@@ -51,3 +51,4 @@ Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
 * [`dim`](@ref dim(::LazySet))
+* [`translate`](@ref translate(::LazySet, ::AbstractVector))

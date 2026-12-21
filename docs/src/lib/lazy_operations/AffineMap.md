@@ -11,6 +11,7 @@ AffineMap
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`translate`](@ref translate(::LazySet, ::AbstractVector))
 
 Inherited from [`AbstractAffineMap`](@ref):
 * [`dim`](@ref dim(::LazySet))

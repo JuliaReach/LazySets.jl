@@ -66,7 +66,6 @@ Inherited from [`AbstractZonotope`](@ref):
 * [`linear_map`](@ref linear_map(::AbstractMatrix, ::AbstractZonotope))
 * [`order`](@ref order(::AbstractZonotope))
 * [`togrep`](@ref togrep(::AbstractZonotope))
-* [`translate`](@ref translate(::AbstractZonotope, ::AbstractVector))
 
 Inherited from [`AbstractHyperrectangle`](@ref):
 * [`ρ`](@ref ρ(::AbstractVector, ::LazySet))
