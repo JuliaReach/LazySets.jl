@@ -119,6 +119,7 @@ Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
 * [`dim`](@ref dim(::LazySet))
+* [`translate`](@ref translate(::LazySet, ::AbstractVector))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
@@ -216,6 +217,7 @@ array(::IntersectionArray)
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`translate`](@ref translate(::LazySet, ::AbstractVector))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))

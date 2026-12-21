@@ -1,7 +1,7 @@
 """
 # Extended help
 
-    translate(v::AbstractVector, P::HPolygon; [share]::Bool=false)
+    translate(P::HPolygon, v::AbstractVector; [share]::Bool=false)
 
 ### Input
 

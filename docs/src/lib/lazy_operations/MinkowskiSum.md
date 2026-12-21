@@ -110,6 +110,7 @@ Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
 * [`dim`](@ref dim(::LazySet))
+* [`translate`](@ref translate(::LazySet, ::AbstractVector))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
@@ -190,6 +191,7 @@ Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
 * [`σ`](@ref σ(::AbstractVector, ::LazySet))
+* [`translate`](@ref translate(::LazySet, ::AbstractVector))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))

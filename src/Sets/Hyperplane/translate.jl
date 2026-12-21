@@ -1,7 +1,12 @@
 """
 # Extended help
 
-    translate(H::Hyperplane, v::AbstractVector; share::Bool=false)
+    translate(H::Hyperplane, v::AbstractVector; [share]::Bool=false)
+
+### Input
+
+- `share` -- (optional, default: `false`) flag for sharing unmodified parts of
+             the original set representation
 
 ### Notes
 

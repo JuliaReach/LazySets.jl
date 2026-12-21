@@ -106,6 +106,7 @@ Undocumented implementations:
 * [`volume`](@ref volume(::LazySet))
 * [`in`](@ref in(::AbstractVector, ::LazySet))
 * [`σ`](@ref σ(::AbstractVector, ::LazySet))
+* [`translate`](@ref translate(::LazySet, ::AbstractVector))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
@@ -218,6 +219,7 @@ Undocumented implementations:
 * [`volume`](@ref volume(::LazySet))
 * [`in`](@ref in(::AbstractVector, ::LazySet))
 * [`σ`](@ref σ(::AbstractVector, ::LazySet))
+* [`translate`](@ref translate(::LazySet, ::AbstractVector))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))

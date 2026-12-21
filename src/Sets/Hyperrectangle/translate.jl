@@ -5,8 +5,6 @@
 
 ### Input
 
-- `H`     -- hyperrectangle
-- `v`     -- translation vector
 - `share` -- (optional, default: `false`) flag for sharing unmodified parts of
              the original set representation
 
