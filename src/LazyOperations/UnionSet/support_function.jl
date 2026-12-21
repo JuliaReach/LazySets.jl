@@ -1,16 +1,7 @@
 """
+# Extended help
+
     ρ(d::AbstractVector, cup::UnionSet)
-
-Evaluate the support function of the union of two sets in a given direction.
-
-### Input
-
-- `d`   -- direction
-- `cup` -- union of two sets
-
-### Output
-
-The evaluation of the support function in the given direction.
 
 ### Algorithm
 

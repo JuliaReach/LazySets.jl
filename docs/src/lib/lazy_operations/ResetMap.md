@@ -30,6 +30,17 @@ CurrentModule = LazySets
 ```
 ```@docs
 constraints_list(::ResetMap)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+ρ(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 ρ(::AbstractVector, ::ResetMap)
 σ(::AbstractVector, ::ResetMap)
 matrix(::ResetMap)

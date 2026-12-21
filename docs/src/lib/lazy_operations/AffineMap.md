@@ -15,7 +15,7 @@ Undocumented implementations:
 Inherited from [`AbstractAffineMap`](@ref):
 * [`dim`](@ref dim(::LazySet))
 * [`σ`](@ref σ(::AbstractVector, ::AbstractAffineMap))
-* [`ρ`](@ref ρ(::AbstractVector, ::AbstractAffineMap))
+* [`ρ`](@ref ρ(::AbstractVector, ::LazySet))
 * [`an_element`](@ref an_element(::AbstractAffineMap))
 * [`isempty`](@ref isempty(::AbstractAffineMap))
 * [`isbounded`](@ref isbounded(::AbstractAffineMap))

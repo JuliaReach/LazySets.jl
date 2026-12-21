@@ -44,6 +44,17 @@ CurrentModule = LazySets
 ```
 ```@docs
 in(::AbstractVector, ::ExponentialMap)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+ρ(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 ρ(::AbstractVector, ::ExponentialMap)
 σ(::AbstractVector, ::ExponentialMap)
 ```
@@ -92,8 +103,19 @@ CurrentModule = LazySets
 ```
 ```@docs
 isbounded(::ExponentialProjectionMap)
-σ(::AbstractVector, ::ExponentialProjectionMap)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+ρ(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 ρ(::AbstractVector, ::ExponentialProjectionMap)
+σ(::AbstractVector, ::ExponentialProjectionMap)
 ```
 Undocumented implementations:
 

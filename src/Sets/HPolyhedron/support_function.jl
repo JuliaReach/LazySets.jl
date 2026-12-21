@@ -13,7 +13,7 @@
 
 If `P` is unbounded in the given direction, there are two cases:
 - If `P` is an `HPolytope`, we throw an error.
-- If `P` is an `HPolyedron`, the result is `Inf`.
+- If `P` is an `HPolyhedron`, the result is `Inf`.
 
 If `P` is empty, the result is `-Inf`.
 """

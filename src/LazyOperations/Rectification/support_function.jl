@@ -1,16 +1,7 @@
 """
+# Extended help
+
     ρ(d::AbstractVector, R::Rectification)
-
-Evaluate the support function of a rectification in a given direction.
-
-### Input
-
-- `d` -- direction
-- `R` -- rectification
-
-### Output
-
-The support value of the rectification in the given direction.
 
 ### Notes
 

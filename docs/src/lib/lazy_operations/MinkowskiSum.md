@@ -80,8 +80,19 @@ CurrentModule = LazySets
 ```
 ```@docs
 in(::AbstractVector, ::MinkowskiSum{N,<:AbstractSingleton}) where {N}
-swap(::MinkowskiSum)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+ρ(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 ρ(::AbstractVector, ::MinkowskiSum)
+swap(::MinkowskiSum)
 σ(::AbstractVector, ::MinkowskiSum)
 ```
 Undocumented implementations:
@@ -150,6 +161,17 @@ CurrentModule = LazySets
 ```
 ```@docs
 isempty(::MinkowskiSumArray)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+ρ(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 ρ(::AbstractVector, ::MinkowskiSumArray)
 σ(::AbstractVector, ::MinkowskiSumArray)
 array(::MinkowskiSumArray)

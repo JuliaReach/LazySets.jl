@@ -28,6 +28,17 @@ CurrentModule = LazySets
 ```
 ```@docs
 nparams(::AbstractSparsePolynomialZonotope)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+ρ(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 ρ(::AbstractVector, ::AbstractSparsePolynomialZonotope)
 ```
 ```@meta

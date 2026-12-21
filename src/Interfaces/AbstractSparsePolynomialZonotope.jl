@@ -148,17 +148,15 @@ end
 end
 
 """
-    ρ(d::AbstractVector, P::AbstractSparsePolynomialZonotope; [enclosure_method]=nothing)
+# Extended help
 
-Bound the support function of ``P`` in the direction ``d``.
+    ρ(d::AbstractVector, P::AbstractSparsePolynomialZonotope; [enclosure_method]=nothing)
 
 ### Input
 
-- `d`                -- direction
-- `P`                -- sparse polynomial zonotope
 - `enclosure_method` -- (optional; default: `nothing`) method to use for
                         enclosure; an `AbstractEnclosureAlgorithm` from the
-                        [`Rangeenclosures.jl`](https://github.com/JuliaReach/RangeEnclosures.jl)
+                        [`RangeEnclosures.jl`](https://github.com/JuliaReach/RangeEnclosures.jl)
                         package
 
 ### Output

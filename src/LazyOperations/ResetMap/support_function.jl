@@ -1,16 +1,7 @@
 """
+# Extended help
+
     ρ(d::AbstractVector, rm::ResetMap)
-
-Evaluate the support function of a reset map.
-
-### Input
-
-- `d`  -- direction
-- `rm` -- reset map
-
-### Output
-
-The evaluation of the support function in the given direction.
 
 ### Notes
 

@@ -58,7 +58,7 @@ Inherited from [`AbstractZonotope`](@ref):
 * [`translate`](@ref translate(::AbstractZonotope, ::AbstractVector))
 
 Inherited from [`AbstractHyperrectangle`](@ref):
-* [`ρ`](@ref ρ(::AbstractVector, ::AbstractHyperrectangle))
+* [`ρ`](@ref ρ(::AbstractVector, ::LazySet))
 * [`σ`](@ref σ(::AbstractVector, ::AbstractHyperrectangle))
 * [`in`](@ref in(::AbstractVector, ::AbstractHyperrectangle))
 * [`norm`](@ref norm(::AbstractHyperrectangle, ::Real))
