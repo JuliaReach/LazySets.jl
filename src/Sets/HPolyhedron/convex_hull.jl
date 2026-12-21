@@ -1,14 +1,11 @@
 """
-    convex_hull(P1::HPoly, P2::HPoly;
-               [backend]=default_polyhedra_backend(P1))
+# Extended help
 
-Compute the convex hull of the set union of two polyhedra in constraint
-representation.
+    convex_hull(P1::HPoly, P2::HPoly;
+                [backend]=default_polyhedra_backend(P1))
 
 ### Input
 
-- `P1`      -- polyhedron
-- `P2`      -- polyhedron
 - `backend` -- (optional, default: `default_polyhedra_backend(P1)`) the
                backend for polyhedral computations
 

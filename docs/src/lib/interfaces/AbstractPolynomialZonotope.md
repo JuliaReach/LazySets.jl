@@ -35,6 +35,17 @@ This interface defines the following functions:
 ```@docs
 ngens(::AbstractPolynomialZonotope)
 order(::AbstractPolynomialZonotope)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+convex_hull(::LazySet, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 convex_hull(::AbstractPolynomialZonotope, ::AbstractPolynomialZonotope)
 ```
 
