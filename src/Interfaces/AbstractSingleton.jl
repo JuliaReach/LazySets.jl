@@ -73,7 +73,7 @@ end
 
 ### Algorithm
 
-The support vector is the set's vector itself, irrespective of the given
+The support vector is the set's single element, irrespective of the given
 direction.
 """
 @validate function σ(d::AbstractVector, S::AbstractSingleton)

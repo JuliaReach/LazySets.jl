@@ -78,12 +78,12 @@ CurrentModule = LazySets
 ```
 ```@docs
 linear_map(::AbstractMatrix, ::Translation)
-σ(::AbstractVector, ::Translation)
 ```
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
 * [`ρ`](@ref ρ(::AbstractVector, ::LazySet))
+* [`σ`](@ref σ(::AbstractVector, ::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))

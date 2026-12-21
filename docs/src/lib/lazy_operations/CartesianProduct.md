@@ -97,7 +97,6 @@ CurrentModule = LazySets
 ```@docs
 ρ(::AbstractVector, ::CartesianProduct)
 swap(::CartesianProduct)
-σ(::AbstractVector, ::CartesianProduct)
 ```
 Undocumented implementations:
 
@@ -106,6 +105,7 @@ Undocumented implementations:
 * [`dim`](@ref dim(::LazySet))
 * [`volume`](@ref volume(::LazySet))
 * [`in`](@ref in(::AbstractVector, ::LazySet))
+* [`σ`](@ref σ(::AbstractVector, ::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
@@ -206,7 +206,6 @@ CurrentModule = LazySets
 ```
 ```@docs
 ρ(::AbstractVector, ::CartesianProductArray)
-σ(::AbstractVector, ::CartesianProductArray)
 array(::CartesianProductArray)
 block_structure(::CartesianProductArray)
 block_to_dimension_indices(::CartesianProductArray, vars::Vector{Int})
@@ -218,6 +217,7 @@ Undocumented implementations:
 * [`constraints_list`](@ref constraints_list(::LazySet))
 * [`volume`](@ref volume(::LazySet))
 * [`in`](@ref in(::AbstractVector, ::LazySet))
+* [`σ`](@ref σ(::AbstractVector, ::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))

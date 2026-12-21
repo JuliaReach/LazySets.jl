@@ -66,17 +66,28 @@ CurrentModule = LazySets
 ```
 ```@docs
 ρ(::AbstractVector, ::Rectification)
-set(::Rectification)
-σ(::AbstractVector, ::Rectification)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+σ(::AbstractVector, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 σ(::AbstractVector, ::Rectification{N, <:AbstractHyperrectangle}) where {N}
 σ(::AbstractVector, ::Rectification{N, <:CartesianProduct}) where {N}
 σ(::AbstractVector, ::Rectification{N, <:CartesianProductArray}) where {N}
+set(::Rectification)
 to_union_of_projections(::Rectification, ::Bool=false)
 ```
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
 * [`dim`](@ref dim(::LazySet))
+* [`σ`](@ref σ(::AbstractVector, ::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))

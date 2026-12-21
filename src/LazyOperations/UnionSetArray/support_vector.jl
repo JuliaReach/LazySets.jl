@@ -1,28 +1,21 @@
 """
-    σ(d::AbstractVector, cup::UnionSetArray; [algorithm]="support_vector")
+# Extended help
 
-Return a support vector of the union of a finite number of sets in a given
-direction.
+    σ(d::AbstractVector, cup::UnionSetArray; [algorithm]="support_vector")
 
 ### Input
 
-- `d`         -- direction
-- `cup`       -- union of a finite number of sets
 - `algorithm` -- (optional, default: "support_vector"): the algorithm to compute
                  the support vector; if "support_vector", use the support
                  vector of each argument; if "support_function", use the support
                  function of each argument and evaluate the support vector of
                  only one of them
 
-### Output
-
-A support vector in the given direction.
-
 ### Algorithm
 
 The support vector of the union of a finite number of sets ``X₁, X₂, ...`` can
 be obtained as the vector that maximizes the support function, i.e., it is
-sufficient to find the ``\\argmax([ρ(d, X₂), ρ(d, X₂), ...])`` and evaluate its
+sufficient to find the ``\\argmax([ρ(d, X₁), ρ(d, X₂), ...])`` and evaluate its
 support vector.
 
 The default implementation, with option `algorithm="support_vector"`, computes

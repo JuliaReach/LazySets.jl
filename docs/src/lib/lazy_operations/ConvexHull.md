@@ -45,7 +45,6 @@ CurrentModule = LazySets
 ```@docs
 vertices_list(::ConvexHull)
 swap(::ConvexHull)
-σ(::AbstractVector, ::ConvexHull)
 ```
 Undocumented implementations:
 
@@ -53,6 +52,7 @@ Undocumented implementations:
 * [`constraints_list`](@ref constraints_list(::LazySet))
 * [`dim`](@ref dim(::LazySet))
 * [`ρ`](@ref ρ(::AbstractVector, ::LazySet))
+* [`σ`](@ref σ(::AbstractVector, ::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
@@ -127,13 +127,13 @@ CurrentModule = LazySets
 ```
 ```@docs
 ρ(::AbstractVector, ::ConvexHullArray)
-σ(::AbstractVector, ::ConvexHullArray)
 array(::ConvexHullArray)
 ```
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
 * [`constraints_list`](@ref constraints_list(::LazySet))
+* [`σ`](@ref σ(::AbstractVector, ::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`norm`](@ref norm(::LazySet, ::Real))
