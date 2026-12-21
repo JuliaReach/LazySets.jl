@@ -125,7 +125,7 @@ CurrentModule = LazySets.API
 * [`ρ`](@ref ρ(::AbstractVector, ::LazySet))
 * [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
 * [`distance`](@ref distance(::AbstractVector, ::LazySet))
-* [`distance`](@ref distance(::LazySet, ::LazySet; ::Real=2))
+* [`distance`](@ref distance(::LazySet, ::LazySet))
 * [`intersection`](@ref intersection(::LazySet, ::LazySet))
 * [`isdisjoint`](@ref isdisjoint(::LazySet, ::LazySet))
 * [`isequivalent`](@ref isequivalent(::LazySet, ::LazySet))

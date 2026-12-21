@@ -113,7 +113,7 @@ CurrentModule = LazySets.API
 * [`translate!`](@ref translate!(::LazySet, ::AbstractVector))
 * [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
 * [`convex_hull`](@ref convex_hull(::LazySet, ::LazySet))
-* [`distance`](@ref distance(::LazySet, ::LazySet; ::Real=2.0))
+* [`distance`](@ref distance(::LazySet, ::LazySet))
 * [`intersection`](@ref intersection(::LazySet, ::LazySet))
 
 ```@meta

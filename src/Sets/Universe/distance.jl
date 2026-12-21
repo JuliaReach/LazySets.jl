@@ -7,11 +7,11 @@ end
 
 # distance set <-> set
 
-@validate function distance(U1::Universe, U2::Universe; p::Real=2.0)
+@validate function distance(U1::Universe, U2::Universe; p::Real=2)
     return _distance_universe(U1, U2; p=p)
 end
 
-function _distance_universe(U::Universe, X::LazySet; p::Real=2.0)
+function _distance_universe(U::Universe, X::LazySet; p::Real=2)
     N = promote_type(eltype(U), eltype(X))
     if isempty(X)
         return N(Inf)

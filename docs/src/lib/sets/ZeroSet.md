@@ -151,7 +151,7 @@ Inherited from [`AbstractSingleton`](@ref):
 * [`σ`](@ref σ(::AbstractVector, ::AbstractSingleton))
 * [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
 * [`distance`](@ref distance(::AbstractVector, ::LazySet))
-* [`distance`](@ref distance(::AbstractSingleton, ::AbstractSingleton))
+* [`distance`](@ref distance(::LazySet, ::LazySet))
 * [`intersection`](@ref intersection(::AbstractSingleton, ::AbstractSingleton))
 * [`isdisjoint`](@ref isdisjoint(::AbstractSingleton, ::AbstractSingleton))
 * [`isequivalent`](@ref isequivalent(::AbstractSingleton, ::AbstractSingleton))
