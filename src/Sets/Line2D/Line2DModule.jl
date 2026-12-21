@@ -10,8 +10,8 @@ using ReachabilityBase.Distribution: reseed!
 using ReachabilityBase.Comparison: isapproxzero, _isapprox
 
 @reexport import ..API: an_element, dim, isbounded, isempty, isoperationtype,
-                        rand, in, project, scale, scale!, translate,
-                        intersection, isdisjoint
+                        rand, in, project, scale!, translate, intersection,
+                        isdisjoint
 @reexport import ..LazySets: constrained_dimensions
 @reexport using ..API
 
