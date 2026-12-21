@@ -58,6 +58,18 @@ CurrentModule = LazySets.HPolygonModule
 ```@docs
 translate(::HPolygon, ::AbstractVector)
 ```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+translate!(::LazySet, ::AbstractVector)
+```
+```@meta
+CurrentModule = LazySets.HPolygonModule
+```
+```@docs
+translate!(::HPolygon, ::AbstractVector)
+```
 
 ```@meta
 CurrentModule = LazySets.API

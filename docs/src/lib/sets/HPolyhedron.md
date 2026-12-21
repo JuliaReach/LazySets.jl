@@ -95,6 +95,18 @@ CurrentModule = LazySets.HPolyhedronModule
 ```
 ```@docs
 translate(::HPoly, ::AbstractVector)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+translate!(::LazySet, ::AbstractVector)
+```
+```@meta
+CurrentModule = LazySets.HPolyhedronModule
+```
+```@docs
+translate!(::HPoly, ::AbstractVector)
 convex_hull(::HPoly, ::HPoly)
 ```
 
