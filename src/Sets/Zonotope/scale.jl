@@ -9,17 +9,9 @@ function scale(α::Real, Z::Zonotope)
     end
 end
 
-"""
-# Extended help
-
-    scale!(α::Real, Z::Zonotope)
-
-### Algorithm
-
-The result is obtained by applying the numerical scale to the center and
-generators.
-"""
 function scale!(α::Real, Z::Zonotope)
+    # for `α = 0`, the generators become zero columns; unlike `scale`, they are
+    # not removed because the generator matrix is modified in-place
     Z.center .*= α
     Z.generators .*= α
     return Z
