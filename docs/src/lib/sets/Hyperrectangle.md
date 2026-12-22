@@ -156,7 +156,7 @@ Inherited from [`AbstractHyperrectangle`](@ref):
 * [`split`](@ref split(::AbstractHyperrectangle, ::AbstractVector{Int}))
 * [`ρ`](@ref ρ(::AbstractVector, ::LazySet))
 * [`σ`](@ref σ(::AbstractVector, ::AbstractHyperrectangle))
-* [`cartesian_product`](@ref cartesian_product(::AbstractHyperrectangle, ::AbstractHyperrectangle))
+* [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
 * [`difference`](@ref difference(::AbstractHyperrectangle, ::AbstractHyperrectangle))
 * [`distance`](@ref distance(::AbstractHyperrectangle, ::AbstractHyperrectangle; ::Real=2.0))
 * [`intersection`](@ref intersection(::AbstractHyperrectangle, ::AbstractHyperrectangle))

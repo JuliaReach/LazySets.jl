@@ -1,13 +1,11 @@
 """
-    cartesian_product(X::LazySet, Y::LazySet; [backend]=nothing,
-                      [algorithm]::String="vrep")
+# Extended help
 
-Compute the Cartesian product of two sets.
+    cartesian_product(X::LazySet, Y::LazySet; [backend]=nothing,
+                      [algorithm]::String="hrep")
 
 ### Input
 
-- `X`         -- set
-- `Y`         -- set
 - `backend`   -- (optional, default: `nothing`) backend for polyhedral
                  computation
 - `algorithm` -- (optional, default: "hrep") the method used to transform the

@@ -24,6 +24,17 @@ CurrentModule = LazySets.ZonotopeMDModule
 ```
 ```@docs
 rand(::Type{ZonotopeMD})
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+cartesian_product(::LazySet, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets.ZonotopeMDModule
+```
+```@docs
 cartesian_product(::ZonotopeMD, ::ZonotopeMD)
 ```
 

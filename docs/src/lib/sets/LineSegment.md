@@ -194,6 +194,6 @@ Inherited from [`AbstractZonotope`](@ref):
 * [`reduce_order`](@ref reduce_order(::AbstractZonotope, ::Real, ::AbstractReductionMethod=GIR05()))
 * [`split`](@ref split(::AbstractZonotope, ::Int))
 * [`split`](@ref split(::AbstractZonotope, ::AbstractVector{Int}, ::AbstractVector{Int}))
-* [`cartesian_product`](@ref cartesian_product(::AbstractZonotope, ::AbstractZonotope))
+* [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
 * [`minkowski_difference`](@ref minkowski_difference(::AbstractZonotope, ::AbstractZonotope))
 * [`minkowski_sum`](@ref minkowski_sum(::AbstractZonotope, ::AbstractZonotope))

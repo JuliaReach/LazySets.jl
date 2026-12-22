@@ -149,7 +149,7 @@ Inherited from [`AbstractSingleton`](@ref):
 * [`vertices_list`](@ref vertices_list(::LazySet))
 * [`volume`](@ref volume(::LazySet))
 * [`σ`](@ref σ(::AbstractVector, ::AbstractSingleton))
-* [`cartesian_product`](@ref cartesian_product(::AbstractSingleton, ::AbstractSingleton))
+* [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
 * [`distance`](@ref distance(::AbstractVector, ::LazySet))
 * [`distance`](@ref distance(::AbstractSingleton, ::AbstractSingleton))
 * [`intersection`](@ref intersection(::AbstractSingleton, ::AbstractSingleton))

@@ -161,7 +161,7 @@ Inherited from [`AbstractZonotope`](@ref):
 * [`project`](@ref project(::LazySet, ::AbstractVector{Int}))
 * [`ρ`](@ref ρ(::AbstractVector, ::AbstractZonotope))
 * [`σ`](@ref σ(::AbstractVector, ::AbstractZonotope))
-* [`cartesian_product`](@ref cartesian_product(::AbstractZonotope, ::AbstractZonotope))
+* [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
 * [`isdisjoint`](@ref isdisjoint(::AbstractZonotope, ::AbstractZonotope))
 * [`issubset`](@ref issubset(::AbstractZonotope, ::AbstractZonotope))
 * [`minkowski_difference`](@ref minkowski_difference(::AbstractZonotope, ::AbstractZonotope))
