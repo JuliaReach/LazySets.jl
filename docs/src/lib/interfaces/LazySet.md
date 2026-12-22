@@ -548,6 +548,18 @@ convex_hull(::LazySet, ::LazySet)
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
+difference(::LazySet, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+difference(::LazySet, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
 isapprox(::LazySet, ::LazySet)
 ```
 ```@meta

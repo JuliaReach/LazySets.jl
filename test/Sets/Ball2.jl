@@ -151,6 +151,9 @@ for N in @tN([Float64, Float32])
     intersection_empty, point = is_intersection_empty(b1, b4, true)
     @test !is_intersection_empty(b1, b4) && !intersection_empty && point ∈ b1 && point ∈ b4
 
+    # difference
+    @test_throws ArgumentError difference(b1, b2)
+
     B = Ball2(N[1, 2, 3], N(0.5))
 
     @static if isdefined(@__MODULE__, :Distributions)
