@@ -122,6 +122,7 @@ Inherited from [`AbstractZonotope`](@ref):
 Inherited from [`AbstractHyperrectangle`](@ref):
 * [`is_interior_point`](@ref is_interior_point(::AbstractVector, ::LazySet))
 * [`difference`](@ref difference(::AbstractHyperrectangle, ::AbstractHyperrectangle))
+* [`minkowski_difference`](@ref minkowski_difference(::LazySet, ::LazySet))
 
 Inherited from [`AbstractSingleton`](@ref):
 * [`area`](@ref area(::LazySet))
@@ -156,5 +157,4 @@ Inherited from [`AbstractSingleton`](@ref):
 * [`isdisjoint`](@ref isdisjoint(::LazySet, ::LazySet))
 * [`isequivalent`](@ref isequivalent(::LazySet, ::LazySet))
 * [`issubset`](@ref issubset(::LazySet, ::LazySet))
-* [`minkowski_difference`](@ref minkowski_difference(::AbstractSingleton, ::AbstractSingleton))
 * [`minkowski_sum`](@ref minkowski_sum(::AbstractSingleton, ::AbstractSingleton))

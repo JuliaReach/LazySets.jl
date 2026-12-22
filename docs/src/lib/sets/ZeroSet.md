@@ -125,6 +125,7 @@ Inherited from [`AbstractHyperrectangle`](@ref):
 * [`is_interior_point`](@ref is_interior_point(::AbstractVector, ::LazySet))
 * [`project`](@ref project(::LazySet, ::AbstractVector{Int}))
 * [`difference`](@ref difference(::AbstractHyperrectangle, ::AbstractHyperrectangle))
+* [`minkowski_difference`](@ref minkowski_difference(::LazySet, ::LazySet))
 
 Inherited from [`AbstractSingleton`](@ref):
 * [`area`](@ref area(::LazySet))

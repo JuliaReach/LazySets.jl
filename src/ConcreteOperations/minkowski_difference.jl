@@ -1,23 +1,15 @@
 """
+# Extended help
+
     minkowski_difference(P::LazySet, Q::LazySet)
-
-Concrete Minkowski difference (geometric difference) of a polytopic set and a
-compact set.
-
-### Input
-
-- `P` -- polytopic set
-- `Q` -- compact set that is subtracted from `P`
 
 ### Output
 
-An `HPolytope` that corresponds to the Minkowski difference of `P` minus `Q` if
-`P` is bounded, and an `HPolyhedron` if `P` is unbounded.
+An `HPolytope` if `P` is bounded, and an `HPolyhedron` otherwise.
 
 ### Notes
 
-This implementation requires that the set `P` is polyhedral and that the set `Q`
-is bounded.
+This implementation requires that `P` is polyhedral and that `Q` is bounded.
 
 ### Algorithm
 
@@ -41,11 +33,20 @@ convex hull. Hence, if `Q` is not convex by type information, we wrap it in a
 lazy `ConvexHull`.
 """
 @validate function minkowski_difference(P::LazySet, Q::LazySet)
-    @assert ispolyhedral(P) "this implementation requires that the first argument " *
-                            "is polyhedral; try overapproximating with an `HPolyhedron`"
-    @assert isbounded(Q) "this implementation requires that the second " *
-                         "argument is bounded, but it is not"
+    if !ispolyhedral(P)
+        throw(ArgumentError("this implementation requires that the first argument is " *
+                            "polyhedral; try overapproximating with an `HPolyhedron`"))
+    end
+    if !isbounded(Q)
+        throw(ArgumentError("this implementation requires that the second argument is " *
+                            "bounded, but it is not"))
+    end
 
+    return _minkowski_difference_polyhedral(P, Q)
+end
+
+# requires that `P` is polyhedral and `Q` is bounded
+function _minkowski_difference_polyhedral(P::LazySet, Q::LazySet)
     if !isconvextype(typeof(Q))
         Q = ConvexHull(Q)
     end
@@ -105,20 +106,37 @@ end
 
 ### Output
 
-An `HPolytope` for dimensions greater than two, and a `Zonotope` or `EmptySet`
-for lower dimensions.
+A `Zonotope` or an `EmptySet` for one- and two-dimensional sets, and an
+`HPolytope` otherwise. If `Z1` is not full-dimensional (and `n ≥ 2`), the output
+is an `HPolytope`.
+
+### Notes
+
+If `Z1` is not full-dimensional, this method falls back to the general
+algorithm for polyhedra, which may require the `Polyhedra` package to compute the
+constraints of `Z1`.
 
 ### Algorithm
 
 For one-dimensional sets, this method implements a simple algorithm for intervals.
-For two-dimensional sets, this method implements [Althoff15; Proposition 6](@citet).
+For two-dimensional sets, this method implements [Althoff15; Proposition 6](@citet),
+after merging parallel generators of `Z1`.
 For higher-dimensional sets, this method implements [Althoff15; Theorem 3](@citet).
+The latter two algorithms require that `Z1` is full-dimensional.
 """
 @validate function minkowski_difference(Z1::AbstractZonotope, Z2::AbstractZonotope)
     n = dim(Z1)
     if n == 1
         return _minkowski_difference_1d(Z1, Z2)
+    elseif rank(genmat(Z1)) < n
+        # the algorithms below require a full-dimensional zonotope
+        return _minkowski_difference_polyhedral(Z1, Z2)
     elseif n == 2
+        # the algorithm requires that generators are not parallel
+        G = remove_redundant_generators(genmat(Z1))
+        if size(G, 2) < ngens(Z1)
+            Z1 = Zonotope(center(Z1), G)
+        end
         return _minkowski_difference_2d(Z1, Z2)
     else
         return _minkowski_difference_nd(Z1, Z2)
@@ -130,7 +148,6 @@ function _minkowski_difference_1d(Z1::AbstractZonotope, Z2::AbstractZonotope)
     l = low(Z1, 1) - low(Z2, 1)
     h = high(Z1, 1) - high(Z2, 1)
     if h < l
-        N = promote_type(eltype(Z1), eltype(Z2))
         return EmptySet{N}(1)
     end
     c = center(Z1, 1) - center(Z2, 1)
