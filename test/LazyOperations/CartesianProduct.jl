@@ -257,6 +257,38 @@ for N in @tN([Float64, Float32, Rational{Int}])
     S2 = Singleton(N[4, 5, 6])
     @test convert(Singleton, S1 × S2) == Singleton(N[1, 2, 3, 4, 5, 6])
 
+    # isdisjoint with a universal block
+    Z = Zonotope(N[0, 0], N[1 1; 0 1])  # x₂ ∈ [-1, 1], x₁ ∈ [-2, 2], |x₁ - x₂| ≤ 1
+    S = Singleton(N[0, 2])
+    U = Universe{N}(1)
+    for (C, Y) in [(CartesianProduct(Interval(N(1), N(3)), U), Interval(N(5), N(6))),
+                   (CartesianProduct(U, Interval(N(-1 // 2), N(1 // 2))), Interval(N(3), N(4)))]
+        # intersecting
+        for (X1, X2) in [(C, Z), (Z, C)]
+            res, w = isdisjoint(X1, X2, true)
+            @test !isdisjoint(X1, X2) && !res && w isa Vector{N} && w ∈ C && w ∈ Z
+        end
+        # disjoint
+        C2 = first(C) isa Universe ? CartesianProduct(U, Y) : CartesianProduct(Y, U)
+        for (X1, X2) in [(C2, Z), (Z, C2)]
+            res, w = isdisjoint(X1, X2, true)
+            @test isdisjoint(X1, X2) && res && w == N[]
+        end
+    end
+    # singleton: intersecting and disjoint
+    C = CartesianProduct(U, Interval(N(1), N(3)))
+    res, w = isdisjoint(C, S, true)
+    @test !isdisjoint(C, S) && !res && w == N[0, 2]
+    C = CartesianProduct(Interval(N(1), N(3)), U)
+    res, w = isdisjoint(S, C, true)
+    @test isdisjoint(S, C) && res && w == N[]
+    # two universal blocks
+    C = CartesianProduct(U, U)
+    for Y in (Z, S)
+        res, w = isdisjoint(C, Y, true)
+        @test !isdisjoint(C, Y) && !res && w ∈ Y
+    end
+
     # concrete intersection
     S1 = BallInf(zeros(N, 1), N(1))
     S2 = BallInf(ones(N, 1), N(1))
@@ -495,6 +527,7 @@ for N in @tN([Float64, Float32])
 
     # intersection with different block structure
     @test_throws ArgumentError intersection(cpa1, CartesianProductArray([h1, h2]))
+    @test_throws ArgumentError isdisjoint(cpa1, CartesianProductArray([h1, h2]))
 
     @test !is_intersection_empty(cpa1, cpa2) &&
           !is_intersection_empty(cpa1_box, cpa2_box)

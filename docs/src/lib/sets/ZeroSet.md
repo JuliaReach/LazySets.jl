@@ -153,6 +153,6 @@ Inherited from [`AbstractSingleton`](@ref):
 * [`distance`](@ref distance(::AbstractVector, ::LazySet))
 * [`distance`](@ref distance(::LazySet, ::LazySet))
 * [`intersection`](@ref intersection(::LazySet, ::LazySet))
-* [`isdisjoint`](@ref isdisjoint(::AbstractSingleton, ::AbstractSingleton))
+* [`isdisjoint`](@ref isdisjoint(::LazySet, ::LazySet))
 * [`isequivalent`](@ref isequivalent(::AbstractSingleton, ::AbstractSingleton))
 * [`issubset`](@ref issubset(::AbstractSingleton, ::AbstractSingleton))

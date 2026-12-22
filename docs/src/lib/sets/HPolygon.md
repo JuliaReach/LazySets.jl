@@ -136,7 +136,7 @@ Inherited from [`AbstractPolyhedron`](@ref):
 * [`low`](@ref low(::LazySet))
 * [`low`](@ref low(::LazySet, ::Int))
 * [`project`](@ref project(::AbstractPolyhedron, ::AbstractVector{Int}))
-* [`isdisjoint`](@ref isdisjoint(::AbstractPolyhedron, ::AbstractPolyhedron))
+* [`isdisjoint`](@ref isdisjoint(::LazySet, ::LazySet))
 
 Inherited from [`AbstractPolytope`](@ref):
 * [`constrained_dimensions`](@ref constrained_dimensions(::AbstractPolytope))

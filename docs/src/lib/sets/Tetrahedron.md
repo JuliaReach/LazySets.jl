@@ -120,7 +120,7 @@ Inherited from [`AbstractPolyhedron`](@ref):
 * [`vertices_list`](@ref vertices_list(::AbstractPolyhedron))
 * [`project`](@ref project(::AbstractPolyhedron, ::AbstractVector{Int}))
 * [`intersection`](@ref intersection(::AbstractPolyhedron{N}, ::AbstractPolyhedron{N}) where {N})
-* [`isdisjoint`](@ref isdisjoint(::AbstractPolyhedron, ::AbstractPolyhedron))
+* [`isdisjoint`](@ref isdisjoint(::LazySet, ::LazySet))
 
 Inherited from [`AbstractPolytope`](@ref):
 * [`constrained_dimensions`](@ref constrained_dimensions(::AbstractPolytope))

@@ -198,6 +198,7 @@ Inherited from [`ConvexSet`](@ref):
 
 Inherited from [`AbstractPolyhedron`](@ref):
 * [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{<:LazySet}))
+* [`isdisjoint`](@ref isdisjoint(::LazySet, ::LazySet))
 
 Inherited from [`AbstractPolytope`](@ref):
 * [`constrained_dimensions`](@ref constrained_dimensions(::AbstractPolytope))
@@ -205,7 +206,6 @@ Inherited from [`AbstractPolytope`](@ref):
 * [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
 * [`isempty`](@ref isempty(::AbstractPolytope))
 * [`isuniversal`](@ref isuniversal(::AbstractPolytope, ::Val{W}=Val(false)) where {W})
-* [`isdisjoint`](@ref isdisjoint(::AbstractPolytope, ::AbstractPolytope))
 * [`issubset`](@ref issubset(::AbstractPolytope, ::AbstractPolyhedron))
 
 Inherited from [`AbstractPolygon`](@ref):
