@@ -185,7 +185,7 @@ Inherited from [`LazySet`](@ref):
 
 Inherited from [`ConvexSet`](@ref):
 * [`isconvextype`](@ref isconvextype(::Type{<:LazySet}))
-* [`linear_combination`](@ref linear_combination(::ConvexSet, ::ConvexSet))
+* [`linear_combination`](@ref linear_combination(::LazySet, ::LazySet))
 
 Some common functions implemented by several subtypes:
 
