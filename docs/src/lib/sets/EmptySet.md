@@ -102,6 +102,7 @@ CurrentModule = LazySets.API
 * [`intersection`](@ref intersection(::LazySet, ::LazySet))
 * [`isapprox`](@ref isapprox(::LazySet, ::LazySet))
 * [`isdisjoint`](@ref isdisjoint(::LazySet, ::LazySet))
+* [`isequivalent`](@ref isequivalent(::LazySet, ::LazySet))
 * [`⊂`](@ref ⊂(::LazySet, ::LazySet))
 * [`issubset`](@ref issubset(::LazySet, ::LazySet))
 * [`linear_combination`](@ref linear_combination(::LazySet, ::LazySet))
@@ -126,7 +127,6 @@ Inherited from [`LazySet`](@ref):
 * [`affine_map`](@ref affine_map(::AbstractMatrix, ::LazySet, ::AbstractVector))
 * [`exact_sum`](@ref exact_sum(::LazySet, ::LazySet))
 * [`==`](@ref ==(::LazySet, ::LazySet))
-* [`isequivalent`](@ref isequivalent(::LazySet, ::LazySet))
 
 Inherited from [`LazySet`](@ref) but does not apply:
 * [`polyhedron`](@ref polyhedron(::LazySet))
