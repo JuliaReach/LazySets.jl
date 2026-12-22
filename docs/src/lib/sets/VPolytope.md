@@ -115,7 +115,24 @@ CurrentModule = LazySets.VPolytopeModule
 ```
 ```@docs
 cartesian_product(::VPolytope, ::VPolytope)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+convex_hull(::LazySet, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets.VPolytopeModule
+```
+```@docs
 convex_hull(::VPolytope, ::VPolytope)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+intersection(::LazySet, ::LazySet)
 ```
 ```@meta
 CurrentModule = LazySets

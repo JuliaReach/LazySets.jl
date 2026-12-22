@@ -63,14 +63,9 @@ _to_Line2D(H::HalfSpace) = Line2D(H.a, H.b)
 end
 
 """
+# Extended help
+
     intersection(H1::AbstractHyperrectangle, H2::AbstractHyperrectangle)
-
-Compute the intersection of two hyperrectangular sets.
-
-### Input
-
-- `H1` -- hyperrectangular set
-- `H2` -- hyperrectangular set
 
 ### Output
 
@@ -100,14 +95,9 @@ Otherwise the resulting hyperrectangle uses these borders in each dimension.
 end
 
 """
+# Extended help
+
     intersection(X::Interval, hs::HalfSpace)
-
-Compute the intersection of an interval and a half-space.
-
-### Input
-
-- `X`  -- interval
-- `hs` -- half-space
 
 ### Output
 
@@ -191,27 +181,28 @@ end
 end
 
 """
+# Extended help
+
     intersection(X::Interval, Y::LazySet)
-
-Compute the intersection of an interval and a convex set.
-
-### Input
-
-- `X` -- interval
-- `Y` -- convex set
 
 ### Output
 
 If the sets do not intersect, the result is the empty set.
 Otherwise the result is the interval that describes the intersection, which may
 be of type `Singleton` if the intersection is very small.
+
+### Notes
+
+This implementation requires that `Y` is convex.
 """
 @validate_commutative function intersection(X::Interval, Y::LazySet)
     return _intersection_interval(X, Y)
 end
 
 function _intersection_interval(X::Interval, Y::LazySet)
-    @assert isconvex(Y) "this implementation requires a convex set"
+    if !isconvex(Y)
+        throw(ArgumentError("this implementation requires a convex set"))
+    end
 
     N = promote_type(eltype(X), eltype(Y))
     lower = max(_min(X), low(Y, 1))
@@ -266,14 +257,12 @@ end
 end
 
 """
-    intersection(P1::AbstractHPolygon, P2::AbstractHPolygon; [prune]::Bool=true)
+# Extended help
 
-Compute the intersection of two polygons in constraint representation.
+    intersection(P1::AbstractHPolygon, P2::AbstractHPolygon; [prune]::Bool=true)
 
 ### Input
 
-- `P1`    -- polygon in constraint representation
-- `P2`    -- polygon in constraint representation
 - `prune` -- (optional, default: `true`) flag for removing redundant constraints
 
 ### Output
@@ -385,21 +374,32 @@ Redundancy of constraints is checked with
     return P
 end
 
-# use H-rep algorithm for mixed polygons
+"""
+# Extended help
+
+    intersection(P::AbstractPolygon, Q::AbstractPolygon; [prune]::Bool=true)
+
+### Input
+
+- `prune` -- (optional, default: `true`) flag for removing redundant constraints
+
+### Algorithm
+
+This implementation converts both polygons to constraint representation and
+intersects them.
+"""
 @validate function intersection(P::AbstractPolygon, Q::AbstractPolygon; prune::Bool=true)
     return intersection(tohrep(P), tohrep(Q); prune=prune)
 end
 
 """
+# Extended help
+
     intersection(P1::AbstractPolyhedron{N}, P2::AbstractPolyhedron{N};
                  [backend]=default_lp_solver(N), [prune]::Bool=true) where {N}
 
-Compute the intersection of two polyhedra.
-
 ### Input
 
-- `P1`      -- polyhedron
-- `P2`      -- polyhedron
 - `backend` -- (optional, default: `default_lp_solver(N)`) the LP solver used
                for the removal of redundant constraints; see the *Notes* section
                below for details
@@ -510,15 +510,13 @@ function _intersection_poly(P1::AbstractPolyhedron{N},
 end
 
 """
+# Extended help
+
     intersection(P1::Union{VPolygon, VPolytope}, P2::Union{VPolygon, VPolytope};
                  [backend]=nothing, [prunefunc]=nothing)
 
-Compute the intersection of two polytopes in vertex representation.
-
 ### Input
 
-- `P1`        -- polytope in vertex representation
-- `P2`        -- polytope in vertex representation
 - `backend`   -- (optional, default: `nothing`) the backend for polyhedral
                  computations
 - `prunefunc` -- (optional, default: `nothing`) function to prune the vertices
@@ -652,43 +650,35 @@ end
 end
 
 """
-        intersection(X::CartesianProductArray, Y::CartesianProductArray)
+# Extended help
 
-Compute the intersection between Cartesian products of a finite number of sets
-with identical decomposition.
-
-### Input
-
- - `X` -- Cartesian product of a finite number of sets
- - `Y` -- Cartesian product of a finite number of sets
+    intersection(X::CartesianProductArray, Y::CartesianProductArray)
 
 ### Output
 
-The decomposed set that represents the concrete intersection of `X` and `Y`.
+A `CartesianProductArray`.
+
+### Notes
+
+This implementation requires that `X` and `Y` have identical block structure.
 
 ### Algorithm
 
 This algorithm intersects the corresponding blocks of the sets.
 """
 @validate function intersection(X::CartesianProductArray, Y::CartesianProductArray)
-    @assert same_block_structure(array(X), array(Y)) "the block structure " *
-                                                     "has to be identical"
+    if !same_block_structure(array(X), array(Y))
+        throw(ArgumentError("the block structure has to be identical"))
+    end
 
     return CartesianProductArray([intersection(array(X)[i], array(Y)[i])
                                   for i in eachindex(array(X))])
 end
 
 """
-    intersection(cpa::Union{CartesianProduct,CartesianProductArray},
-                 P::AbstractPolyhedron)
+# Extended help
 
-Compute the intersection of a Cartesian product of a finite number of polyhedral
-sets with a polyhedron.
-
-### Input
-
-- `cpa` -- Cartesian product of a finite number of polyhedral sets
-- `P`   -- polyhedron
+    intersection(cpa::CartesianProductArray, P::AbstractPolyhedron)
 
 ### Output
 
@@ -795,15 +785,13 @@ function _intersection_polyhedron_constrained(X::LazySet, P::AbstractPolyhedron,
 end
 
 """
+# Extended help
+
     intersection(Z::AbstractZonotope{N}, H::HalfSpace{N};
                  [backend]=default_lp_solver(N), [prune]::Bool=true) where {N}
 
-Compute the intersection between a zonotopic set and a half-space.
-
 ### Input
 
-- `Z`       -- zonotopic set
-- `H`       -- half-space
 - `backend` -- (optional, default: `default_lp_solver(N)`) the LP solver used
                for the removal of redundant constraints
 - `prune`   -- (optional, default: `true`) flag for removing redundant

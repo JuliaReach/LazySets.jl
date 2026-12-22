@@ -119,7 +119,12 @@ end
 """
 # Extended help
 
-    intersection(P1::VPolygon, P2::VPolygon; apply_convex_hull::Bool=true)
+    intersection(P1::VPolygon, P2::VPolygon; [apply_convex_hull]::Bool=true)
+
+### Input
+
+- `apply_convex_hull` -- (optional, default: `true`) flag for removing redundant
+                         vertices of the result
 
 ### Output
 

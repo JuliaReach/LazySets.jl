@@ -15,7 +15,22 @@ A polygon is a two-dimensional polytope.
 AbstractPolygon
 ```
 
-This interface defines the following functions (undocumented):
+This interface defines the following functions:
+
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+intersection(::LazySet, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+intersection(::AbstractPolygon, ::AbstractPolygon)
+```
+
+Undocumented implementations:
 
 ```@meta
 CurrentModule = LazySets.API
@@ -23,7 +38,6 @@ CurrentModule = LazySets.API
 
 * [`dim`](@ref dim(::LazySet))
 * [`volume`](@ref volume(::LazySet))
-* [`intersection`](@ref intersection(::LazySet, ::LazySet))
 
 ```@meta
 CurrentModule = LazySets

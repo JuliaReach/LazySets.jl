@@ -102,6 +102,17 @@ CurrentModule = LazySets
 ```
 ```@docs
 project(::AbstractPolyhedron, ::AbstractVector{Int})
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+intersection(::LazySet, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 intersection(::AbstractPolyhedron{N}, ::AbstractPolyhedron{N}) where {N}
 minkowski_sum(::AbstractPolyhedron, ::AbstractPolyhedron)
 LazySets._isbounded_stiemke
