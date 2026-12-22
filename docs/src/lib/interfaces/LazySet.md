@@ -531,6 +531,17 @@ CurrentModule = LazySets
 ```
 ```@docs
 cartesian_product(::LazySet, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+convex_hull(::LazySet, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
 convex_hull(::LazySet, ::LazySet)
 ```
 ```@meta

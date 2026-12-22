@@ -95,6 +95,20 @@ end
 end
 
 # TODO outsource to helper function in LazySets
+"""
+# Extended help
+
+    convex_hull(P::VPolygon, Q::VPolygon; [algorithm]::String="monotone_chain")
+
+### Input
+
+- `algorithm` -- (optional, default: `"monotone_chain"`) the convex-hull algorithm; see
+                 [`convex_hull(::Vector{<:AbstractVector})`](@ref) for the options
+
+### Output
+
+A `VPolygon`.
+"""
 @validate function convex_hull(P::VPolygon, Q::VPolygon;
                                algorithm::String="monotone_chain")
     vunion = [P.vertices; Q.vertices]

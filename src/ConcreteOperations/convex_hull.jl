@@ -7,15 +7,13 @@ function default_convex_hull_algorithm(points)
 end
 
 """
+# Extended help
+
     convex_hull(X::LazySet, Y::LazySet; [algorithm]=nothing,
                 [backend]=nothing, [solver]=nothing)
 
-Compute the convex hull of two polytopic sets.
-
 ### Input
 
-- `X`         -- polytopic set
-- `Y`         -- polytopic set
 - `algorithm` -- (optional, default: `nothing`) the convex-hull algorithm
 - `backend`   -- (optional, default: `nothing`) backend for polyhedral
                  computations (used for higher-dimensional sets)
@@ -29,6 +27,10 @@ If the convex hull consists of a single point, the result is a `Singleton`.
 If the input sets are one-dimensional, the result is an `Interval`.
 If the input sets are two-dimensional, the result is a `VPolygon`.
 Otherwise the result is a `VPolytope`.
+
+### Notes
+
+This implementation requires that `X` and `Y` are polytopic.
 
 ### Algorithm
 
@@ -527,7 +529,7 @@ end
 
 ### Output
 
-The tightest convex polynomial zonotope containing `P1` and `P2`.
+The tightest convex polynomial zonotope containing `PZ1` and `PZ2`.
 """
 @validate function convex_hull(PZ1::AbstractPolynomialZonotope,
                                PZ2::AbstractPolynomialZonotope)

@@ -96,6 +96,18 @@ CurrentModule = LazySets.VPolygonModule
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
+convex_hull(::LazySet, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets.VPolygonModule
+```
+```@docs
+convex_hull(::VPolygon, ::VPolygon)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
 intersection(::LazySet, ::LazySet; ::Bool=true)
 ```
 ```@meta
@@ -139,7 +151,6 @@ Undocumented implementations:
 * [`ρ`](@ref ρ(::AbstractVector, ::LazySet))
 * [`translate`](@ref translate(::LazySet, ::AbstractVector))
 * [`translate!`](@ref translate!(::LazySet, ::AbstractVector))
-* [`convex_hull`](@ref convex_hull(::LazySet, ::LazySet))
 
 ```@meta
 CurrentModule = LazySets
