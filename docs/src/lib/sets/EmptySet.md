@@ -54,7 +54,6 @@ Undocumented implementations:
 
 * [`an_element`](@ref an_element(::LazySet))
 * [`area`](@ref area(::LazySet))
-* [`convex_hull`](@ref convex_hull(::LazySet))
 * `copy(::EmptySet)`
 * [`diameter`](@ref diameter(::LazySet, ::Real=Inf))
 * [`dim`](@ref dim(::LazySet))
@@ -109,6 +108,7 @@ CurrentModule = LazySets
 
 Inherited from [`LazySet`](@ref):
 * [`concretize`](@ref concretize(::LazySet))
+* [`convex_hull`](@ref convex_hull(::LazySet))
 * [`eltype`](@ref eltype(::Type{<:LazySet}))
 * [`extrema`](@ref extrema(::LazySet))
 * [`extrema`](@ref extrema(::LazySet, ::Int))

@@ -1,7 +1,3 @@
-function convex_hull(∅::EmptySet)
-    return ∅
-end
-
 @validate function convex_hull(∅₁::EmptySet, ∅₂::EmptySet)
     return _convex_hull_emptyset(∅₁, ∅₂)
 end

@@ -74,6 +74,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # convex_hull (unary)
     E2 = @inferred convex_hull(E)
     @test isidentical(E2, E)
+    E2 = @inferred convex_hull(E; algorithm="monotone_chain")  # keywords are ignored
+    @test isidentical(E2, E)
 
     # copy
     E2 = @inferred copy(E)
