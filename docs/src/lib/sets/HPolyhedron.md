@@ -127,7 +127,6 @@ Undocumented implementations:
 `ishyperplanar(::HPolyhedron)`
 * [`isoperationtype`](@ref isoperationtype(::Type{<:LazySet}))
 * [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))
-* [`minkowski_sum`](@ref minkowski_sum(::LazySet, ::LazySet))
 
 ```@meta
 CurrentModule = LazySets

@@ -20,6 +20,20 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @static if isdefined(@__MODULE__, :Polyhedra) && isdefined(@__MODULE__, :CDDLib)
         minkowski_sum(X, Y)
         minkowski_sum(X, Y; algorithm=Polyhedra.FourierMotzkin())
+
+        # polytopes in 3D
+        B = BallInf(zeros(N, 3), N(1))
+        R = minkowski_sum(convert(VPolytope, B), convert(HPolytope, B))
+        @test R isa HPolytope && isequivalent(R, BallInf(zeros(N, 3), N(2)))
+
+        if N == Float64
+            # polyhedra with explicit backend
+            P = HPolyhedron([HalfSpace(N[1, 0], N(1))])
+            Q = convert(HPolytope, BallInf(N[0, 0], N(1)))
+            R = minkowski_sum(P, Q; backend=CDDLib.Library())
+            H = HalfSpace(N[1, 0], N(2))
+            @test R isa HPolyhedron{N} && R ⊆ H && H ⊆ R
+        end
     end
 
     for B in (Ball1, BallInf)

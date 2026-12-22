@@ -74,6 +74,18 @@ CurrentModule = LazySets
 ```@docs
 issubset(::AbstractPolytope, ::LazySet, ::Val=Val(false))
 ```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+minkowski_sum(::LazySet, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+minkowski_sum(::AbstractPolytope, ::AbstractPolytope)
+```
 
 ```@meta
 CurrentModule = LazySets.API
@@ -83,7 +95,6 @@ Undocumented implementations:
 
 * [`isbounded`](@ref isbounded(::LazySet))
 * [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
-* [`minkowski_sum`](@ref minkowski_sum(::LazySet, ::LazySet))
 
 ```@meta
 CurrentModule = LazySets
