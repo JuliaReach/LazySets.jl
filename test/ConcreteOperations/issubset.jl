@@ -29,6 +29,15 @@ for N in @tN([Float64, Float32, Rational{Int}])
         res, w = ⊆(X, Y, true)
         @test !(X ⊆ Y) && !res && w ∈ X && w ∉ Y
     end
+    # witness between the first set and a distant second set
+    for Y in [Interval(N(-1), N(1 // 2)) ∪ Interval(N(5), N(6)),
+              UnionSetArray([Interval(N(-1), N(1 // 2)), Interval(N(5), N(6))])]
+        res, w = ⊆(X, Y, true)
+        @test !(X ⊆ Y) && !res && w ∈ X && w ∉ Y
+    end
+    # union with a nonconvex set
+    Y = Interval(N(0), N(1)) ∪ UnionSetArray([Interval(N(0), N(1)), Interval(N(2), N(3))])
+    @test_throws ArgumentError X ⊆ Y
 
     # interval with union of unbounded sets
     X = Interval(N(1), N(3))
@@ -40,6 +49,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
     X = Interval(N(1), N(2))
     for H in (HalfSpace(N[1], N(2)), HalfSpace(N[-1], N(-1)))
         U = UnionSetArray([H])
+        res, w = ⊆(X, U, true)
+        @test X ⊆ U && res && w == N[]
+    end
+    for Y in (Universe{N}(1), Line(N[0], N[1]))
+        U = UnionSetArray([Interval(N(5), N(6)), Y])
         res, w = ⊆(X, U, true)
         @test X ⊆ U && res && w == N[]
     end
@@ -77,6 +91,19 @@ for N in @tN([Float64, Float32, Rational{Int}])
     else
         @test w isa Vector{Float64}
     end
+    # keyword arguments
+    U = UnionSetArray([BallInf(N[0, 0], N(1)), BallInf(N[3, 0], N(1))])
+    P = VPolytope([N[0, 0], N[1, 0], N[0, 1]])
+    L = LineSegment(N[0, 0], N[1, 1])
+    for X in (P, L)
+        @test ⊆(X, U; filter_redundant_sets=false)
+    end
+    @test ⊆(P, U; algorithm="vertices")
+
+    # polytope or line segment in nonconvex set
+    Pnc = Polygon([N[0, 0], N[2, 0], N[2, 2], N[1, 1 // 2], N[0, 2]])
+    @test_throws ArgumentError P ⊆ Pnc
+    @test_throws ArgumentError L ⊆ Pnc
 
     # nonconvex set in polyhedron
     Pnc = Polygon([N[0, 0], N[0, 2], N[2, 2], N[2, 0], N[1, 1]])
@@ -123,4 +150,9 @@ for N in [Float64]
                   1.0000000000000002 -0.7000000000000002])
     L = LineSegment([-9.7, 9.7], [-6.3, 6.3])
     @test Z ⊆ L
+
+    # ball in singleton with approximately equal centers
+    B = Ballp(N(3), N[0, 1e-15], N(1))
+    res, w = ⊆(B, Singleton(N[0, 0]), true)
+    @test !(B ⊆ Singleton(N[0, 0])) && !res && w ∈ B && !isapprox(w, N[0, 0])
 end

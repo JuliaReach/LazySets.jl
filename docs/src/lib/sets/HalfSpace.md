@@ -225,6 +225,7 @@ Inherited from [`LazySet`](@ref):
 * [`==`](@ref ==(::LazySet, ::LazySet))
 * [`isequivalent`](@ref isequivalent(::LazySet, ::LazySet))
 * [`⊂`](@ref ⊂(::LazySet, ::LazySet))
+* [`issubset`](@ref issubset(::LazySet, ::AbstractPolyhedron))
 * [`minkowski_difference`](@ref minkowski_difference(::LazySet, ::LazySet))
 
 Inherited from [`ConvexSet`](@ref):
@@ -241,5 +242,4 @@ Inherited from [`AbstractPolyhedron`](@ref):
 * [`low`](@ref low(::LazySet, ::Int))
 * [`vertices_list`](@ref vertices_list(::AbstractPolyhedron))
 * [`intersection`](@ref intersection(::AbstractPolyhedron{N}, ::AbstractPolyhedron{N}) where {N})
-* [`issubset`](@ref issubset(::LazySet, ::AbstractPolyhedron))
 * [`minkowski_sum`](@ref minkowski_sum(::AbstractPolyhedron, ::AbstractPolyhedron))

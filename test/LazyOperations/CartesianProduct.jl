@@ -289,6 +289,24 @@ for N in @tN([Float64, Float32, Rational{Int}])
         @test !isdisjoint(C, Y) && !res && w ∈ Y
     end
 
+    # issubset with a universal block
+    Z = Zonotope(N[0, 0], N[1 1; 0 1])  # x₂ ∈ [-1, 1], x₁ ∈ [-2, 2], |x₁ - x₂| ≤ 1
+    L = LineSegment(N[0, 0], N[2, 1])
+    for (X, C) in [(Z, CartesianProduct(Interval(N(-1), N(3)), U)),
+                   (Z, CartesianProduct(U, Interval(N(-2), N(1 // 2)))),
+                   (S, CartesianProduct(Interval(N(1), N(3)), U)),
+                   (L, CartesianProduct(U, Interval(N(0), N(1 // 2))))]
+        res, w = ⊆(X, C, true)
+        @test !(X ⊆ C) && !res && w isa Vector{N} && w ∈ X && w ∉ C
+    end
+    for (X, C) in [(Z, CartesianProduct(Interval(N(-2), N(2)), U)),
+                   (S, CartesianProduct(U, Interval(N(1), N(3)))),
+                   (L, CartesianProduct(Interval(N(0), N(2)), U)),
+                   (Z, CartesianProduct(U, U))]
+        res, w = ⊆(X, C, true)
+        @test X ⊆ C && res && w == N[]
+    end
+
     # concrete intersection
     S1 = BallInf(zeros(N, 1), N(1))
     S2 = BallInf(ones(N, 1), N(1))

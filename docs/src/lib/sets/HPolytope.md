@@ -239,4 +239,4 @@ Inherited from [`AbstractPolytope`](@ref):
 * [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
 * [`isuniversal`](@ref isuniversal(::AbstractPolytope, ::Val{W}=Val(false)) where {W})
 * [`volume`](@ref volume(::AbstractPolytope))
-* [`issubset`](@ref issubset(::AbstractPolytope, ::AbstractPolyhedron))
+* [`issubset`](@ref issubset(::AbstractPolytope, ::LazySet, ::Val=Val(false)))

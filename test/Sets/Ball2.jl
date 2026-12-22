@@ -129,6 +129,12 @@ for N in @tN([Float64, Float32])
     subset, point = ⊆(b1, b3, true)
     @test b1 ⊈ b3 && !subset && point ∈ b1 && point ∉ b3
     @test b3 ⊆ b1 && ⊆(b3, b1, true)[1]
+    b4 = Ball2(N[5, 2], N(1))  # far away
+    subset, point = ⊆(b4, b1, true)
+    @test b4 ⊈ b1 && !subset && point ∈ b4 && point ∉ b1
+    b5 = Ball2(N[1, 2], N(3))  # same center
+    subset, point = ⊆(b5, b1, true)
+    @test b5 ⊈ b1 && !subset && point ∈ b5 && point ∉ b1
     # inclusion of a Ball2 in a polyhedron
     b = Ball2(zeros(N, 4), N(1))
     p = BallInf(zeros(N, 2), N(1)) × BallInf(zeros(N, 2), N(1))
