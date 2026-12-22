@@ -248,7 +248,7 @@ CurrentModule = LazySets.API
 * [`project`](@ref project(::LazySet, ::AbstractVector{Int}))
 * [`ρ`](@ref ρ(::AbstractVector, ::LazySet))
 * [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
-* [`distance`](@ref distance(::LazySet, ::LazySet; ::Real=2.0))
+* [`distance`](@ref distance(::LazySet, ::LazySet))
 
 ```@meta
 CurrentModule = LazySets

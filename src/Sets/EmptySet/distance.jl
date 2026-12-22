@@ -7,11 +7,11 @@ end
 
 # distance set <-> set
 
-@validate function distance(∅₁::EmptySet, ∅₂::EmptySet; p::Real=2.0)
+@validate function distance(∅₁::EmptySet, ∅₂::EmptySet; p::Real=2)
     return _distance_emptyset(∅₁, ∅₂; p=p)
 end
 
-function _distance_emptyset(∅::EmptySet, X::LazySet; p::Real=2.0)
+function _distance_emptyset(∅::EmptySet, X::LazySet; p::Real=2)
     N = promote_type(eltype(∅), eltype(X))
     return N(Inf)
 end

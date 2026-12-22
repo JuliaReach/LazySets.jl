@@ -185,7 +185,7 @@ Inherited from [`AbstractHyperrectangle`](@ref):
 * [`is_interior_point`](@ref is_interior_point(::AbstractVector, ::LazySet))
 * [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
 * [`difference`](@ref difference(::AbstractHyperrectangle, ::AbstractHyperrectangle))
-* [`distance`](@ref distance(::AbstractHyperrectangle, ::AbstractHyperrectangle))
+* [`distance`](@ref distance(::LazySet, ::LazySet))
 * [`intersection`](@ref intersection(::AbstractHyperrectangle, ::AbstractHyperrectangle))
 * [`isdisjoint`](@ref isdisjoint(::AbstractHyperrectangle, ::AbstractHyperrectangle))
 * [`issubset`](@ref issubset(::AbstractHyperrectangle, ::AbstractHyperrectangle))
