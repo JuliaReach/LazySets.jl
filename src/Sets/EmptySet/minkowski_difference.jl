@@ -1,11 +1,9 @@
 @validate function minkowski_difference(∅₁::EmptySet, ∅₂::EmptySet)
-    return _minkowski_difference_emptyset(∅₁, ∅₂)
+    return _minkowski_difference_emptyset2(∅₁, ∅₂)
 end
 
-function _minkowski_difference_emptyset(∅::EmptySet, X::LazySet)
-    return ∅
-end
-
-function _minkowski_difference_emptyset2(X::LazySet, ∅::EmptySet)
-    return X
-end
+# COV_EXCL_START
+# see ext/LazySets/EmptySetExt.jl
+_minkowski_difference_emptyset(∅, X) = error()
+_minkowski_difference_emptyset2(X, ∅) = error()
+# COV_EXCL_STOP

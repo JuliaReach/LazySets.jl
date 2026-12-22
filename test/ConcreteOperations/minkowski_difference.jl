@@ -60,6 +60,39 @@ for N in @tN([Float64, Float32, Rational{Int}])
     if N == Float64
         @test isequivalent(D, Zonotope(N[1, 1, 0], N[1/2 0 0; 0 1 0; 0 0 1]))
     end
+
+    # zonotope in 2D with parallel generators
+    Zm = Zonotope(N[0, 0], N[1 2 0; 0 0 1])
+    Zs = Zonotope(N[0, 0], N[1//2 0; 0 1//2])
+    D = minkowski_difference(Zm, Zs)
+    @test D isa Zonotope{N} && isequivalent(D, Hyperrectangle(N[0, 0], N[5//2, 1//2]))
+    # flat zonotopes in 2D
+    Zm = Zonotope(N[1, 2], zeros(N, 2, 0))  # no generator
+    D = minkowski_difference(Zm, Zonotope(N[1, 1], zeros(N, 2, 0)))
+    @test isequivalent(D, Singleton(N[0, 1]))
+    D = minkowski_difference(Zm, Zs)
+    @test isempty(D)
+    Zm = Zonotope(N[0, 0], N[2 0; 0 0])
+    D = minkowski_difference(Zm, Zonotope(N[0, 0], hcat(N[1, 0])))
+    @test isequivalent(D, LineSegment(N[-1, 0], N[1, 0]))
+    # flat zonotope in 3D
+    @static if isdefined(@__MODULE__, :Polyhedra)
+        # TODO `Float32` fails: `constraints_list(::VPolytope{Float32})` returns `Float64` constraints
+        if N != Float32
+            Zm = Zonotope(N[0, 0, 0], N[1 0; 0 1; 0 0])
+            Zs = Zonotope(N[0, 0, 0], N[1//2 0; 0 1//2; 0 0])
+            D = minkowski_difference(Zm, Zs)
+            @test isbounded(D) && isequivalent(D, Hyperrectangle(N[0, 0, 0], N[1//2, 1//2, 0]))
+            D = minkowski_difference(Zm, Zonotope(N[0, 0, 0], N[1//2 0 0; 0 1//2 0; 0 0 1//2]))
+            @test isempty(D)
+        end
+    end
+
+    # unsupported inputs
+    U = Ball1(N[0, 0], N(1)) ∪ Ball1(N[3, 0], N(1))
+    @test_throws ArgumentError minkowski_difference(U, BallInf(N[0, 0], N(1)))
+    @test_throws ArgumentError minkowski_difference(BallInf(N[0, 0], N(2)),
+                                                    HalfSpace(N[1, 0], N(0)))
 end
 
 for N in [Float64]
