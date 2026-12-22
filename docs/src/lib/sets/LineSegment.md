@@ -121,6 +121,7 @@ Undocumented implementations:
 * [`scale!`](@ref scale!(::Real, ::LazySet))
 * [`ρ`](@ref ρ(::AbstractVector, ::LazySet))
 * [`translate!`](@ref translate!(::LazySet, ::AbstractVector))
+* [`issubset`](@ref issubset(::LazySet, ::LazySet))
 
 ```@meta
 CurrentModule = LazySets

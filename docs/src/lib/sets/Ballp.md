@@ -91,6 +91,7 @@ Inherited from [`LazySet`](@ref):
 * [`isapprox`](@ref isapprox(::LazySet, ::LazySet))
 * [`==`](@ref ==(::LazySet, ::LazySet))
 * [`isequivalent`](@ref isequivalent(::LazySet, ::LazySet))
+* [`issubset`](@ref issubset(::LazySet, ::LazySet))
 
 Inherited from [`ConvexSet`](@ref):
 * [`isconvextype`](@ref isconvextype(::Type{<:LazySet}))

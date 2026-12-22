@@ -8,7 +8,9 @@
 ``B1 ⊆ B2`` iff ``‖ c_1 - c_2 ‖_2 + r_1 ≤ r_2``
 """
 @validate function issubset(B1::Ball2, B2::Ball2, witness::Val{W}=Val(false)) where {W}
-    result = norm(B1.center - B2.center, 2) + B1.radius <= B2.radius
+    Δc = B1.center .- B2.center
+    nΔc = norm(Δc, 2)
+    result = nΔc + B1.radius <= B2.radius
     if result
         return _witness_result_empty(witness, true, B1, B2)
     elseif !W
@@ -16,6 +18,12 @@
     end
 
     # compute a witness v
-    v = B1.center .+ B1.radius * (B1.center .- B2.center)
+    if isapproxzero(nΔc)
+        # same center: move along the first axis
+        v = copy(B1.center)
+        v[1] += B1.radius
+    else
+        v = B1.center .+ (B1.radius / nΔc) .* Δc
+    end
     return (false, v)
 end

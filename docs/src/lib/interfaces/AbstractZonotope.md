@@ -167,6 +167,7 @@ Undocumented implementations:
 * [`norm`](@ref norm(::LazySet, ::Real=Inf))
 * [`project`](@ref project(::LazySet, ::AbstractVector{Int}))
 * [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
+* [`issubset`](@ref issubset(::LazySet, ::LazySet))
 
 ```@meta
 CurrentModule = LazySets
@@ -220,7 +221,6 @@ Inherited from [`AbstractPolytope`](@ref):
 * [`isbounded`](@ref isbounded(::LazySet))
 * [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
 * [`volume`](@ref volume(::AbstractPolytope))
-* [`issubset`](@ref issubset(::AbstractPolytope, ::LazySet, ::Val=Val(false)))
 
 Inherited from [`AbstractCentrallySymmetricPolytope`](@ref):
 * [`an_element`](@ref an_element(::AbstractCentrallySymmetricPolytope))

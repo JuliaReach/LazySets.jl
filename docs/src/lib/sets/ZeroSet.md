@@ -155,4 +155,4 @@ Inherited from [`AbstractSingleton`](@ref):
 * [`intersection`](@ref intersection(::LazySet, ::LazySet))
 * [`isdisjoint`](@ref isdisjoint(::LazySet, ::LazySet))
 * [`isequivalent`](@ref isequivalent(::LazySet, ::LazySet))
-* [`issubset`](@ref issubset(::AbstractSingleton, ::AbstractSingleton))
+* [`issubset`](@ref issubset(::LazySet, ::LazySet))

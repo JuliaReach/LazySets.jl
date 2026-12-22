@@ -105,16 +105,10 @@ CurrentModule = LazySets
 
 ```@docs
 issubset(::LazySet, ::AbstractHyperrectangle, ::Val=Val(false))
-issubset(::AbstractPolytope, ::AbstractHyperrectangle, ::Val=Val(false))
-issubset(::AbstractZonotope, ::AbstractHyperrectangle)
 issubset(::LazySet, ::AbstractPolyhedron, ::Val=Val(false))
-issubset(::AbstractSingleton, ::AbstractHyperrectangle, ::Val=Val(false))
 issubset(::LineSegment, ::LazySet, ::Val=Val(false))
-issubset(::LineSegment, ::AbstractHyperrectangle, ::Val=Val(false))
 issubset(::Interval, ::UnionSet, ::Val=Val(false))
 issubset(::LazySet, ::EmptySet, ::Val=Val(false))
-issubset(::UnionSet, ::LazySet, ::Val=Val(false))
-issubset(::UnionSetArray, ::LazySet, ::Val=Val(false))
 issubset(::Universe, ::LazySet, ::Val=Val(false))
 issubset(::LazySet, ::Complement, ::Val=Val(false))
 issubset(::CartesianProduct, ::CartesianProduct, ::Val{W}=Val(false)) where {W}

@@ -206,7 +206,7 @@ Inherited from [`AbstractPolytope`](@ref):
 * [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
 * [`isempty`](@ref isempty(::AbstractPolytope))
 * [`isuniversal`](@ref isuniversal(::AbstractPolytope, ::Val{W}=Val(false)) where {W})
-* [`issubset`](@ref issubset(::AbstractPolytope, ::AbstractPolyhedron))
+* [`issubset`](@ref issubset(::AbstractPolytope, ::LazySet, ::Val=Val(false)))
 
 Inherited from [`AbstractPolygon`](@ref):
 * [`dim`](@ref dim(::LazySet))

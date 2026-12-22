@@ -139,6 +139,6 @@ Inherited from [`AbstractZonotope`](@ref):
 * [`ρ`](@ref ρ(::AbstractVector, ::AbstractZonotope))
 * [`σ`](@ref σ(::AbstractVector, ::AbstractZonotope))
 * [`isdisjoint`](@ref isdisjoint(::AbstractZonotope, ::AbstractZonotope))
-* [`issubset`](@ref issubset(::AbstractZonotope, ::AbstractZonotope))
+* [`issubset`](@ref issubset(::LazySet, ::LazySet))
 * [`minkowski_difference`](@ref minkowski_difference(::AbstractZonotope, ::AbstractZonotope))
 * [`minkowski_sum`](@ref minkowski_sum(::AbstractZonotope, ::AbstractZonotope))
