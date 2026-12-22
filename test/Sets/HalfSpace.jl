@@ -560,6 +560,16 @@ for N in @tN([Float64, Float32, Rational{Int}])
         res, w = isdisjoint(H2a, H2b, true)
         @test !res && w isa Vector{N} && w ∈ H2a && w ∈ H2b
     end
+    # overlapping with linearly independent normal vectors
+    H4 = HalfSpace(N[1, 0], N(0))
+    H5 = HalfSpace(N[0, 1], N(5))
+    # overlapping with normal vectors in the same direction (one contains the other)
+    H6 = HalfSpace(N[2, 4], N(2))
+    for (H2a, H2b) in ((H4, H5), (H5, H4), (H, H6), (H6, H))
+        @test !isdisjoint(H2a, H2b)
+        res, w = isdisjoint(H2a, H2b, true)
+        @test !res && w isa Vector{N} && w ∈ H2a && w ∈ H2b
+    end
 
     # isequal
     @test @inferred H == H

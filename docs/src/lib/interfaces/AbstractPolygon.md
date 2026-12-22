@@ -100,7 +100,7 @@ Inherited from [`AbstractPolyhedron`](@ref):
 * [`low`](@ref low(::LazySet, ::Int))
 * [`in`](@ref in(::AbstractVector, ::AbstractPolyhedron))
 * [`project`](@ref project(::AbstractPolyhedron, ::AbstractVector{Int}))
-* [`isdisjoint`](@ref isdisjoint(::AbstractPolyhedron, ::AbstractPolyhedron))
+* [`isdisjoint`](@ref isdisjoint(::LazySet, ::LazySet))
 
 Inherited from [`AbstractPolytope`](@ref):
 * [`isbounded`](@ref isbounded(::LazySet))

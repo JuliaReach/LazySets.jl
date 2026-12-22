@@ -237,6 +237,9 @@ for N in [Float64]
     H2 = Hyperplane(N[1, 1], N(1))
     res, w = isdisjoint(H, H2, true)
     @test !isdisjoint(H, H2) && !res && w isa Vector{N} && w ∈ H && w ∈ H2
+    # nonconvex set (L-shaped polygon)
+    P = Polygon([N[0, 0], N[2, 0], N[2, 1], N[1, 1], N[1, 2], N[0, 2]])
+    @test_throws ArgumentError isdisjoint(P, H)
 
     # tests that require Symbolics
     @static if isdefined(@__MODULE__, :Symbolics)

@@ -167,34 +167,34 @@ Two half-spaces do not intersect if and only if their normal vectors point in
 the opposite direction and there is a gap between the two defining hyperplanes.
 
 The latter can be checked as follows:
-Let ``H1 : a_1⋅x = b_1`` and ``H2 : a_2⋅x = b_2``.
-Then we already know that ``a_2 = -k⋅a_1`` for some positive scaling factor
+Let ``H1 : a_1⋅x ≤ b_1`` and ``H2 : a_2⋅x ≤ b_2``.
+Then we already know that ``a_1 = -k⋅a_2`` for some positive scaling factor
 ``k``.
 Let ``x_1`` be a point on the defining hyperplane of ``H1``.
 We construct a line segment from ``x_1`` to the point ``x_2`` on the defining
-hyperplane of ``hs_2`` by shooting a ray from ``x_1`` with direction ``a_1``.
+hyperplane of ``H2`` by shooting a ray from ``x_1`` with direction ``a_1``.
 Thus we look for a factor ``s`` such that ``(x_1 + s⋅a_1)⋅a_2 = b_2``.
-This gives us ``s = (b_2 - x_1⋅a_2) / (-k a_1⋅a_1)``.
+This gives us ``s = (b_2 - x_1⋅a_2) / (-k a_2⋅a_2)``.
 The gap exists if and only if ``s`` is positive.
 
-If the normal vectors do not point in opposite directions, then the defining
-hyperplanes intersect and we can produce a witness as follows.
-All points ``x`` in this intersection satisfy ``a_1⋅x = b_1`` and
-``a_2⋅x = b_2``. Thus we have ``(a_1 + a_2)⋅x = b_1+b_2``.
-We now find a dimension where ``a_1 + a_2`` is non-zero, say, ``i``.
-Then the result is a vector with one non-zero entry in dimension ``i``, defined
-as ``[0, …, 0, (b_1 + b_2)/(a_1[i] + a_2[i]), 0, …, 0]``.
-Such a dimension ``i`` always exists.
+If the normal vectors do not point in opposite directions, the half-spaces
+intersect, and we produce a witness as follows.
+If the normal vectors point in the same direction, one half-space contains the
+other, and an element of the smaller half-space is a witness.
+Otherwise the normal vectors are linearly independent, and the defining
+hyperplanes intersect.
+We compute the point ``v = λ_1 a_1 + λ_2 a_2`` in this intersection (the one
+with minimal norm) by solving the ``2 × 2`` linear system
+``a_i⋅v = b_i`` for ``i = 1, 2``.
 """
 @validate function isdisjoint(H1::HalfSpace, H2::HalfSpace, witness::Val{W}=Val(false)) where {W}
     a1 = H1.a
     a2 = H2.a
-    N = promote_type(eltype(H1), eltype(H2))
     issamedir, k = samedir(a1, -a2)
     if issamedir
         x1 = an_element(Hyperplane(a1, H1.b))
         b2 = H2.b
-        s = (b2 - dot(x1, a2)) / (-k * dot(a1, a1))
+        s = (b2 - dot(x1, a2)) / (-k * dot(a2, a2))
         empty_intersection = s > 0
         # if `!empty_intersection`, x1 is a witness because both defining
         # hyperplanes are contained in each half-space
@@ -203,13 +203,23 @@ Such a dimension ``i`` always exists.
         return false
     end
     # compute witness
-    v = zeros(N, length(a1))
-    for i in eachindex(a1)
-        a_sum_i = a1[i] + a2[i]
-        if !iszero(a_sum_i)
-            v[i] = (H1.b + H2.b) / a_sum_i
-            break
+    if samedir(a1, a2)[1]
+        # one half-space contains the other: an element of the smaller
+        # half-space is a witness
+        v = an_element(H1)
+        if v ∉ H2
+            v = an_element(H2)
         end
+        return (false, v)
     end
+    # the defining hyperplanes intersect: compute the point v = λ₁ a₁ + λ₂ a₂
+    # with a₁⋅v = b₁ and a₂⋅v = b₂
+    g11 = dot(a1, a1)
+    g12 = dot(a1, a2)
+    g22 = dot(a2, a2)
+    det = g11 * g22 - g12^2
+    λ1 = (H1.b * g22 - H2.b * g12) / det
+    λ2 = (H2.b * g11 - H1.b * g12) / det
+    v = λ1 * a1 + λ2 * a2
     return (false, v)
 end

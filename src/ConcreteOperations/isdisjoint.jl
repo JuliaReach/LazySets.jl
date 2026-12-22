@@ -5,8 +5,10 @@
 
 ### Algorithm
 
-This is a fallback implementation that computes the concrete intersection,
-`intersection`, of the given sets.
+This is a fallback implementation. It first tries to find a separating hyperplane
+along the direction between an element of `X` and an element of `Y`, which is a
+sufficient check for disjointness. If that fails, it computes the concrete
+`intersection` of the given sets and checks it for emptiness.
 
 A witness is constructed using the `an_element` implementation of the result.
 """
@@ -216,7 +218,9 @@ end
 
 function _isdisjoint_hyperplane(hp::Union{Hyperplane,Line2D}, X::LazySet,
                                 witness::Val{W}=Val(false)) where {W}
-    @assert isconvex(X) "this implementation requires a convex set"
+    if !isconvex(X)
+        throw(ArgumentError("this implementation requires a convex set"))
+    end
 
     normal_hp = hp.a
     sv_left = σ(-normal_hp, X)
@@ -314,8 +318,8 @@ end
 - `solver`    -- (optional, default: `nothing`) the backend used to solve the
                  linear program
 - `algorithm` -- (optional, default: `"exact"`) algorithm keyword, one of:
-                 * `"exact" (exact, uses a feasibility LP)
-                 * `"sufficient" (sufficient, uses half-space checks)
+                 * `"exact"` (exact, uses a feasibility LP)
+                 * `"sufficient"` (sufficient, uses half-space checks)
 
 ### Notes
 
@@ -323,6 +327,9 @@ For `algorithm == "exact"`, we assume that `constraints_list(X)` is defined.
 For `algorithm == "sufficient"`, witness production is not supported.
 
 For `solver == nothing`, we fall back to `default_lp_solver(N)`.
+
+For some combinations of set types, a more specific method takes precedence, which
+may not support these keyword arguments.
 
 ### Algorithm
 
@@ -449,8 +456,6 @@ end
 
 This implementation assumes that the sets in the Cartesian product `cpa` are polyhedral.
 
-- `cpa`     -- Cartesian products of a finite number of polytopes
-
 ### Algorithm
 
 We first identify the blocks of `cpa` in which `P` is constrained.
@@ -488,8 +493,9 @@ Witness production is currently not supported.
 """
 @validate function isdisjoint(X::CartesianProductArray, Y::CartesianProductArray,
                               witness::Val{W}=Val(false)) where {W}
-    @assert same_block_structure(array(X), array(Y)) "block structure has to " *
-                                                     "be identical"
+    if !same_block_structure(array(X), array(Y))
+        throw(ArgumentError("the block structures must be identical"))
+    end
 
     for i in eachindex(X.array)
         if isdisjoint(X.array[i], Y.array[i])
@@ -553,26 +559,52 @@ end
     return _isdisjoint_emptyset(∅, X, witness)
 end
 
-for T in [:AbstractZonotope, :AbstractSingleton]
-    @eval @validate_commutative function isdisjoint(C::CartesianProduct{N,<:LazySet,<:Universe},
-                                                    Z::$(T)) where {N}
-        X = first(C)
-        Zp = project(Z, 1:dim(X))
-        return isdisjoint(X, Zp)
-    end
+@validate_commutative function isdisjoint(C::CartesianProduct{N,<:LazySet,<:Universe},
+                                          Z::AbstractZonotope, witness::Val=Val(false)) where {N}
+    X = first(C)
+    return _isdisjoint_cp_universe(X, Z, 1:dim(X), witness)
+end
 
-    @eval @validate_commutative function isdisjoint(C::CartesianProduct{N,<:Universe,<:LazySet},
-                                                    Z::$(T)) where {N}
-        Y = second(C)
-        Zp = project(Z, (dim(first(C)) + 1):dim(C))
-        return isdisjoint(Y, Zp)
-    end
+@validate_commutative function isdisjoint(C::CartesianProduct{N,<:Universe,<:LazySet},
+                                          Z::AbstractZonotope, witness::Val=Val(false)) where {N}
+    Y = second(C)
+    return _isdisjoint_cp_universe(Y, Z, (dim(first(C)) + 1):dim(C), witness)
+end
 
-    # disambiguation
-    @eval @validate_commutative function isdisjoint(C::CartesianProduct{N,<:Universe,<:Universe},
-                                                    Z::$(T)) where {N}
-        return false
+# disambiguation
+@validate_commutative function isdisjoint(C::CartesianProduct{N,<:Universe,<:Universe},
+                                          Z::AbstractZonotope, witness::Val=Val(false)) where {N}
+    return _witness_result_empty(witness, false, C, Z, an_element(Z))
+end
+
+# `X` is the non-universal block of a Cartesian product, which covers the dimensions `block`
+function _isdisjoint_cp_universe(X::LazySet, Y::LazySet, block,
+                                 witness::Val{W}=Val(false)) where {W}
+    Yp = project(Y, block)
+    if !W
+        return isdisjoint(X, Yp)
     end
+    res, w = isdisjoint(X, Yp, witness)
+    if res
+        return (res, w)
+    end
+    # lift the witness `w ∈ X ∩ Yp` to a point in `Y`
+    return (false, _lift_projection(Y, block, w))
+end
+
+# given a point `w` in the projection of `X` to the dimensions `block`, find a point
+# `x ∈ X` whose projection is `w`
+function _lift_projection(Z::AbstractZonotope, block, w::AbstractVector)
+    c = center(Z)
+    G = genmat(Z)
+    Zp = Zonotope(c[block], G[block, :])
+    res, lp = _in_AbstractZonotope_LP(w, Zp)
+    @assert res "the point is not contained in the projected zonotope"
+    z = copy(c)
+    if !isnothing(lp)  # `nothing` if there are no generators
+        z .+= G * lp.sol  # in-place to keep the element type
+    end
+    return z
 end
 
 # See [WetzlingerKBA23; Proposition 8](@citet).
@@ -629,7 +661,9 @@ end
 
 for T in (:AbstractPolyhedron, :AbstractZonotope, :AbstractHyperrectangle,
           :Hyperplane, :Line2D, :HalfSpace, :CartesianProductArray, :UnionSet,
-          :UnionSetArray)
+          :UnionSetArray, :(CartesianProduct{N,<:LazySet,<:Universe} where {N}),
+          :(CartesianProduct{N,<:Universe,<:LazySet} where {N}),
+          :(CartesianProduct{N,<:Universe,<:Universe} where {N}))
     @eval @validate_commutative function isdisjoint(X::($T), S::AbstractSingleton,
                                                     witness::Val=Val(false))
         return _isdisjoint_singleton(S, X, witness)
@@ -656,7 +690,7 @@ end
 @validate function isdisjoint(X::AbstractPolyhedron, P::AbstractPolyhedron,
                               witness::Val=Val(false); solver=nothing,
                               algorithm="exact")
-    return _isdisjoint_polyhedron(P, X, witness)
+    return _isdisjoint_polyhedron(P, X, witness; solver=solver, algorithm=algorithm)
 end
 
 for TU in (:UnionSet, :UnionSetArray)
