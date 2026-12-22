@@ -37,13 +37,13 @@ end
     linear_combination(P1::AbstractSparsePolynomialZonotope,
                        P2::AbstractSparsePolynomialZonotope)
 
-### Algorithm
-
-This method implements [Kochdumper21a; Proposition 3.1.25](@citet).
-
 ### Output
 
 A `SimpleSparsePolynomialZonotope`.
+
+### Algorithm
+
+This method implements [Kochdumper21a; Proposition 3.1.25](@citet).
 """
 @validate function linear_combination(P1::AbstractSparsePolynomialZonotope,
                                       P2::AbstractSparsePolynomialZonotope)

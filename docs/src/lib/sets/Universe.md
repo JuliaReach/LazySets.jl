@@ -119,6 +119,7 @@ CurrentModule = LazySets.API
 * [`isdisjoint`](@ref isdisjoint(::LazySet, ::LazySet))
 * [`isequivalent`](@ref isequivalent(::LazySet, ::LazySet))
 * [`issubset`](@ref issubset(::LazySet, ::LazySet))
+* [`linear_combination`](@ref linear_combination(::LazySet, ::LazySet))
 
 ```@meta
 CurrentModule = LazySets
@@ -148,7 +149,6 @@ Inherited from [`LazySet`](@ref):
 
 Inherited from [`ConvexSet`](@ref):
 * [`isconvextype`](@ref isconvextype(::Type{<:LazySet}))
-* [`linear_combination`](@ref linear_combination(::ConvexSet, ::ConvexSet))
 
 Inherited from [`AbstractPolyhedron`](@ref):
 * [`extrema`](@ref extrema(::LazySet))

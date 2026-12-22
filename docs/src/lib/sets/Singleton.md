@@ -94,7 +94,7 @@ Inherited from [`LazySet`](@ref):
 
 Inherited from [`ConvexSet`](@ref):
 * [`isconvextype`](@ref isconvextype(::Type{<:LazySet}))
-* [`linear_combination`](@ref linear_combination(::ConvexSet, ::ConvexSet))
+* [`linear_combination`](@ref linear_combination(::LazySet, ::LazySet))
 
 Inherited from [`AbstractPolyhedron`](@ref):
 * [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{<:LazySet}))

@@ -4,9 +4,9 @@
     linear_combination(P1::SimpleSparsePolynomialZonotope,
                        P2::SimpleSparsePolynomialZonotope)
 
-### Notes
+### Algorithm
 
-This method implements the algorithm described in [Kochdumper21a; Proposition 3.1.25](@citet).
+This method implements [Kochdumper21a; Proposition 3.1.25](@citet).
 """
 @validate function linear_combination(P1::SimpleSparsePolynomialZonotope,
                                       P2::SimpleSparsePolynomialZonotope)

@@ -202,7 +202,7 @@ Inherited from [`AbstractPolyhedron`](@ref):
 
 Inherited from [`ConvexSet`](@ref):
 * [`isconvextype`](@ref isconvextype(::Type{<:LazySet}))
-* [`linear_combination`](@ref linear_combination(::ConvexSet, ::ConvexSet))
+* [`linear_combination`](@ref linear_combination(::LazySet, ::LazySet))
 
 Inherited from [`AbstractPolytope`](@ref):
 * [`constrained_dimensions`](@ref constrained_dimensions(::AbstractPolytope))
