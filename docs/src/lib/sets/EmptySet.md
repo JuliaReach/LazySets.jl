@@ -19,6 +19,7 @@ convert(::Type{EmptySet}, ::LazySet)
 
 ```@docs
 chebyshev_center_radius(::EmptySet; kwargs...)
+constrained_dimensions(::EmptySet)
 ```
 ```@meta
 CurrentModule = LazySets.API
@@ -53,13 +54,6 @@ Undocumented implementations:
 
 * [`an_element`](@ref an_element(::LazySet))
 * [`area`](@ref area(::LazySet))
-```@meta
-CurrentModule = LazySets
-```
-* [`constrained_dimensions`](@ref constrained_dimensions(::AbstractPolyhedron))
-```@meta
-CurrentModule = LazySets.API
-```
 * [`convex_hull`](@ref convex_hull(::LazySet))
 * `copy(::EmptySet)`
 * [`diameter`](@ref diameter(::LazySet, ::Real=Inf))
