@@ -123,6 +123,7 @@ Inherited from [`LazySet`](@ref):
 * [`==`](@ref ==(::LazySet, ::LazySet))
 
 Inherited from [`LazySet`](@ref) but does not apply:
+* [`constraints`](@ref constraints(::LazySet))
 * [`polyhedron`](@ref polyhedron(::LazySet))
 * [`tosimplehrep`](@ref tosimplehrep(::LazySet))
 * [`triangulate`](@ref triangulate(::LazySet))
