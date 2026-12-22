@@ -6,7 +6,7 @@ function _isstrictsubset_emptyset(∅::EmptySet, X::LazySet, witness::Val{W}=Val
     if isempty(X)
         return _witness_result_empty(witness, false, ∅, X)
     else
-        W ? (true, an_element(X)) : true
+        return W ? (true, an_element(X)) : true
     end
 end
 

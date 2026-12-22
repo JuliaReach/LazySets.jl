@@ -132,11 +132,3 @@ CurrentModule = LazySets.API
 ```@docs; canonical=false
 ⊂(::LazySet, ::LazySet)
 ```
-
-```@meta
-CurrentModule = LazySets
-```
-
-```@docs
-⊂(::LazySet, ::LazySet)
-```
