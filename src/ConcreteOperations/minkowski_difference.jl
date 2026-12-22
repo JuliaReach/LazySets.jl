@@ -245,9 +245,10 @@ end
 # disambiguation #
 # ============== #
 
+# `X` is nonempty, so the difference is empty
 for T in (:AbstractSingleton, :ZeroSet, :Universe)
     @eval @validate function minkowski_difference(∅::EmptySet, X::($T))
-        return _minkowski_difference_emptyset(∅, X)
+        return ∅
     end
 end
 

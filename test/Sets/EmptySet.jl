@@ -458,18 +458,17 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # minkowski_difference
     @test_throws DimensionMismatch minkowski_difference(E, E3)
-    E2 = @inferred minkowski_difference(E, E)
-    @test isidentical(E2, E)
-    # empty difference
+    # empty difference (nonempty second set)
     for X in (B, U, Z)
         E2 = @inferred minkowski_difference(E, X)
         @test isidentical(E2, E)
     end
-    # nonempty difference
-    X = @inferred minkowski_difference(B, E)
-    @test X isa BallInf{N} && X == B
-    # Universe
-    U2 = @inferred minkowski_difference(U, E)
+    # universal difference (empty second set)
+    for X in (E, B, U)
+        U2 = @inferred minkowski_difference(X, E)
+        @test U2 isa Universe{N} && dim(U2) == 2
+    end
+    U2 = minkowski_difference(E, Pe)
     @test U2 isa Universe{N} && dim(U2) == 2
 
     # minkowski_sum
