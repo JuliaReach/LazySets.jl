@@ -168,6 +168,7 @@ Undocumented implementations:
 * [`distance`](@ref distance(::LazySet, ::LazySet))
 * [`intersection`](@ref intersection(::LazySet, ::LazySet))
 * [`isapprox`](@ref isapprox(::LazySet, ::LazySet))
+* [`==`](@ref ==(::LazySet, ::LazySet))
 * [`isequivalent`](@ref isequivalent(::LazySet, ::LazySet))
 * [`⊂`](@ref ⊂(::LazySet, ::LazySet))
 * [`issubset`](@ref issubset(::LazySet, ::LazySet, ::Union{Val,Bool}=Val(false)))
@@ -191,7 +192,6 @@ Inherited from [`LazySet`](@ref):
 * [`tosimplehrep`](@ref tosimplehrep(::LazySet))
 * [`vertices`](@ref vertices(::LazySet))
 * [`sample`](@ref sample(::LazySet, ::Int))
-* [`==`](@ref ==(::LazySet, ::LazySet))
 
 Inherited from [`LazySet`](@ref) but does not apply:
 * [`triangulate`](@ref triangulate(::LazySet))
