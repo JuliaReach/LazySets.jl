@@ -65,6 +65,18 @@ CurrentModule = LazySets
 ```@docs
 linear_combination(::AbstractSparsePolynomialZonotope, ::AbstractSparsePolynomialZonotope)
 ```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+minkowski_sum(::LazySet, ::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+minkowski_sum(::AbstractSparsePolynomialZonotope, ::AbstractSparsePolynomialZonotope)
+```
 
 Undocumented implementations:
 
@@ -126,7 +138,6 @@ Inherited from [`LazySet`](@ref):
 * [`⊂`](@ref ⊂(::LazySet, ::LazySet))
 * [`issubset`](@ref issubset(::LazySet, ::LazySet))
 * [`minkowski_difference`](@ref minkowski_difference(::LazySet, ::LazySet))
-* [`minkowski_sum`](@ref minkowski_sum(::LazySet, ::LazySet))
 
 Inherited from [`AbstractPolynomialZonotope`](@ref):
 * [`center`](@ref center(::LazySet, ::Int))

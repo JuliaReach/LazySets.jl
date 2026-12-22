@@ -117,4 +117,4 @@ Inherited from [`AbstractBallp`](@ref):
 * [`in`](@ref in(::AbstractVector, ::AbstractBallp))
 * [`ρ`](@ref ρ(::AbstractVector, ::AbstractBallp))
 * [`σ`](@ref σ(::AbstractVector, ::AbstractBallp))
-* [`minkowski_sum`](@ref minkowski_sum(::AbstractBallp, ::AbstractBallp))
+* [`minkowski_sum`](@ref minkowski_sum(::LazySet, ::LazySet))

@@ -1,37 +1,41 @@
 """
+# Extended help
+
     minkowski_sum(P::LazySet, Q::LazySet;
                   [backend]=nothing, [algorithm]=nothing, [prune]=true)
 
-Compute the Minkowski sum of two polyhedral sets.
-
 ### Input
 
-- `P`         -- polyhedral set
-- `Q`         -- polyhedral set
 - `backend`   -- (optional, default: `nothing`) polyhedral computations backend
 - `algorithm` -- (optional, default: `nothing`) algorithm to eliminate
                  variables; available options are `Polyhedra.FourierMotzkin`,
                  `Polyhedra.BlockElimination`, and `Polyhedra.ProjectGenerators`
 - `prune`     -- (optional, default: `true`) if `true`, apply a post-processing
-                 to remove redundant constraints or vertices
+                 to remove redundant constraints
 
 ### Output
 
-In two dimensions, if the sets are polygons, the result is a `VPolygon`. In
-higher dimensions, the result is an `HPolytope` if both `P` and `Q` are known to
-be bounded by their types, and an `HPolyhedron` otherwise.
+A `VPolygon` if both sets are two-dimensional and known to be bounded by their
+types. Otherwise, an `HPolytope` if both sets are known to be bounded by their
+types, and an `HPolyhedron` else.
 
 ### Notes
 
-This method requires that the list of constraints of both sets `P` and `Q` can
-be obtained. After obtaining the respective lists of constraints, the
-`minkowski_sum` method for polyhedral sets is used.
+This implementation requires that `P` and `Q` are polyhedral.
+
+### Algorithm
+
+In the two-dimensional bounded case, this implementation converts the sets to
+`VPolygon`s. Otherwise, it uses the constraint representations of `P` and `Q`
+and proceeds as in the method for `AbstractPolyhedron`s. The keyword arguments
+are only used in the latter case.
 """
 @validate function minkowski_sum(P::LazySet, Q::LazySet;
                                  backend=nothing, algorithm=nothing, prune=true)
-    @assert ispolyhedral(P) && ispolyhedral(Q) "this method requires polyhedral sets; try " *
-                                               "overapproximating with an `HPolytope` or " *
-                                               "`HPolyhedron` first"
+    if !ispolyhedral(P) || !ispolyhedral(Q)
+        throw(ArgumentError("this method requires polyhedral sets; try overapproximating " *
+                            "with an `HPolytope` or `HPolyhedron` first"))
+    end
 
     if dim(P) == 2 && isboundedtype(typeof(P)) && isboundedtype(typeof(Q))
         # use vertex representation
@@ -48,15 +52,13 @@ be obtained. After obtaining the respective lists of constraints, the
 end
 
 """
+# Extended help
+
     minkowski_sum(P::AbstractPolyhedron, Q::AbstractPolyhedron;
                   [backend]=nothing, [algorithm]=nothing, [prune]=true)
 
-Compute the Minkowski sum of two polyhedra in constraint representation.
-
 ### Input
 
-- `P`         -- polyhedron in constraint representation
-- `Q`         -- polyhedron in constraint representation
 - `backend`   -- (optional, default: `nothing`) polyhedral computations backend
 - `algorithm` -- (optional, default: `nothing`) algorithm to eliminate
                  variables; available options are `Polyhedra.FourierMotzkin`,
@@ -66,8 +68,7 @@ Compute the Minkowski sum of two polyhedra in constraint representation.
 
 ### Output
 
-A polyhedron in H-representation that corresponds to the Minkowski sum of `P`
-and `Q`.
+An `HPolyhedron`.
 
 ### Algorithm
 
@@ -105,14 +106,39 @@ itself uses `CDDLib` for variable elimination. The available algorithms are:
     return _minkowski_sum_hrep_preprocess(P, Q, backend, algorithm, prune)
 end
 
+"""
+# Extended help
+
+    minkowski_sum(P::AbstractPolytope, Q::AbstractPolytope;
+                  [backend]=nothing, [algorithm]=nothing, [prune]=true)
+
+### Input
+
+- `backend`   -- (optional, default: `nothing`) polyhedral computations backend
+- `algorithm` -- (optional, default: `nothing`) algorithm to eliminate
+                 variables; available options are `Polyhedra.FourierMotzkin`,
+                 `Polyhedra.BlockElimination`, and `Polyhedra.ProjectGenerators`
+- `prune`     -- (optional, default: `true`) if `true`, apply a post-processing
+                 to remove redundant constraints
+
+### Output
+
+A `VPolygon` in two dimensions, and an `HPolytope` otherwise.
+
+### Algorithm
+
+In two dimensions, this implementation converts the sets to `VPolygon`s.
+Otherwise, it proceeds as in the method for `AbstractPolyhedron`s. The keyword
+arguments are only used in the latter case.
+"""
 @validate function minkowski_sum(P::AbstractPolytope, Q::AbstractPolytope;
                                  backend=nothing, algorithm=nothing, prune=true)
     if dim(P) == 2
         return _minkowski_sum_vpolygon(P, Q)
     end
 
-    # fallback
-    return _minkowski_sum_hrep_preprocess(P, Q, backend, algorithm, prune)
+    res = _minkowski_sum_hrep_preprocess(P, Q, backend, algorithm, prune)
+    return convert(HPolytope, res)
 end
 
 # see ext/LazySetsPolyhedraExt.jl
@@ -266,7 +292,7 @@ end
 
     minkowski_sum(PZ::DensePolynomialZonotope, Z::AbstractZonotope)
 
-## Output
+### Output
 
 A `DensePolynomialZonotope`.
 
@@ -340,7 +366,7 @@ end
 for B in (:Ball1, :BallInf)
     @eval begin
         # see AbstractBallp method
-        function minkowski_sum(B1::$B, B2::$B)
+        @validate function minkowski_sum(B1::$B, B2::$B)
             return $B(center(B1) + center(B2), radius_ball(B1) + radius_ball(B2))
         end
     end

@@ -19,8 +19,8 @@ end
 function _minkowski_sum_hrep(A::AbstractMatrix, b::AbstractVector,
                              C::AbstractMatrix, d::AbstractVector;
                              backend=nothing, algorithm=nothing, prune=true)
+    N = promote_type(eltype(A), eltype(b), eltype(C), eltype(d))
     if isnothing(backend)
-        N = promote_type(eltype(A), eltype(b), eltype(C), eltype(d))
         backend = default_cddlib_backend(N)
     end
 
