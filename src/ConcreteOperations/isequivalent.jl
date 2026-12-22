@@ -72,8 +72,6 @@ end
 
 @validate_commutative function isequivalent(S::AbstractSingleton, H::AbstractHyperrectangle,
                                             witness::Val{W}=Val(false)) where {W}
-    @assert dim(S) == dim(H) "incompatible dimensions"
-
     @inbounds for i in 1:dim(S)
         if !_isapprox(center(H, i), center(S, i))
             # the center of `H` is in `H ∖ S`
