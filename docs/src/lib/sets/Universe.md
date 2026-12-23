@@ -122,6 +122,7 @@ CurrentModule = LazySets.API
 * [`intersection`](@ref intersection(::LazySet, ::LazySet))
 * [`isdisjoint`](@ref isdisjoint(::LazySet, ::LazySet))
 * [`isequivalent`](@ref isequivalent(::LazySet, ::LazySet))
+* [`⊂`](@ref ⊂(::LazySet, ::LazySet))
 * [`issubset`](@ref issubset(::LazySet, ::LazySet))
 * [`linear_combination`](@ref linear_combination(::LazySet, ::LazySet))
 * [`minkowski_difference`](@ref minkowski_difference(::LazySet, ::LazySet))
@@ -152,7 +153,6 @@ Inherited from [`LazySet`](@ref):
 * [`exact_sum`](@ref exact_sum(::LazySet, ::LazySet))
 * [`isapprox`](@ref isapprox(::LazySet, ::LazySet))
 * [`==`](@ref ==(::LazySet, ::LazySet))
-* [`⊂`](@ref ⊂(::LazySet, ::LazySet))
 
 Inherited from [`LazySet`](@ref) but does not apply:
 * [`triangulate_faces`](@ref triangulate_faces(::LazySet))

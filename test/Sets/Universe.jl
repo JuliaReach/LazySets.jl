@@ -490,12 +490,14 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @inferred ((Y, Z) -> ⊂(Y, Z, true))(U, U)  # `Bool` witness flag works and is type-stable
     res, w = @inferred ⊂(U, U, Val(true))
     @test !res && w isa Vector{N} && isempty(w)
-    @test !(U ⊂ B)
-    res, w = ⊂(U, B, true)
-    @test !res && w isa Vector{N} && w ∈ U && w ∉ B
-    @test @inferred B ⊂ U
-    res, w = ⊂(B, U, true)
-    @test res && w isa Vector{N} && w ∉ B && w ∈ U
+    for X in (B, Pnc, E)
+        @test !(@inferred U ⊂ X)
+        res, w = @inferred ⊂(U, X, Val(true))
+        @test !res && w isa Vector{N} && w ∈ U && w ∉ X
+        @test @inferred X ⊂ U
+        res, w = @inferred ⊂(X, U, Val(true))
+        @test res && w isa Vector{N} && w ∉ X && w ∈ U
+    end
 
     # issubset
     @test_throws DimensionMismatch U ⊆ U3
