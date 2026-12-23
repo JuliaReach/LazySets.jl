@@ -187,7 +187,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test isidentical(E2, E)
 
     # reflect
-    @test (@inferred reflect(E)) == E
+    E2 = @inferred reflect(E)
+    @test isidentical(E2, E)
 
     # tosimplehrep
     @test_throws MethodError tosimplehrep(E)  # TODO this should maybe change
