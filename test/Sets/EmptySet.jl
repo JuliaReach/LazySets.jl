@@ -27,6 +27,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
                    HalfSpace(N[0, 1], N(0)), HalfSpace(N[0, -1], N(0))])
     Pnc = Polygon([N[0, 0], N[3, 0], N[1, 1], N[0, 3]])  # nonconvex
     Pc = VPolygon([N[0, 0], N[3, 0], N[0, 3]])  # convex hull of `Pnc`
+    Bb = BallInf(BigFloat[0, 0], BigFloat(1))  # nonempty BigFloat
 
     # constructor
     E = @inferred EmptySet{N}(2)
@@ -35,6 +36,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     E3 = EmptySet{N}(3)
     @test E3 isa EmptySet{N}
     @test E3.dim == 3
+    Eb = EmptySet{BigFloat}(2)  # empty BigFloat
 
     # convert
     E2 = @inferred convert(EmptySet, Pe)
@@ -344,8 +346,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     for E2 in ((@inferred cartesian_product(E, B)), @inferred cartesian_product(B, E))
         @test E2 isa EmptySet{N} && dim(E2) == 4
     end
-    Eb = EmptySet{BigFloat}(1)  # numeric type is promoted
-    for E2 in ((@inferred cartesian_product(E, Eb)), @inferred cartesian_product(Eb, E))
+    Eb1 = EmptySet{BigFloat}(1)  # numeric type is promoted
+    for E2 in ((@inferred cartesian_product(E, Eb1)), @inferred cartesian_product(Eb1, E))
         @test isidentical(E2, EmptySet{BigFloat}(3))
     end
 
@@ -353,7 +355,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch convex_hull(E, E3)
     E2 = @inferred convex_hull(E, E)
     @test isidentical(E2, E)
-    Eb = EmptySet{BigFloat}(2)  # numeric type is promoted
+    # numeric type is promoted
     for E2 in ((@inferred convex_hull(E, Eb)), @inferred convex_hull(Eb, E))
         @test isidentical(E2, Eb)
     end
@@ -369,7 +371,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
         E2 = @inferred difference(E, X)
         @test isidentical(E2, E)
     end
-    Eb = EmptySet{BigFloat}(2)  # numeric type is promoted
+    # numeric type is promoted
     for E2 in ((@inferred difference(E, Eb)), (@inferred difference(Eb, E)),
                @inferred difference(E, Universe{BigFloat}(2)))
         @test isidentical(E2, Eb)
@@ -384,7 +386,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws ArgumentError distance(E, E; p=N(1 // 2))
     v = @inferred distance(E, E)
     @test v === N(Inf)
-    Eb = EmptySet{BigFloat}(2)  # numeric type is promoted
+    # numeric type is promoted
     for v in ((@inferred distance(E, Eb)), @inferred distance(Eb, E))
         @test v isa BigFloat && v == Inf
     end
