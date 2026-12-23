@@ -329,6 +329,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch translate(E, N[1])
     E2 = @inferred translate(E, N[1, 2])
     @test isidentical(E2, E)
+    E2 = @inferred translate(E, BigFloat[1, 2])  # numeric type is promoted
+    @test isidentical(E2, EmptySet{BigFloat}(2))
     # translate!
     @test_throws DimensionMismatch translate!(E, N[1])
     E2 = copy(E)
