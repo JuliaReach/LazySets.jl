@@ -226,6 +226,10 @@ for N in @tN([Float64, Float32, Rational{Int}])
     for res in ((@inferred distance(E, x)), @inferred distance(x, E))
         @test res === N(Inf)
     end
+    x = BigFloat[0, 0]  # numeric type is promoted
+    for res in ((@inferred distance(E, x)), @inferred distance(x, E))
+        @test res isa BigFloat && res == Inf
+    end
 
     # exponential_map
     @test_throws DimensionMismatch exponential_map(ones(N, 1, 1), E)
