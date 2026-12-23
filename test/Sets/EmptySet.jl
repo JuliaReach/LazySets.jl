@@ -99,8 +99,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # extrema
     @test (@inferred extrema(E)) == (N[Inf, Inf], N[-Inf, -Inf])
+    @test_throws DimensionMismatch extrema(E, 0)
     @test_throws DimensionMismatch extrema(E, 3)
-    @test (@inferred extrema(E, 1)) == (N(Inf), N(-Inf))
+    @test (@inferred extrema(E, 1)) === (N(Inf), N(-Inf))
 
     # high
     @test (@inferred high(E)) == N[-Inf, -Inf]
