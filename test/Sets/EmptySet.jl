@@ -236,6 +236,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch exponential_map(ones(N, 3, 2), E)
     E2 = @inferred exponential_map(ones(N, 2, 2), E)
     @test isidentical(E2, E)
+    E2 = @inferred exponential_map(ones(BigFloat, 2, 2), E)  # numeric type is promoted
+    @test isidentical(E2, EmptySet{BigFloat}(2))
 
     # in
     @test_throws DimensionMismatch N[0] ∈ E
