@@ -18,7 +18,6 @@ convert(::Type{EmptySet}, ::LazySet)
 ## Operations
 
 ```@docs
-chebyshev_center_radius(::EmptySet; kwargs...)
 constrained_dimensions(::EmptySet)
 ```
 ```@meta
@@ -52,7 +51,6 @@ CurrentModule = LazySets.API
 
 Undocumented implementations:
 
-* [`an_element`](@ref an_element(::LazySet))
 * [`area`](@ref area(::LazySet))
 * `copy(::EmptySet)`
 * [`dim`](@ref dim(::LazySet))
@@ -87,11 +85,9 @@ CurrentModule = LazySets.API
 * [`linear_map`](@ref linear_map(::AbstractMatrix, ::LazySet))
 * [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))
 * [`project`](@ref project(::LazySet, ::AbstractVector{Int}))
-* [`sample`](@ref sample(::LazySet, ::Int=1))
 * [`scale`](@ref scale(::Real, ::LazySet))
 * [`scale!`](@ref scale!(::Real, ::LazySet))
 * [`ρ`](@ref ρ(::AbstractVector, ::LazySet))
-* [`σ`](@ref σ(::AbstractVector, ::LazySet))
 * [`translate`](@ref translate(::LazySet, ::AbstractVector))
 * [`translate!`](@ref translate!(::LazySet, ::AbstractVector))
 * [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
@@ -110,6 +106,13 @@ CurrentModule = LazySets.API
 ```@meta
 CurrentModule = LazySets
 ```
+
+Unsupported operations (own method that throws an error):
+* [`an_element`](@ref an_element(::LazySet))
+* [`chebyshev_center_radius`](@ref chebyshev_center_radius(::LazySet))
+* [`sample`](@ref sample(::LazySet, ::Int=1))
+* [`triangulate`](@ref triangulate(::LazySet))
+* [`σ`](@ref σ(::AbstractVector, ::LazySet))
 
 Inherited from [`LazySet`](@ref):
 * [`concretize`](@ref concretize(::LazySet))
@@ -132,7 +135,6 @@ Inherited from [`LazySet`](@ref):
 Inherited from [`LazySet`](@ref) but does not apply:
 * [`constraints`](@ref constraints(::LazySet))
 * [`tosimplehrep`](@ref tosimplehrep(::LazySet))
-* [`triangulate`](@ref triangulate(::LazySet))
 * [`triangulate_faces`](@ref triangulate_faces(::LazySet))
 
 Inherited from [`ConvexSet`](@ref):

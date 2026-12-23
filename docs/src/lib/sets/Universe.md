@@ -79,13 +79,6 @@ CurrentModule = LazySets.API
 Undocumented implementations:
 
 * [`area`](@ref area(::LazySet))
-```@meta
-CurrentModule = LazySets
-```
-* [`chebyshev_center_radius`](@ref chebyshev_center_radius(::LazySet))
-```@meta
-CurrentModule = LazySets.API
-```
 * [`complement`](@ref complement(::LazySet))
 * [`constraints_list`](@ref constraints_list(::LazySet))
 * [`constraints`](@ref constraints(::LazySet))
@@ -139,6 +132,10 @@ CurrentModule = LazySets.API
 CurrentModule = LazySets
 ```
 
+Unsupported operations (own method that throws an error):
+* [`chebyshev_center_radius`](@ref chebyshev_center_radius(::LazySet))
+* [`triangulate`](@ref triangulate(::LazySet))
+
 Inherited from [`LazySet`](@ref):
 * [`concretize`](@ref concretize(::LazySet))
 * [`convex_hull`](@ref convex_hull(::LazySet))
@@ -158,7 +155,6 @@ Inherited from [`LazySet`](@ref):
 * [`⊂`](@ref ⊂(::LazySet, ::LazySet))
 
 Inherited from [`LazySet`](@ref) but does not apply:
-* [`triangulate`](@ref triangulate(::LazySet))
 * [`triangulate_faces`](@ref triangulate_faces(::LazySet))
 * [`vertices`](@ref vertices(::LazySet))
 
