@@ -314,8 +314,10 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # support_function
     @test_throws DimensionMismatch ρ(N[1], E)
     for x in (N[-1, 2], N[2, 0], N[0, 0])
-        @test (@inferred ρ(x, E)) == N(-Inf)
+        @test (@inferred ρ(x, E)) === N(-Inf)
     end
+    res = @inferred ρ(BigFloat[1, 0], E)  # numeric type is promoted
+    @test res isa BigFloat && res == -Inf
 
     # support_vector
     @test_throws DimensionMismatch σ(N[1], E)
