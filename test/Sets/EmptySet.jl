@@ -507,6 +507,14 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test @inferred Pe ⊆ E
     res, w = @inferred ⊆(Pe, E, Val(true))
     @test res && w isa Vector{N} && isempty(w)
+    for X in (Eb, Bb)  # numeric type is promoted
+        res, w = @inferred ⊆(E, X, Val(true))
+        @test res && w isa Vector{BigFloat} && isempty(w)
+    end
+    res, w = @inferred ⊆(Eb, E, Val(true))
+    @test res && w isa Vector{BigFloat} && isempty(w)
+    res, w = @inferred ⊆(Bb, E, Val(true))
+    @test !res && w isa Vector{BigFloat} && w ∈ Bb && w ∉ E
 
     # linear_combination
     @test_throws DimensionMismatch linear_combination(E, E3)
