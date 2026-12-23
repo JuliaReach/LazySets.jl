@@ -209,7 +209,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test res isa Vector{Vector{N}} && isempty(res)
 
     # volume
-    @test (@inferred volume(E)) == N(0)
+    @test (@inferred volume(E)) === N(0)
 
     # affine_map
     @test_throws DimensionMismatch affine_map(ones(N, 2, 3), E, N[1, 1])
