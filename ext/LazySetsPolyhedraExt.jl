@@ -27,6 +27,7 @@ import LazySets.HPolyhedronModule: _convex_hull
 include("Polyhedra/EmptySetExt.jl")
 include("Polyhedra/HPolyhedronExt.jl")
 include("Polyhedra/HPolytopeExt.jl")
+include("Polyhedra/UniverseExt.jl")
 include("Polyhedra/VPolytopeExt.jl")
 
 # in v0.8.0, `Polyhedra` renamed the kwarg `ztol` to `tol`
