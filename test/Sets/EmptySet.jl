@@ -407,10 +407,14 @@ for N in @tN([Float64, Float32, Rational{Int}])
     E2 = @inferred intersection(E, E)
     @test isidentical(E2, E)
     for X in (B, U, Z)
-        E2 = @inferred intersection(X, E)
-        @test isidentical(E2, E)
-        E2 = @inferred intersection(E, X)
-        @test isidentical(E2, E)
+        for E2 in ((@inferred intersection(X, E)), @inferred intersection(E, X))
+            @test isidentical(E2, E)
+        end
+    end
+    for X in (Eb, Universe{BigFloat}(2))  # numeric type is promoted
+        for E2 in ((@inferred intersection(X, E)), @inferred intersection(E, X))
+            @test isidentical(E2, Eb)
+        end
     end
 
     # isapprox
