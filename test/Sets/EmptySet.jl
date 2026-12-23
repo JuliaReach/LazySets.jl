@@ -265,6 +265,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test isidentical(E2, E)
     E2 = @inferred linear_map(ones(N, 3, 2), E)  # higher dimension
     @test isidentical(E2, E3)
+    E2 = @inferred linear_map(ones(BigFloat, 2, 2), E)  # numeric type is promoted
+    @test isidentical(E2, EmptySet{BigFloat}(2))
 
     # linear_map_inverse
     E2 = @inferred LazySets.linear_map_inverse(ones(N, 2, 3), E)
