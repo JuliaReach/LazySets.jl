@@ -450,11 +450,17 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @inferred ((Y, Z) -> isequivalent(Y, Z, true))(E, E)  # `Bool` witness flag works and is type-stable
     res, w = @inferred isequivalent(E, E, Val(true))
     @test res && w isa Vector{N} && isempty(w)
+    for (res, w) in ((@inferred isequivalent(E, Eb, Val(true))),  # numeric type is promoted
+                     @inferred isequivalent(Eb, E, Val(true)))
+        @test res && w isa Vector{BigFloat} && isempty(w)
+    end
     for X in (B, U)
         @test !(@inferred isequivalent(E, X)) && !(@inferred isequivalent(X, E))
         @inferred ((Y, Z) -> isequivalent(Y, Z, true))(E, X)  # `Bool` witness flag works and is type-stable
-        res, w = @inferred isequivalent(E, X, Val(true))
-        @test !res && w isa Vector{N} && w ∈ X && w ∉ E
+        for (res, w) in ((@inferred isequivalent(E, X, Val(true))),
+                         @inferred isequivalent(X, E, Val(true)))
+            @test !res && w isa Vector{N} && w ∈ X && w ∉ E
+        end
     end
 
     # isstrictsubset
