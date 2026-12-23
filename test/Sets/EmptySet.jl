@@ -102,6 +102,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # high
     @test (@inferred high(E)) == N[-Inf, -Inf]
+    @test_throws DimensionMismatch high(E, 0)
     @test_throws DimensionMismatch high(E, 3)
     @test (@inferred high(E, 1)) == N(-Inf)
 
@@ -149,6 +150,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # low
     @test (@inferred low(E)) == N[Inf, Inf]
+    @test_throws DimensionMismatch low(E, 0)
     @test_throws DimensionMismatch low(E, 3)
     @test (@inferred low(E, 1)) == N(Inf)
 
