@@ -82,9 +82,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # diameter
     @test_throws ArgumentError diameter(U, N(1 // 2))
-    @test_throws ArgumentError diameter(U)
-    @test_throws ArgumentError diameter(U, Inf)
-    @test_throws ArgumentError diameter(U, 2)
+    for res in ((@inferred diameter(U)), (@inferred diameter(U, Inf)), @inferred diameter(U, 2))
+        @test res === N(Inf)
+    end
 
     # dim
     @test (@inferred dim(U)) == 2
@@ -158,9 +158,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # norm
     @test_throws ArgumentError norm(U, N(1 // 2))
-    @test_throws ArgumentError norm(U)
-    @test_throws ArgumentError norm(U, Inf)
-    @test_throws ArgumentError norm(U, 2)
+    for res in ((@inferred norm(U)), (@inferred norm(U, Inf)), @inferred norm(U, 2))
+        @test res === N(Inf)
+    end
 
     # polyhedron
     @static if isdefined(@__MODULE__, :Polyhedra)
@@ -174,9 +174,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # radius
     @test_throws ArgumentError radius(U, N(1 // 2))
-    @test_throws ArgumentError radius(U)
-    @test_throws ArgumentError radius(U, Inf)
-    @test_throws ArgumentError radius(U, 2)
+    for res in ((@inferred radius(U)), (@inferred radius(U, Inf)), @inferred radius(U, 2))
+        @test res === N(Inf)
+    end
 
     # rand
     U2 = rand(Universe; N=N)

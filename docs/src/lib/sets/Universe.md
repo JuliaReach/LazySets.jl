@@ -90,7 +90,6 @@ CurrentModule = LazySets.API
 * [`constraints_list`](@ref constraints_list(::LazySet))
 * [`constraints`](@ref constraints(::LazySet))
 * `copy(::Universe)`
-* [`diameter`](@ref diameter(::LazySet, ::Real=Inf))
 * [`dim`](@ref dim(::LazySet))
 * [`isbounded`](@ref isbounded(::LazySet))
 * [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
@@ -139,6 +138,7 @@ CurrentModule = LazySets
 Inherited from [`LazySet`](@ref):
 * [`concretize`](@ref concretize(::LazySet))
 * [`convex_hull`](@ref convex_hull(::LazySet))
+* [`diameter`](@ref diameter(::LazySet, ::Real=Inf))
 * [`eltype`](@ref eltype(::Type{<:LazySet}))
 * [`isconvex`](@ref isconvex(::LazySet))
 * [`isoperation`](@ref isoperation(::LazySet))

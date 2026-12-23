@@ -8,14 +8,14 @@ using Random: AbstractRNG, GLOBAL_RNG
 using ReachabilityBase.Arrays: isinvertible
 using ReachabilityBase.Distribution: reseed!
 
-@reexport import ..API: an_element, area, diameter, dim, isbounded,
-                        isboundedtype, isempty, isoperationtype, isuniversal,
-                        norm, radius, rand, reflect, volume, exponential_map,
-                        in, linear_map, permute, project, scale!, ρ, σ,
-                        translate, translate!, cartesian_product, convex_hull,
-                        difference, distance, intersection, isapprox,
-                        isdisjoint, isequivalent, issubset, linear_combination,
-                        minkowski_difference, minkowski_sum
+@reexport import ..API: an_element, area, dim, isbounded, isboundedtype,
+                        isempty, isoperationtype, isuniversal, norm, radius,
+                        rand, reflect, volume, exponential_map, in, linear_map,
+                        permute, project, scale!, ρ, σ, translate, translate!,
+                        cartesian_product, convex_hull, difference, distance,
+                        intersection, isapprox, isdisjoint, isequivalent,
+                        issubset, linear_combination, minkowski_difference,
+                        minkowski_sum
 @reexport import ..LazySets: chebyshev_center_radius, constrained_dimensions,
                              linear_map_inverse, rationalize, tosimplehrep,
                              triangulate
@@ -32,7 +32,6 @@ include("area.jl")
 # include("constraints.jl")
 # include("constraints_list.jl")
 include("copy.jl")
-include("diameter.jl")
 include("dim.jl")
 include("isbounded.jl")
 include("isboundedtype.jl")
