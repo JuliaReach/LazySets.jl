@@ -19,6 +19,7 @@ convert(::Type{EmptySet}, ::LazySet)
 
 ```@docs
 chebyshev_center_radius(::EmptySet; kwargs...)
+constrained_dimensions(::EmptySet)
 ```
 ```@meta
 CurrentModule = LazySets.API
@@ -53,16 +54,7 @@ Undocumented implementations:
 
 * [`an_element`](@ref an_element(::LazySet))
 * [`area`](@ref area(::LazySet))
-```@meta
-CurrentModule = LazySets
-```
-* [`constrained_dimensions`](@ref constrained_dimensions(::AbstractPolyhedron))
-```@meta
-CurrentModule = LazySets.API
-```
-* [`convex_hull`](@ref convex_hull(::LazySet))
 * `copy(::EmptySet)`
-* [`diameter`](@ref diameter(::LazySet, ::Real=Inf))
 * [`dim`](@ref dim(::LazySet))
 * [`high`](@ref high(::LazySet))
 * [`high`](@ref high(::LazySet, ::Int))
@@ -74,6 +66,13 @@ CurrentModule = LazySets.API
 * [`low`](@ref low(::LazySet))
 * [`low`](@ref low(::LazySet, ::Int))
 * [`norm`](@ref norm(::LazySet, ::Real=Inf))
+```@meta
+CurrentModule = LazySets
+```
+* [`polyhedron`](@ref polyhedron(::LazySet))
+```@meta
+CurrentModule = LazySets.API
+```
 * [`radius`](@ref radius(::LazySet, ::Real=Inf))
 * [`rationalize`](@ref rationalize(::LazySet))
 * [`rectify`](@ref rectify(::LazySet))
@@ -100,7 +99,6 @@ CurrentModule = LazySets.API
 * [`difference`](@ref difference(::LazySet, ::LazySet))
 * [`distance`](@ref distance(::LazySet, ::LazySet))
 * [`intersection`](@ref intersection(::LazySet, ::LazySet))
-* [`isapprox`](@ref isapprox(::LazySet, ::LazySet))
 * [`isdisjoint`](@ref isdisjoint(::LazySet, ::LazySet))
 * [`isequivalent`](@ref isequivalent(::LazySet, ::LazySet))
 * [`⊂`](@ref ⊂(::LazySet, ::LazySet))
@@ -115,6 +113,8 @@ CurrentModule = LazySets
 
 Inherited from [`LazySet`](@ref):
 * [`concretize`](@ref concretize(::LazySet))
+* [`convex_hull`](@ref convex_hull(::LazySet))
+* [`diameter`](@ref diameter(::LazySet, ::Real=Inf))
 * [`eltype`](@ref eltype(::Type{<:LazySet}))
 * [`extrema`](@ref extrema(::LazySet))
 * [`extrema`](@ref extrema(::LazySet, ::Int))
@@ -126,10 +126,11 @@ Inherited from [`LazySet`](@ref):
 * [`ispolytopictype`](@ref ispolytopictype(::Type{<:LazySet}))
 * [`affine_map`](@ref affine_map(::AbstractMatrix, ::LazySet, ::AbstractVector))
 * [`exact_sum`](@ref exact_sum(::LazySet, ::LazySet))
+* [`isapprox`](@ref isapprox(::LazySet, ::LazySet))
 * [`==`](@ref ==(::LazySet, ::LazySet))
 
 Inherited from [`LazySet`](@ref) but does not apply:
-* [`polyhedron`](@ref polyhedron(::LazySet))
+* [`constraints`](@ref constraints(::LazySet))
 * [`tosimplehrep`](@ref tosimplehrep(::LazySet))
 * [`triangulate`](@ref triangulate(::LazySet))
 * [`triangulate_faces`](@ref triangulate_faces(::LazySet))

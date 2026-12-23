@@ -23,11 +23,11 @@ end
 
 # `∅ ⊖ X = {z | {z} ⊕ X ⊆ ∅}` is empty if `X` is nonempty, and universal otherwise
 function _minkowski_difference_emptyset(∅::EmptySet, X::LazySet)
+    N = promote_type(eltype(∅), eltype(X))
     if isempty(X)
-        N = promote_type(eltype(∅), eltype(X))
         return Universe{N}(dim(∅))
     end
-    return ∅
+    return EmptySet{N}(dim(∅))
 end
 
 # `X ⊖ ∅ = {z | {z} ⊕ ∅ ⊆ X}` is universal

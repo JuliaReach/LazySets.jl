@@ -1,9 +1,6 @@
-function convex_hull(∅::EmptySet)
-    return ∅
-end
-
 @validate function convex_hull(∅₁::EmptySet, ∅₂::EmptySet)
-    return _convex_hull_emptyset(∅₁, ∅₂)
+    N = promote_type(eltype(∅₁), eltype(∅₂))
+    return EmptySet{N}(dim(∅₁))
 end
 
 function _convex_hull_emptyset(∅::EmptySet, X::LazySet)

@@ -1,5 +1,6 @@
 @validate function translate(∅::EmptySet, v::AbstractVector)
-    return translate!(∅, v)  # no need to copy
+    N = promote_type(eltype(v), eltype(∅))
+    return EmptySet{N}(dim(∅))
 end
 
 @validate function translate!(∅::EmptySet, v::AbstractVector)

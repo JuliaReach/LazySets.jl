@@ -9,14 +9,14 @@ using ReachabilityBase.Comparison: _rtol
 using ReachabilityBase.Distribution: reseed!
 using ReachabilityBase.Iteration: EmptyIterator
 
-@reexport import ..API: an_element, area, diameter, dim, exponential_map, high,
-                        in, is_interior_point, isbounded, isboundedtype,
-                        isempty, isoperationtype, isuniversal, linear_map, low,
-                        norm, permute, project, radius, rand, rectify, reflect,
+@reexport import ..API: an_element, area, dim, exponential_map, high, in,
+                        is_interior_point, isbounded, isboundedtype, isempty,
+                        isoperationtype, isuniversal, linear_map, low, norm,
+                        permute, project, radius, rand, rectify, reflect,
                         sample, scale, scale!, ρ, σ, translate, translate!,
                         vertices, vertices_list, volume, cartesian_product,
                         convex_hull, difference, distance, intersection,
-                        isapprox, isdisjoint, isequivalent, ⊂, issubset,
+                        isdisjoint, isequivalent, ⊂, issubset,
                         linear_combination, minkowski_difference, minkowski_sum
 @reexport import ..LazySets: chebyshev_center_radius, constrained_dimensions,
                              linear_map_inverse, rationalize, triangulate
@@ -30,7 +30,6 @@ include("EmptySet.jl")
 include("an_element.jl")
 include("area.jl")
 # include("complement.jl")
-include("diameter.jl")
 include("dim.jl")
 include("high.jl")
 include("isbounded.jl")
@@ -42,10 +41,8 @@ include("low.jl")
 include("norm.jl")
 include("radius.jl")
 include("rand.jl")
-include("rationalize.jl")
 include("rectify.jl")
 include("reflect.jl")
-include("sample.jl")
 include("vertices_list.jl")
 include("vertices.jl")
 include("volume.jl")
@@ -53,9 +50,9 @@ include("exponential_map.jl")
 include("in.jl")
 include("is_interior_point.jl")
 include("linear_map.jl")
-include("linear_map_inverse.jl")
 include("permute.jl")
 include("project.jl")
+include("sample.jl")
 include("scale.jl")
 include("support_function.jl")
 include("support_vector.jl")
@@ -65,7 +62,6 @@ include("convex_hull.jl")
 include("difference.jl")
 include("distance.jl")
 include("intersection.jl")
-include("isapprox.jl")
 include("isdisjoint.jl")
 include("isequivalent.jl")
 include("isstrictsubset.jl")
@@ -76,7 +72,9 @@ include("minkowski_sum.jl")
 
 include("chebyshev_center_radius.jl")
 include("constrained_dimensions.jl")
+include("linear_map_inverse.jl")
 # include("polyhedron.jl")
+include("rationalize.jl")
 include("triangulate.jl")
 
 include("convert.jl")
