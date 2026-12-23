@@ -521,10 +521,14 @@ for N in @tN([Float64, Float32, Rational{Int}])
     E2 = @inferred linear_combination(E, E)
     @test isidentical(E2, E)
     for X in (Pnc, B, U)
-        E2 = @inferred linear_combination(X, E)
-        @test isidentical(E2, E)
-        E2 = @inferred linear_combination(E, X)
-        @test isidentical(E2, E)
+        for E2 in ((@inferred linear_combination(X, E)), @inferred linear_combination(E, X))
+            @test isidentical(E2, E)
+        end
+    end
+    for X in (Eb, Bb)  # numeric type is promoted
+        for E2 in ((@inferred linear_combination(X, E)), @inferred linear_combination(E, X))
+            @test isidentical(E2, Eb)
+        end
     end
 
     # minkowski_difference

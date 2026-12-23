@@ -3,6 +3,7 @@
 end
 
 # the empty set is absorbing for the linear combination
-function _linear_combination_emptyset(∅::EmptySet, ::LazySet)
-    return ∅
+function _linear_combination_emptyset(∅::EmptySet, X::LazySet)
+    N = promote_type(eltype(∅), eltype(X))
+    return EmptySet{N}(dim(∅))
 end
