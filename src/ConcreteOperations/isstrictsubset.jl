@@ -33,3 +33,23 @@ end
 @validate function ⊂(X::LazySet, ∅::EmptySet, witness::Val=Val(false))
     return _isstrictsubset_emptyset2(X, ∅, witness)
 end
+
+@validate function ⊂(U::Universe, X::LazySet, witness::Val=Val(false))
+    return _isstrictsubset_universe(U, X, witness)
+end
+
+@validate function ⊂(X::LazySet, U::Universe, witness::Val=Val(false))
+    return _isstrictsubset_universe2(X, U, witness)
+end
+
+# ============== #
+# disambiguation #
+# ============== #
+
+@validate function ⊂(∅::EmptySet, U::Universe, witness::Val=Val(false))
+    return _isstrictsubset_emptyset(∅, U, witness)
+end
+
+@validate function ⊂(U::Universe, ∅::EmptySet, witness::Val=Val(false))
+    return _isstrictsubset_emptyset2(U, ∅, witness)
+end

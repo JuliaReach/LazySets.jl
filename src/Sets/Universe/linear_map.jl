@@ -16,7 +16,7 @@ typically yields an `HPolyhedron`.
 end
 
 function _linear_map_universe_invertible(M::AbstractMatrix, U::Universe)
-    N = eltype(U)
+    N = promote_type(eltype(M), eltype(U))
     m = size(M, 1)
     return Universe{N}(m)
 end

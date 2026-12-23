@@ -1,3 +1,4 @@
-@validate function norm(::Universe, p::Real=Inf)
-    throw(ArgumentError("a universe does not have a norm"))
+@validate function norm(U::Universe, p::Real=Inf)
+    N = eltype(U)
+    return N(Inf)
 end

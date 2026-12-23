@@ -3,7 +3,8 @@
 end
 
 function _minkowski_difference_universe(U::Universe, X::LazySet)
-    return U
+    N = promote_type(eltype(U), eltype(X))
+    return Universe{N}(dim(U))
 end
 
 # COV_EXCL_START

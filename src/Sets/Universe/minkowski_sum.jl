@@ -6,5 +6,6 @@ function _minkowski_sum_universe(U::Universe, X::LazySet)
     if isempty(X)
         return X
     end
-    return U
+    N = promote_type(eltype(U), eltype(X))
+    return Universe{N}(dim(U))
 end
