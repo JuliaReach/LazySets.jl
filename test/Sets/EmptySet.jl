@@ -353,6 +353,10 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch convex_hull(E, E3)
     E2 = @inferred convex_hull(E, E)
     @test isidentical(E2, E)
+    Eb = EmptySet{BigFloat}(2)  # numeric type is promoted
+    for E2 in ((@inferred convex_hull(E, Eb)), @inferred convex_hull(Eb, E))
+        @test isidentical(E2, Eb)
+    end
     for X in ((@inferred convex_hull(E, Pnc)), @inferred convex_hull(Pnc, E))
         @test X isa LazySet{N} && isequivalent(X, Pc)
     end
