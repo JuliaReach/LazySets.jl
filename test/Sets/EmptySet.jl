@@ -435,6 +435,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
                      isdisjoint(E, Pnc, true), isdisjoint(Pnc, E, true))
         @test res && w isa Vector{N} && isempty(w)
     end
+    for (res, w) in (isdisjoint(E, Eb, true), isdisjoint(Eb, E, true))  # numeric type is promoted
+        @test res && w isa Vector{BigFloat} && isempty(w)
+    end
 
     # isequal
     @test @inferred E == EmptySet{N}(2)
