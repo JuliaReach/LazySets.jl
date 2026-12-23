@@ -221,6 +221,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test isidentical(E2, E)
     E2 = @inferred affine_map(ones(N, 3, 2), E, N[1, 1, 3])
     @test isidentical(E2, E3)
+    # numeric type is promoted
+    for E2 in ((@inferred affine_map(ones(BigFloat, 2, 2), E, N[1, 1])),
+               @inferred affine_map(ones(N, 2, 2), E, BigFloat[1, 1]))
+        @test isidentical(E2, Eb)
+    end
 
     # distance (between point and set)
     @test_throws DimensionMismatch distance(E, N[0])
