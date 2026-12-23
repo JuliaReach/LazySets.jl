@@ -292,6 +292,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # sample
     @test_throws ArgumentError sample(E, -1)
+    res = @inferred sample(E, 0)
+    @test res isa Vector{Vector{N}} && isempty(res)
     @test_throws ArgumentError sample(E)
     @test_throws ArgumentError sample(E, 2)
 
