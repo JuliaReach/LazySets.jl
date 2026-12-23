@@ -271,8 +271,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test isidentical(E2, EmptySet{BigFloat}(2))
 
     # linear_map_inverse
+    @test_throws AssertionError LazySets.linear_map_inverse(ones(N, 3, 2), E)
     E2 = @inferred LazySets.linear_map_inverse(ones(N, 2, 3), E)
     @test isidentical(E2, E3)
+    E2 = @inferred LazySets.linear_map_inverse(ones(BigFloat, 2, 2), E)  # numeric type is promoted
+    @test isidentical(E2, Eb)
 
     # permute
     @test_throws DimensionMismatch permute(E, [1])
