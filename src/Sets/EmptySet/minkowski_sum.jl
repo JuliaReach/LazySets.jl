@@ -3,5 +3,6 @@
 end
 
 function _minkowski_sum_emptyset(∅::EmptySet, X::LazySet)
-    return ∅
+    N = promote_type(eltype(∅), eltype(X))
+    return EmptySet{N}(dim(∅))
 end

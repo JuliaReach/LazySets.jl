@@ -401,6 +401,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
     for E2 in ((@inferred exact_sum(E, E)), (@inferred exact_sum(E, B)), @inferred exact_sum(B, E))
         @test isidentical(E2, E)
     end
+    for E2 in ((@inferred exact_sum(E, Bb)), @inferred exact_sum(Bb, E))  # numeric type is promoted
+        @test isidentical(E2, Eb)
+    end
 
     # intersection
     @test_throws DimensionMismatch intersection(E, E3)
@@ -562,10 +565,14 @@ for N in @tN([Float64, Float32, Rational{Int}])
     E2 = @inferred minkowski_sum(E, E)
     @test isidentical(E2, E)
     for X in (B, U, Z)
-        E2 = @inferred minkowski_sum(E, X)
-        @test isidentical(E2, E)
-        E2 = @inferred minkowski_sum(X, E)
-        @test isidentical(E2, E)
+        for E2 in ((@inferred minkowski_sum(E, X)), @inferred minkowski_sum(X, E))
+            @test isidentical(E2, E)
+        end
+    end
+    for X in (Eb, Bb, Universe{BigFloat}(2), ZeroSet{BigFloat}(2))  # numeric type is promoted
+        for E2 in ((@inferred minkowski_sum(E, X)), @inferred minkowski_sum(X, E))
+            @test isidentical(E2, Eb)
+        end
     end
 end
 
