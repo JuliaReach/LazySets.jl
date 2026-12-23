@@ -481,6 +481,14 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test !(E ⊂ Pe)
     res, w = ⊂(E, Pe, true)
     @test !res && w isa Vector{N} && isempty(w)
+    # numeric type is promoted
+    for (res, w) in ((@inferred ⊂(E, Eb, Val(true))), @inferred ⊂(Eb, E, Val(true)))
+        @test !res && w isa Vector{BigFloat} && isempty(w)
+    end
+    res, w = @inferred ⊂(E, Bb, Val(true))
+    @test res && w isa Vector{BigFloat} && w ∈ Bb && w ∉ E
+    res, w = @inferred ⊂(Bb, E, Val(true))
+    @test !res && w isa Vector{BigFloat} && w ∈ Bb && w ∉ E
 
     # issubset
     @test_throws DimensionMismatch E ⊆ E3
