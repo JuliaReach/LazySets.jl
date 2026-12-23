@@ -344,6 +344,10 @@ for N in @tN([Float64, Float32, Rational{Int}])
     for E2 in ((@inferred cartesian_product(E, B)), @inferred cartesian_product(B, E))
         @test E2 isa EmptySet{N} && dim(E2) == 4
     end
+    Eb = EmptySet{BigFloat}(1)  # numeric type is promoted
+    for E2 in ((@inferred cartesian_product(E, Eb)), @inferred cartesian_product(Eb, E))
+        @test isidentical(E2, EmptySet{BigFloat}(3))
+    end
 
     # convex_hull (binary)
     @test_throws DimensionMismatch convex_hull(E, E3)
