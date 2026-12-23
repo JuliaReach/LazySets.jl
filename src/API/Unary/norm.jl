@@ -16,5 +16,7 @@ A real number representing the norm.
 
 The norm of a set is the norm of the enclosing ball (of the given ``p``-norm) of
 minimal volume that is centered in the origin.
+
+If `X` is empty, the result is `0`.
 """
 norm(::LazySet, ::Real=Inf)

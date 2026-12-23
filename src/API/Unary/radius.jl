@@ -16,6 +16,8 @@ A real number representing the radius.
 
 The radius of a set is the radius of the enclosing ball (of the given
 ``p``-norm) of minimal volume.
+
+If `X` is empty, the result is `0`.
 """
 radius(::LazySet, ::Real=Inf)
 function radius end

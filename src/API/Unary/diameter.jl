@@ -16,6 +16,8 @@ A real number representing the diameter.
 
 The diameter of a set is the diameter of the enclosing ball (of the given
 ``p``-norm) of minimal volume.
+
+If `X` is empty, the result is `0`.
 """
 diameter(::LazySet, ::Real=Inf)
 function diameter end
