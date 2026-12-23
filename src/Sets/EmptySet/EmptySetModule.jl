@@ -16,7 +16,7 @@ using ReachabilityBase.Iteration: EmptyIterator
                         sample, scale, scale!, ρ, σ, translate, translate!,
                         vertices, vertices_list, volume, cartesian_product,
                         convex_hull, difference, distance, intersection,
-                        isapprox, isdisjoint, isequivalent, ⊂, issubset,
+                        isdisjoint, isequivalent, ⊂, issubset,
                         linear_combination, minkowski_difference, minkowski_sum
 @reexport import ..LazySets: chebyshev_center_radius, constrained_dimensions,
                              linear_map_inverse, rationalize, triangulate
@@ -62,7 +62,6 @@ include("convex_hull.jl")
 include("difference.jl")
 include("distance.jl")
 include("intersection.jl")
-include("isapprox.jl")
 include("isdisjoint.jl")
 include("isequivalent.jl")
 include("isstrictsubset.jl")
