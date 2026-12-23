@@ -91,11 +91,15 @@ CurrentModule = LazySets.API
 * [`constraints`](@ref constraints(::LazySet))
 * `copy(::Universe)`
 * [`dim`](@ref dim(::LazySet))
+* [`high`](@ref high(::LazySet))
+* [`high`](@ref high(::LazySet, ::Int))
 * [`isbounded`](@ref isbounded(::LazySet))
 * [`isboundedtype`](@ref isboundedtype(::Type{<:LazySet}))
 * [`isempty`](@ref isempty(::LazySet))
 * [`isoperationtype`](@ref isoperationtype(::Type{<:LazySet}))
 * [`isuniversal`](@ref isuniversal(::LazySet))
+* [`low`](@ref low(::LazySet))
+* [`low`](@ref low(::LazySet, ::Int))
 * [`norm`](@ref norm(::LazySet, ::Real=Inf))
 * [`radius`](@ref radius(::LazySet, ::Real=Inf))
 * [`rationalize`](@ref rationalize(::LazySet))
@@ -164,11 +168,7 @@ Inherited from [`ConvexSet`](@ref):
 Inherited from [`AbstractPolyhedron`](@ref):
 * [`extrema`](@ref extrema(::LazySet))
 * [`extrema`](@ref extrema(::LazySet, ::Int))
-* [`high`](@ref high(::LazySet))
-* [`high`](@ref high(::LazySet, ::Int))
 * [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{<:LazySet}))
-* [`low`](@ref low(::LazySet))
-* [`low`](@ref low(::LazySet, ::Int))
 
 Inherited from [`AbstractPolyhedron`](@ref) but does not apply:
 * [`vertices_list`](@ref vertices_list(::AbstractPolyhedron))
