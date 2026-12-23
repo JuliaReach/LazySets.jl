@@ -302,6 +302,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test isidentical(E2, E)
     E2 = @inferred scale(N(0), E)
     @test isidentical(E2, E)
+    E2 = @inferred scale(big(1.0), E)  # numeric type is promoted
+    @test isidentical(E2, EmptySet{BigFloat}(2))
     # scale!
     E2 = copy(E)
     @inferred scale!(N(2), E2)
