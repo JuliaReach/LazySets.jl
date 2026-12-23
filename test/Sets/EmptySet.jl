@@ -183,7 +183,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test isidentical(E2, E3)
 
     # rectify
-    @test (@inferred rectify(E)) == E
+    E2 = @inferred rectify(E)
+    @test isidentical(E2, E)
 
     # reflect
     @test (@inferred reflect(E)) == E
