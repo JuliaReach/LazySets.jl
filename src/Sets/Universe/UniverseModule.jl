@@ -13,9 +13,9 @@ using ReachabilityBase.Distribution: reseed!
                         radius, rand, reflect, volume, exponential_map, in,
                         linear_map, permute, project, scale!, ρ, σ, translate,
                         translate!, cartesian_product, convex_hull, difference,
-                        distance, intersection, isapprox, isdisjoint,
-                        isequivalent, issubset, linear_combination,
-                        minkowski_difference, minkowski_sum
+                        distance, intersection, isdisjoint, isequivalent,
+                        issubset, linear_combination, minkowski_difference,
+                        minkowski_sum
 @reexport import ..LazySets: chebyshev_center_radius, constrained_dimensions,
                              linear_map_inverse, rationalize, tosimplehrep,
                              triangulate
@@ -62,7 +62,6 @@ include("convex_hull.jl")
 include("difference.jl")
 include("distance.jl")
 include("intersection.jl")
-include("isapprox.jl")
 include("isequivalent.jl")
 include("issubset.jl")
 include("linear_combination.jl")
