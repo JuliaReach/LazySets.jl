@@ -66,6 +66,13 @@ Undocumented implementations:
 * [`low`](@ref low(::LazySet))
 * [`low`](@ref low(::LazySet, ::Int))
 * [`norm`](@ref norm(::LazySet, ::Real=Inf))
+```@meta
+CurrentModule = LazySets
+```
+* [`polyhedron`](@ref polyhedron(::LazySet))
+```@meta
+CurrentModule = LazySets.API
+```
 * [`radius`](@ref radius(::LazySet, ::Real=Inf))
 * [`rationalize`](@ref rationalize(::LazySet))
 * [`rectify`](@ref rectify(::LazySet))
@@ -124,7 +131,6 @@ Inherited from [`LazySet`](@ref):
 
 Inherited from [`LazySet`](@ref) but does not apply:
 * [`constraints`](@ref constraints(::LazySet))
-* [`polyhedron`](@ref polyhedron(::LazySet))
 * [`tosimplehrep`](@ref tosimplehrep(::LazySet))
 * [`triangulate`](@ref triangulate(::LazySet))
 * [`triangulate_faces`](@ref triangulate_faces(::LazySet))
