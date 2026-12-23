@@ -384,11 +384,14 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws ArgumentError distance(E, E; p=N(1 // 2))
     v = @inferred distance(E, E)
     @test v === N(Inf)
+    Eb = EmptySet{BigFloat}(2)  # numeric type is promoted
+    for v in ((@inferred distance(E, Eb)), @inferred distance(Eb, E))
+        @test v isa BigFloat && v == Inf
+    end
     for X in (B1, U, B, Z)
-        v = @inferred distance(X, E)
-        @test v === N(Inf)
-        v = @inferred distance(E, X)
-        @test v === N(Inf)
+        for v in ((@inferred distance(X, E)), @inferred distance(E, X))
+            @test v === N(Inf)
+        end
     end
 
     # exact_sum
