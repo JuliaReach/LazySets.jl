@@ -17,7 +17,7 @@ Compute random samples from a set.
 
 ### Output
 
-If `X` is empty, an error is thrown.
+If `X` is empty and at least one sample is requested, an error is thrown.
 Otherwise, when `m` is passed, this function returns a vector of `m` random
 elements of `X`. If no `m` is passed, the alternative (convenience) version of
 this function returns a single random element of `X` (not in a vector).
