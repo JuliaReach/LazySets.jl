@@ -369,6 +369,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
         E2 = @inferred difference(E, X)
         @test isidentical(E2, E)
     end
+    Eb = EmptySet{BigFloat}(2)  # numeric type is promoted
+    for E2 in ((@inferred difference(E, Eb)), (@inferred difference(Eb, E)),
+               @inferred difference(E, Universe{BigFloat}(2)))
+        @test isidentical(E2, Eb)
+    end
     X = @inferred difference(B, E)
     @test X isa BallInf{N} && X == B
     U2 = @inferred difference(U, E)
