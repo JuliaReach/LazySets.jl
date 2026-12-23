@@ -248,7 +248,8 @@ end
 # `X` is nonempty, so the difference is empty
 for T in (:AbstractSingleton, :ZeroSet, :Universe)
     @eval @validate function minkowski_difference(∅::EmptySet, X::($T))
-        return ∅
+        N = promote_type(eltype(∅), eltype(X))
+        return EmptySet{N}(dim(∅))
     end
 end
 

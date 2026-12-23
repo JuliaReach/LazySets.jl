@@ -545,6 +545,17 @@ for N in @tN([Float64, Float32, Rational{Int}])
     end
     U2 = minkowski_difference(E, Pe)
     @test U2 isa Universe{N} && dim(U2) == 2
+    # numeric type is promoted
+    for X in (Bb, Universe{BigFloat}(2), ZeroSet{BigFloat}(2))
+        E2 = @inferred minkowski_difference(E, X)
+        @test isidentical(E2, Eb)
+    end
+    for X in (Eb, Bb)
+        U2 = @inferred minkowski_difference(X, E)
+        @test isidentical(U2, Universe{BigFloat}(2))
+    end
+    U2 = @inferred minkowski_difference(E, Eb)
+    @test isidentical(U2, Universe{BigFloat}(2))
 
     # minkowski_sum
     @test_throws DimensionMismatch minkowski_sum(E, E3)
