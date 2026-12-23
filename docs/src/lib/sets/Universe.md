@@ -99,20 +99,29 @@ CurrentModule = LazySets.API
 * [`isuniversal`](@ref isuniversal(::LazySet))
 * [`norm`](@ref norm(::LazySet, ::Real=Inf))
 * [`radius`](@ref radius(::LazySet, ::Real=Inf))
+* [`rationalize`](@ref rationalize(::LazySet))
 * [`rectify`](@ref rectify(::LazySet))
 * [`reflect`](@ref reflect(::LazySet))
+```@meta
+CurrentModule = LazySets
+```
+* [`tosimplehrep`](@ref tosimplehrep(::LazySet))
+```@meta
+CurrentModule = LazySets.API
+```
+* [`volume`](@ref volume(::LazySet))
 * [`distance`](@ref distance(::AbstractVector, ::LazySet))
 * [`exponential_map`](@ref exponential_map(::AbstractMatrix, ::LazySet))
 * [`in`](@ref in(::AbstractVector, ::LazySet))
 * [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))
 * [`project`](@ref project(::LazySet, ::AbstractVector{Int}))
-* [`rationalize`](@ref rationalize(::LazySet))
 * [`scale`](@ref scale(::Real, ::LazySet))
 * [`scale!`](@ref scale!(::Real, ::LazySet))
 * [`translate`](@ref translate(::LazySet, ::AbstractVector))
 * [`translate!`](@ref translate!(::LazySet, ::AbstractVector))
 * [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
 * [`convex_hull`](@ref convex_hull(::LazySet, ::LazySet))
+* [`difference`](@ref difference(::LazySet, ::LazySet))
 * [`distance`](@ref distance(::LazySet, ::LazySet))
 * [`intersection`](@ref intersection(::LazySet, ::LazySet))
 * [`isapprox`](@ref isapprox(::LazySet, ::LazySet))
@@ -137,16 +146,17 @@ Inherited from [`LazySet`](@ref):
 * [`ispolytopic`](@ref ispolytopic(::LazySet))
 * [`ispolytopictype`](@ref ispolytopictype(::Type{<:LazySet}))
 * [`polyhedron`](@ref polyhedron(::LazySet))
-* [`tosimplehrep`](@ref tosimplehrep(::LazySet))
-* [`triangulate`](@ref triangulate(::LazySet))
-* [`triangulate_faces`](@ref triangulate_faces(::LazySet))
-* [`vertices`](@ref vertices(::LazySet))
 * [`affine_map`](@ref affine_map(::AbstractMatrix, ::LazySet, ::AbstractVector))
 * [`is_interior_point`](@ref is_interior_point(::AbstractVector, ::LazySet))
 * [`sample`](@ref sample(::LazySet, ::Int=1))
 * [`exact_sum`](@ref exact_sum(::LazySet, ::LazySet))
 * [`==`](@ref ==(::LazySet, ::LazySet))
 * [`⊂`](@ref ⊂(::LazySet, ::LazySet))
+
+Inherited from [`LazySet`](@ref) but does not apply:
+* [`triangulate`](@ref triangulate(::LazySet))
+* [`triangulate_faces`](@ref triangulate_faces(::LazySet))
+* [`vertices`](@ref vertices(::LazySet))
 
 Inherited from [`ConvexSet`](@ref):
 * [`isconvextype`](@ref isconvextype(::Type{<:LazySet}))
@@ -159,4 +169,6 @@ Inherited from [`AbstractPolyhedron`](@ref):
 * [`ispolyhedraltype`](@ref ispolyhedraltype(::Type{<:LazySet}))
 * [`low`](@ref low(::LazySet))
 * [`low`](@ref low(::LazySet, ::Int))
+
+Inherited from [`AbstractPolyhedron`](@ref) but does not apply:
 * [`vertices_list`](@ref vertices_list(::AbstractPolyhedron))

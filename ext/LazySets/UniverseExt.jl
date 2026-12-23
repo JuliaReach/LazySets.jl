@@ -32,11 +32,12 @@ function rectify(U::Universe)
     return HPolyhedron(clist)
 end
 
-function scale(α::Real, U::Universe{N}) where {N}
+function scale(α::Real, U::Universe)
+    N = promote_type(typeof(α), eltype(U))
     if iszero(α)
         return ZeroSet{N}(dim(U))
     end
-    return U
+    return Universe{N}(dim(U))
 end
 
 function _difference_universe2(X::LazySet, U::Universe)
@@ -45,9 +46,9 @@ function _difference_universe2(X::LazySet, U::Universe)
 end
 
 function _minkowski_difference_universe2(X::LazySet, U::Universe)
-    if isuniversal(X)
-        return U
-    end
     N = promote_type(eltype(X), eltype(U))
+    if isuniversal(X)
+        return Universe{N}(dim(U))
+    end
     return EmptySet{N}(dim(U))
 end

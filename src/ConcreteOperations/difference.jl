@@ -116,5 +116,6 @@ end
 end
 
 @validate function difference(U::Universe, ∅::EmptySet)
-    return _difference_emptyset2(U, ∅)
+    N = promote_type(eltype(U), eltype(∅))
+    return Universe{N}(dim(U))
 end
