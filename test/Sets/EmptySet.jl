@@ -441,6 +441,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # isequal
     @test @inferred E == EmptySet{N}(2)
+    @test (@inferred E == Eb) && (@inferred Eb == E)  # different numeric types
     @test (@inferred E != E3) && (@inferred E3 != E) && (@inferred E != B) && @inferred B != E
 
     # isequivalent
