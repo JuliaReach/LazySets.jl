@@ -24,7 +24,8 @@ function _difference(X, Y)
     return error()
 end
 
-@validate function difference(X::Interval{N}, H::HalfSpace) where {N}
+@validate function difference(X::Interval, H::HalfSpace)
+    N = promote_type(eltype(X), eltype(H))
     if H.a[1] < zero(N)
         # half-space is a lower bound
         l = low(H, 1)
@@ -40,7 +41,7 @@ end
     else
         # half-space is an upper bound
         h = high(H, 1)
-        if h < -_min(X)
+        if h < _min(X)
             # no effect
             return X
         elseif h >= _max(X)
