@@ -11,10 +11,36 @@ in general not convex.
 
 ### Algorithm
 
-This implementation uses `IntervalArithmetic.setdiff`.
+In one dimension, the (at most two) parts of `X` to the left and to the right of
+`Y` are computed directly.
+
+In higher dimensions, this implementation uses `IntervalArithmetic.setdiff` and
+requires the package `IntervalBoxes`.
 """
 @validate function difference(X::AbstractHyperrectangle, Y::AbstractHyperrectangle)
+    if dim(X) == 1
+        return _difference_1d(X, Y)
+    end
     return _difference(X, Y)
+end
+
+function _difference_1d(X::AbstractHyperrectangle, Y::AbstractHyperrectangle)
+    N = promote_type(eltype(X), eltype(Y))
+    lx, hx = extrema(X, 1)
+    ly, hy = extrema(Y, 1)
+    pieces = Vector{Hyperrectangle{N,Vector{N},Vector{N}}}()
+    if lx < ly
+        # part to the left of `Y`
+        push!(pieces, Hyperrectangle(; low=N[lx], high=N[min(hx, ly)]))
+    end
+    if hy < hx
+        # part to the right of `Y`
+        push!(pieces, Hyperrectangle(; low=N[max(lx, hy)], high=N[hx]))
+    end
+    if isempty(pieces)
+        return EmptySet{N}(1)
+    end
+    return UnionSetArray(pieces)
 end
 
 # see ext/LazySetsIntervalBoxesExt.jl
