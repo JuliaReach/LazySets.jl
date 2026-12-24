@@ -4,6 +4,9 @@ using ReachabilityBase.Comparison: isidentical, set_rtol, _rtol
 @static if isdefined(Main, :GeometryBasics)
     import GeometryBasics
 end
+@static if isdefined(Main, :IntervalBoxes)
+    import IntervalBoxes
+end
 @static if isdefined(Main, :Polyhedra)
     import Polyhedra
 end
