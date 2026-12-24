@@ -150,6 +150,7 @@ Undocumented implementations:
 ```@meta
 CurrentModule = LazySets
 ```
+* [`generators`](@ref generators(::AbstractZonotope))
 * [`genmat`](@ref genmat(::AbstractZonotope))
 ```@meta
 CurrentModule = LazySets.API
@@ -235,7 +236,6 @@ Inherited from [`AbstractZonotope`](@ref):
 * [`togrep`](@ref togrep(::AbstractZonotope))
 
 Inherited from [`AbstractHyperrectangle`](@ref):
-* [`generators`](@ref generators(::AbstractHyperrectangle))
 * [`is_interior_point`](@ref is_interior_point(::AbstractVector, ::LazySet))
 * [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
 

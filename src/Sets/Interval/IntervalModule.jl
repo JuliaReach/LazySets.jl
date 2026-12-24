@@ -6,6 +6,7 @@ using ..LazySets: LazySet, AbstractHyperrectangle, _witness_result_empty,
                   @validate, @validate_commutative
 import IntervalArithmetic as IA
 using Random: AbstractRNG, GLOBAL_RNG
+using ReachabilityBase.Arrays: SingleEntryVector
 using ReachabilityBase.Comparison: isapproxzero, _isapprox, _leq
 using ReachabilityBase.Distribution: reseed!
 
@@ -16,8 +17,9 @@ using ReachabilityBase.Distribution: reseed!
                         ρ, σ, translate, vertices_list, volume, distance,
                         isapprox, isdisjoint, isequivalent, ⊂, issubset,
                         minkowski_sum
-@reexport import ..LazySets: chebyshev_center_radius, genmat, isflat, ngens,
-                             radius_hyperrectangle, rationalize, split
+@reexport import ..LazySets: chebyshev_center_radius, generators, genmat,
+                             isflat, ngens, radius_hyperrectangle, rationalize,
+                             split
 import Base: ==, convert, copy
 @reexport using ..API
 
@@ -68,6 +70,7 @@ include("issubset.jl")
 include("minkowski_sum.jl")
 
 include("chebyshev_center_radius.jl")
+include("generators.jl")
 include("genmat.jl")
 include("ngens.jl")
 include("radius_hyperrectangle.jl")

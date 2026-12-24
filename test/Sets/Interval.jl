@@ -138,10 +138,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test res isa Tuple{N,N} && res[1] == N(0) && res[2] == N(2)
 
     # generators
-    @test collect(@inferred generators(X)) == [N[1]]
+    @test isidentical((@inferred generators(X)), [SingleEntryVector(1, 1, N(1))])
     # degenerate case
-    gens = collect(@inferred generators(X0))
-    @test gens isa Vector{SingleEntryVector{N}} && isempty(gens)
+    @test isidentical((@inferred generators(X0)), SingleEntryVector{N}[])
 
     # genmat
     @test isidentical((@inferred genmat(X)), hcat(N[1]))
