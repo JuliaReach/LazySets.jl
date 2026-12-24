@@ -61,6 +61,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
     M = hcat(N[1])
     Y = @inferred convert(Interval, M * X)
     @test isidentical(Y, X)
+    # from convex union
+    Y = UnionSet(Interval(N(0), N(1)), Interval(N(1 // 2), N(2)))
+    @test isidentical(convert(Interval, Y), X)
+    Y = UnionSetArray([Interval(N(1), N(2)), Interval(N(0), N(1))])
+    @test isidentical(convert(Interval, Y), X)
     # from non-convex set
     Y = UnionSet(Interval(1, 2), Interval(3, 4))
     @test_throws AssertionError convert(Interval, Y)

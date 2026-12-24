@@ -146,6 +146,33 @@ for N in @tN([Float64, Float32, Rational{Int}])
     Uarr = UnionSetArray([X, B1])
     @test isbounded(Uarr) && !isboundedtype(typeof(Uarr))
 
+    # convexity in 1D (precise; in higher dimensions the answer is `false`)
+    I01, I12, I23 = Interval(N(0), N(1)), Interval(N(1), N(2)), Interval(N(2), N(3))
+    E1 = EmptySet{N}(1)
+    @test isconvex(UnionSet(Interval(N(0), N(2)), Interval(N(1), N(3))))  # overlapping
+    @test isconvex(UnionSet(I01, I12))  # touching
+    @test !isconvex(UnionSet(I01, I23))  # gap
+    @test isconvex(UnionSet(E1, I23)) && isconvex(UnionSet(E1, E1))  # empty sets
+    # nonconvex set (conservative answer, although the union is convex)
+    @test !isconvex(UnionSet(UnionSet(I01, I23), I12))
+    @test !isconvex(UnionSetArray([UnionSetArray([I01, I23]), I12]))
+    @test isconvex(UnionSet(UnionSet(I01, I12), I23))  # nested
+    @test isconvex(UnionSetArray([I23, I01, I12]))  # unsorted, chained
+    @test !isconvex(UnionSetArray([I23, I01, Interval(N(4), N(5))]))
+    @test isconvex(UnionSetArray([E1, I12])) && isconvex(UnionSetArray([E1]))
+    # rays (unbounded sets)
+    Hl, Hr = HalfSpace(N[1], N(1)), HalfSpace(N[-1], N(-2))  # x ≤ 1, x ≥ 2
+    @test isconvex(UnionSet(Hl, I12)) && isconvex(UnionSetArray([Hl, I12, Hr]))
+    @test !isconvex(UnionSet(Hl, Hr)) && !isconvex(UnionSet(Hl, I23))
+    @test isconvex(UnionSet(Hl, HalfSpace(N[-1], N(0))))  # x ≤ 1 or x ≥ 0: universe
+    @test !isconvextype(typeof(UnionSet(I01, I12)))
+    @test !isconvextype(typeof(UnionSetArray([I01, I12])))
+    if N == Float64
+        # gap below the tolerance
+        @test isconvex(UnionSet(I01, Interval(1 + 1e-12, 2.0)))
+        @test isconvex(UnionSetArray([I01, Interval(1 + 1e-12, 2.0)]))
+    end
+
     # ispolyhedral (conservative answer)
     @test !ispolyhedral(UXY)
     X = BallInf(N[1, 1], N(1))
