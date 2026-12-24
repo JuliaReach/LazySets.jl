@@ -1,4 +1,4 @@
 @validate function in(v::AbstractVector, X::Interval)
     e = @inbounds v[1]
-    return IA.in_interval(e, X.dat)
+    return _leq(_min(X), e) && _leq(e, _max(X))
 end

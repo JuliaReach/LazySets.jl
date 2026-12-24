@@ -335,6 +335,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test (@inferred N[1] ∈ X) && N[2] ∈ X && N[3] ∉ X
     # number in interval is invalid
     @test_throws MethodError N(1) ∈ X
+    # tolerance
+    if N == Float64
+        @test N[2 + 1e-9] ∈ X && N[-1e-9] ∈ X
+        @test N[2 + 1e-3] ∉ X && N[-1e-3] ∉ X
+    end
 
     # is_interior_point
     @test_throws DimensionMismatch is_interior_point(N[0, 0], X)
@@ -602,8 +607,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
         Y = Interval(2.0 + 1e-9, 3.0)
         @test !(@inferred isdisjoint(X, Y))
         res, w = isdisjoint(X, Y, true)
-        # TODO ∈ and isdisjoint should be consistent
-        @test_broken !res && w isa Vector{N} && w ∈ X && w ∈ Y
+        @test !res && w isa Vector{N} && w ∈ X && w ∈ Y
         r = _rtol(N)
         @assert r > N(1e-10) "default tolerance changed; adapt test"
         set_rtol(N, N(1e-10))
@@ -659,6 +663,12 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # promotion
     res, w = ⊂(X, Interval(BigFloat(0), BigFloat(2)), Val(true))
     @test !res && w isa Vector{BigFloat} && isempty(w)
+    # tolerance
+    if N == Float64
+        for Y in (Interval(-1e-9, 2.0), Interval(0.0, 2 + 1e-9))
+            @test !(X ⊂ Y) && !(Y ⊂ X)
+        end
+    end
 
     # issubset
     @test_throws DimensionMismatch X ⊆ S2
@@ -677,6 +687,12 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # promotion
     res, w = ⊆(X, Interval(BigFloat(-1), BigFloat(2)), Val(true))
     @test res && w isa Vector{BigFloat} && isempty(w)
+    # tolerance
+    if N == Float64
+        for Y in (Interval(1e-9, 2.0), Interval(0.0, 2 - 1e-9))
+            @test X ⊆ Y
+        end
+    end
 
     # linear_combination
     @test_throws DimensionMismatch linear_combination(X, S2)
