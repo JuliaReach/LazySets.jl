@@ -282,6 +282,32 @@ function constraints_list(H::AbstractHyperrectangle)
     return _constraints_list_hyperrectangle(H)
 end
 
+"""
+# Extended help
+
+    tosimplehrep(H::AbstractHyperrectangle)
+
+### Output
+
+The tuple `(A, b)` where `A` is the dense ``2n × n`` matrix ``[I; -I]`` and `b`
+is the vector ``[h; -l]``, where ``l`` and ``h`` are the lower and upper bounds
+of `H` and ``n`` is the dimension of `H`. The order of the constraints is the
+same as in `constraints_list`.
+"""
+function tosimplehrep(H::AbstractHyperrectangle)
+    N = eltype(H)
+    n = dim(H)
+    A = zeros(N, 2 * n, n)
+    b = Vector{N}(undef, 2 * n)
+    @inbounds for i in 1:n
+        A[i, i] = one(N)
+        A[i + n, i] = -one(N)
+        b[i] = high(H, i)
+        b[i + n] = -low(H, i)
+    end
+    return (A, b)
+end
+
 function _constraints_list_hyperrectangle(H::LazySet{N}) where {N}
     n = dim(H)
     constraints = Vector{HalfSpace{N,SingleEntryVector{N}}}(undef, 2 * n)

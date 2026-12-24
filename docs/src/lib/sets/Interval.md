@@ -206,7 +206,6 @@ Inherited from [`LazySet`](@ref):
 * [`ispolytopic`](@ref ispolytopic(::LazySet))
 * [`ispolytopictype`](@ref ispolytopictype(::Type{<:LazySet}))
 * [`polyhedron`](@ref polyhedron(::LazySet))
-* [`tosimplehrep`](@ref tosimplehrep(::LazySet))
 * [`triangulate`](@ref triangulate(::LazySet))
 * [`vertices`](@ref vertices(::LazySet))
 * [`sample`](@ref sample(::LazySet, ::Int))
@@ -236,6 +235,7 @@ Inherited from [`AbstractZonotope`](@ref):
 * [`togrep`](@ref togrep(::AbstractZonotope))
 
 Inherited from [`AbstractHyperrectangle`](@ref):
+* [`tosimplehrep`](@ref tosimplehrep(::AbstractHyperrectangle))
 * [`is_interior_point`](@ref is_interior_point(::AbstractVector, ::LazySet))
 * [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
 

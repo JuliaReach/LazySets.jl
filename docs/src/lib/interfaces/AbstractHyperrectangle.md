@@ -93,6 +93,12 @@ CurrentModule = LazySets
 ```@docs
 reflect(::AbstractHyperrectangle)
 ```
+```@docs; canonical=false
+tosimplehrep(::LazySet)
+```
+```@docs
+tosimplehrep(::AbstractHyperrectangle)
+```
 ```@meta
 CurrentModule = LazySets.API
 ```
@@ -268,7 +274,6 @@ Inherited from [`LazySet`](@ref):
 * [`ispolytopictype`](@ref ispolytopictype(::Type{<:LazySet}))
 * [`polyhedron`](@ref polyhedron(::LazySet))
 * [`rationalize`](@ref rationalize(::LazySet))
-* [`tosimplehrep`](@ref tosimplehrep(::LazySet))
 * [`triangulate`](@ref triangulate(::LazySet))
 * [`triangulate_faces`](@ref triangulate_faces(::LazySet))
 * [`vertices`](@ref vertices(::LazySet))

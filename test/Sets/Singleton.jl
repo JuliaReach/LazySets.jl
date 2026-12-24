@@ -234,8 +234,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # tosimplehrep
     A, b = @inferred tosimplehrep(S)
-    @test A isa Matrix{N} && b isa Vector{N} && size(A) == (4, 2) && length(b) == 4
-    # no precise test here; the `tosimplehrep` implementation is tested elsewhere
+    @test isidentical(A, N[1 0; 0 1; -1 0; 0 -1]) && isidentical(b, N[2, -1, -2, 1])
 
     # triangulate_faces
     @test_throws DimensionMismatch triangulate_faces(S)

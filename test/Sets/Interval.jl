@@ -271,8 +271,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # tosimplehrep
     A, b = @inferred tosimplehrep(X)
-    @test A isa Matrix{N} && b isa Vector{N}
-    @test (A == hcat(N[1, -1]) && b == N[2, 0]) || (A == hcat(N[-1, 1]) && b == N[0, 2])
+    @test isidentical(A, hcat(N[1, -1])) && isidentical(b, N[2, 0])
 
     # triangulate
     @static if isdefined(@__MODULE__, :MiniQhull)
