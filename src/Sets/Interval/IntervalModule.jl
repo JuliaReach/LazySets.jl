@@ -3,7 +3,7 @@ module IntervalModule
 using Reexport: @reexport
 
 using ..LazySets: LazySet, AbstractHyperrectangle, _witness_result_empty,
-                  @validate
+                  @validate, @validate_commutative
 import IntervalArithmetic as IA
 using Random: AbstractRNG, GLOBAL_RNG
 using ReachabilityBase.Comparison: isapproxzero, _isapprox, _leq

@@ -313,10 +313,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # distance (between point and set)
     @test_throws DimensionMismatch distance(X, N[0, 0])
     @test_throws ArgumentError distance(X, N[0]; p=N(1 // 2))
-    for (x, v) in ((N[1], N(0)), (N[4], N(2)))
-        for res in ((@inferred distance(X, x)), @inferred distance(x, X))
-            @test res isa ((N <: AbstractFloat) ? N : Float64)
-            @test res == v
+    # inside, at the lower bound (`low(X)` is `-0.0`), right, left
+    for (x, v) in ((N[1], N(0)), (N[0], N(0)), (N[4], N(2)), (N[-1], N(1)))
+        for res in ((@inferred distance(X, x)), (@inferred distance(x, X)),
+                    @inferred distance(x, X; p=N(1)))
+            @test res === v
         end
     end
     # promotion
@@ -519,7 +520,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch distance(X, S2)
     @test_throws DimensionMismatch distance(S2, X)
     @test_throws ArgumentError distance(X, X; p=N(1 // 2))
-    for (Y, v) in ((Interval(N(-1), N(1)), N(0)), (Interval(N(4), N(5)), N(2)))
+    # overlapping, touching at the lower bound (`low(X)` is `-0.0`), disjoint
+    for (Y, v) in ((Interval(N(-1), N(1)), N(0)), (Interval(N(-1), N(0)), N(0)),
+                   (Interval(N(4), N(5)), N(2)))
         for res in ((@inferred distance(X, Y)), @inferred distance(Y, X))
             @test res === v
         end
