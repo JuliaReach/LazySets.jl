@@ -150,10 +150,18 @@ Undocumented implementations:
 * [`high`](@ref high(::LazySet, ::Int))
 * [`high`](@ref high(::LazySet))
 * [`isoperationtype`](@ref isoperationtype(::Type{<:LazySet}))
+```@meta
+CurrentModule = LazySets
+```
+* [`isflat`](@ref isflat(::AbstractHyperrectangle, ::Int))
+```@meta
+CurrentModule = LazySets.API
+```
 * [`low`](@ref low(::LazySet, ::Int))
 * [`low`](@ref low(::LazySet))
 * [`norm`](@ref norm(::LazySet, ::Real))
 * [`radius`](@ref radius(::LazySet, ::Real))
+* [`rationalize`](@ref rationalize(::LazySet))
 * [`reflect`](@ref reflect(::LazySet))
 * [`volume`](@ref volume(::LazySet))
 * [`affine_map`](@ref affine_map(::AbstractMatrix, ::LazySet, ::AbstractVector))
@@ -181,6 +189,7 @@ CurrentModule = LazySets
 Inherited from [`LazySet`](@ref):
 * [`concretize`](@ref concretize(::LazySet))
 * [`constraints`](@ref constraints(::LazySet))
+* [`convex_hull`](@ref convex_hull(::LazySet))
 * [`eltype`](@ref eltype(::Type{<:LazySet}))
 * [`isconvex`](@ref isconvex(::LazySet))
 * [`isoperation`](@ref isoperation(::LazySet))
@@ -188,13 +197,13 @@ Inherited from [`LazySet`](@ref):
 * [`ispolytopic`](@ref ispolytopic(::LazySet))
 * [`ispolytopictype`](@ref ispolytopictype(::Type{<:LazySet}))
 * [`polyhedron`](@ref polyhedron(::LazySet))
-* [`rationalize`](@ref rationalize(::LazySet))
 * [`tosimplehrep`](@ref tosimplehrep(::LazySet))
+* [`triangulate`](@ref triangulate(::LazySet))
 * [`vertices`](@ref vertices(::LazySet))
 * [`sample`](@ref sample(::LazySet, ::Int))
+* [`exact_sum`](@ref exact_sum(::LazySet, ::LazySet))
 
 Inherited from [`LazySet`](@ref) but does not apply:
-* [`triangulate`](@ref triangulate(::LazySet))
 * [`triangulate_faces`](@ref triangulate_faces(::LazySet))
 
 Inherited from [`AbstractPolyhedron`](@ref):
@@ -220,6 +229,9 @@ Inherited from [`AbstractZonotope`](@ref):
 Inherited from [`AbstractHyperrectangle`](@ref):
 * [`generators`](@ref generators(::AbstractHyperrectangle))
 * [`genmat`](@ref genmat(::AbstractHyperrectangle))
-* [`isflat`](@ref isflat(::AbstractHyperrectangle, ::Int))
+* [`distance`](@ref distance(::AbstractVector, ::LazySet))
 * [`is_interior_point`](@ref is_interior_point(::AbstractVector, ::LazySet))
 * [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
+
+Inherited from [`AbstractHyperrectangle`](@ref) but does not apply:
+* [`area`](@ref area(::LazySet))

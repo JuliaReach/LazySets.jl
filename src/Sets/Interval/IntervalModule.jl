@@ -18,7 +18,7 @@ using ReachabilityBase.Distribution: reseed!
                         minkowski_sum
 @reexport import ..LazySets: chebyshev_center_radius, isflat, ngens,
                              radius_hyperrectangle, rationalize, split
-import Base: ==, convert, min, max
+import Base: ==, convert, copy
 @reexport using ..API
 
 export Interval
@@ -30,6 +30,7 @@ include("center.jl")
 # include("complement.jl")
 include("constraints_list.jl")
 include("convex_hull.jl")
+include("copy.jl")
 include("diameter.jl")
 include("dim.jl")
 include("extrema.jl")
