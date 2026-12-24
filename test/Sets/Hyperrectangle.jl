@@ -397,6 +397,17 @@ for N in @tN([Float64, Float32, Rational{Int}])
                   @inferred distance(x, y; p=p)
         end
     end
+    # 1D case (result is a floating-point number, as in higher dimensions)
+    T = float(N)
+    for (x, d) in [(N[3], 2), (N[-2], 1), (N[0], 0), (N[1], 0), (N[-1], 0)]
+        @test isidentical((@inferred distance(x, H1)), T(d))
+        @test isidentical((@inferred distance(H1, x; p=N(1))), T(d))
+    end
+    # promotion
+    @test isidentical((@inferred distance([5, 1], H)), T(3))
+    @test isidentical((@inferred distance(BigFloat[5, 1], H; p=N(1))), BigFloat(3))
+    @test isidentical((@inferred distance([3], H1)), T(2))
+    @test isidentical((@inferred distance(BigFloat[3], H1)), BigFloat(2))
 
     # exponential_map
     @test_throws DimensionMismatch exponential_map(ones(N, 1, 1), H)
@@ -611,6 +622,13 @@ for N in @tN([Float64, Float32, Rational{Int}])
     for p in N[1, 2, Inf]
         @test (@inferred distance(H, H2; p=p)) == (@inferred distance(H2, H; p=p)) ==
               @inferred distance(x, y; p=p)
+    end
+    # 1D case (result is a floating-point number, as in higher dimensions)
+    T = float(N)
+    for (c, d) in [(N(4), 2), (N(-5), 3), (N(2), 0), (N(1), 0), (N(0), 0)]
+        H1b = Hyperrectangle([c], N[1])
+        @test isidentical((@inferred distance(H1, H1b)), T(d))
+        @test isidentical((@inferred distance(H1b, H1; p=N(1))), T(d))
     end
 
     # exact_sum

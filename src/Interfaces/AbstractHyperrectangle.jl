@@ -665,30 +665,30 @@ end
 end
 
 @validate_commutative function distance(x::AbstractVector, H::AbstractHyperrectangle; p::Real=2)
-    # compute closest point
-    y = similar(x)
-    outside = false
+    if dim(H) == 1
+        return _distance_1d(x, H)
+    end
+
+    # compute the distance to `H` in each dimension
+    N = promote_type(eltype(x), eltype(H))
+    d = similar(x, N)
     @inbounds for i in eachindex(x)
-        ci = center(H, i)
-        ri = radius_hyperrectangle(H, i)
-        d = x[i] - ci
-        if abs(d) <= ri
-            # point is inside in the projection → y[i] is x[i]
-            y[i] = x[i]
-        else
-            # point is outside in the projection → y[i] is on the border
-            y[i] = ci + sign_cadlag(d) * ri
-            outside = true
-        end
+        di = abs(x[i] - center(H, i)) - radius_hyperrectangle(H, i)
+        d[i] = max(di, zero(N))
     end
+    return norm(d, p)
+end
 
-    if !outside
-        # point is inside
-        N = eltype(norm(x, p))  # help with type inference; TODO get inferred type w/o function call
-        return zero(N)
-    end
-
-    return distance(x, y; p=p)
+# in 1D, all p-norms coincide
+function _distance_1d(x::AbstractVector, H::AbstractHyperrectangle)
+    v = @inbounds x[1]
+    l, h = extrema(H, 1)
+    d = max(l - v, v - h)
+    # `max` also turns `-0.0` into `0.0`
+    d = max(d, zero(d))
+    # the general case computes a `norm`, which always returns a floating-point
+    # number; use `float` for the same result type (type stability)
+    return float(d)
 end
 
 """
