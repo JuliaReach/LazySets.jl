@@ -144,7 +144,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test gens isa Vector{SingleEntryVector{N}} && isempty(gens)
 
     # genmat
-    @test (@inferred genmat(X)) == hcat(N[1])
+    @test isidentical((@inferred genmat(X)), hcat(N[1]))
     # degenerate case
     gens = @inferred genmat(X0)
     @test isidentical(gens, Matrix{N}(undef, 1, 0))

@@ -147,6 +147,13 @@ Undocumented implementations:
 * [`dim`](@ref dim(::LazySet))
 * [`extrema`](@ref extrema(::LazySet))
 * [`extrema`](@ref extrema(::LazySet, ::Int))
+```@meta
+CurrentModule = LazySets
+```
+* [`genmat`](@ref genmat(::AbstractZonotope))
+```@meta
+CurrentModule = LazySets.API
+```
 * [`high`](@ref high(::LazySet, ::Int))
 * [`high`](@ref high(::LazySet))
 * [`isoperationtype`](@ref isoperationtype(::Type{<:LazySet}))
@@ -229,7 +236,6 @@ Inherited from [`AbstractZonotope`](@ref):
 
 Inherited from [`AbstractHyperrectangle`](@ref):
 * [`generators`](@ref generators(::AbstractHyperrectangle))
-* [`genmat`](@ref genmat(::AbstractHyperrectangle))
 * [`is_interior_point`](@ref is_interior_point(::AbstractVector, ::LazySet))
 * [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
 

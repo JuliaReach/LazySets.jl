@@ -16,7 +16,7 @@ using ReachabilityBase.Distribution: reseed!
                         ρ, σ, translate, vertices_list, volume, distance,
                         isapprox, isdisjoint, isequivalent, ⊂, issubset,
                         minkowski_sum
-@reexport import ..LazySets: chebyshev_center_radius, isflat, ngens,
+@reexport import ..LazySets: chebyshev_center_radius, genmat, isflat, ngens,
                              radius_hyperrectangle, rationalize, split
 import Base: ==, convert, copy
 @reexport using ..API
@@ -68,6 +68,7 @@ include("issubset.jl")
 include("minkowski_sum.jl")
 
 include("chebyshev_center_radius.jl")
+include("genmat.jl")
 include("ngens.jl")
 include("radius_hyperrectangle.jl")
 include("split.jl")
