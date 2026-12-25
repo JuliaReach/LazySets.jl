@@ -1,6 +1,6 @@
 import LazySets
 
-using LazySets: @validate
+using LazySets: @validate, radius
 using LazySets.EmptySetModule: EmptySet
 using LazySets.HalfSpaceModule: HalfSpace
 using LazySets.HyperrectangleModule: Hyperrectangle
@@ -9,7 +9,8 @@ using LazySets.ZonotopeModule: Zonotope
 using LazySets: UnionSet
 using ReachabilityBase.Arrays: SingleEntryVector
 using ReachabilityBase.Comparison: isapproxzero
-import LazySets.IntervalModule: _constraints_list_Vector, _linear_map_zonotope
+import LazySets.IntervalModule: _affine_map_zonotope, _constraints_list_Vector,
+                                _linear_map_zonotope
 import LazySets.API: cartesian_product, complement, constraints_list,
                      difference, intersection, minkowski_difference
 
@@ -143,15 +144,30 @@ end
 function _linear_map_zonotope(M::AbstractMatrix, X::Interval)
     nout = size(M, 1)
     cx = _center(X)
-    gx = cx - _min(X)
+    gx = radius(X)
     N = promote_type(eltype(M), eltype(X))
     c = Vector{N}(undef, nout)
-    gen = Matrix{N}(undef, nout, 1)
+    G = Matrix{N}(undef, nout, 1)
     @inbounds for i in 1:nout
         c[i] = M[i, 1] * cx
-        gen[i] = M[i, 1] * gx
+        G[i] = M[i, 1] * gx
     end
-    return Zonotope(c, gen)
+    return Zonotope(c, G)
+end
+
+# same as `_linear_map_zonotope` but also adds `v` to the center
+function _affine_map_zonotope(M::AbstractMatrix, X::Interval, v::AbstractVector)
+    nout = size(M, 1)
+    cx = _center(X)
+    gx = radius(X)
+    N = promote_type(eltype(M), eltype(X), eltype(v))
+    c = Vector{N}(undef, nout)
+    G = Matrix{N}(undef, nout, 1)
+    @inbounds for i in 1:nout
+        c[i] = M[i, 1] * cx + v[i]
+        G[i] = M[i, 1] * gx
+    end
+    return Zonotope(c, G)
 end
 
 """

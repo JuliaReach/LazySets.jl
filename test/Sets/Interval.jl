@@ -312,6 +312,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test isidentical(Y, Xb)
     Y = affine_map(ones(BigFloat, 2, 1), X, BigFloat[1, 2])
     @test Y isa LazySet{BigFloat} && isequivalent(Y, LineSegment(N[1, 2], N[3, 4]))
+    Y = affine_map(ones(N, 2, 1), X, BigFloat[1, 2])
+    @test Y isa LazySet{BigFloat} && isequivalent(Y, LineSegment(N[1, 2], N[3, 4]))
 
     # distance (between point and set)
     @test_throws DimensionMismatch distance(X, N[0, 0])
