@@ -308,6 +308,28 @@ function tosimplehrep(H::AbstractHyperrectangle)
     return (A, b)
 end
 
+"""
+# Extended help
+
+    isuniversal(H::AbstractHyperrectangle, [witness]::Val{W}=Val(false)) where {W}
+
+### Algorithm
+
+A witness is obtained by copying the center and moving it beyond the upper
+bound in the first dimension.
+"""
+function isuniversal(H::AbstractHyperrectangle, ::Val{W}=Val(false)) where {W}
+    if W
+        N = eltype(H)
+        # copy into a `Vector`, which also works for immutable (e.g., static) centers
+        w = copyto!(Vector{N}(undef, dim(H)), center(H))
+        @inbounds w[1] += radius_hyperrectangle(H, 1) + one(N)
+        return (false, w)
+    else
+        return false
+    end
+end
+
 function _constraints_list_hyperrectangle(H::LazySet{N}) where {N}
     n = dim(H)
     constraints = Vector{HalfSpace{N,SingleEntryVector{N}}}(undef, 2 * n)

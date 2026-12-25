@@ -117,7 +117,6 @@ Inherited from [`AbstractCentrallySymmetricPolytope`](@ref):
 * [`an_element`](@ref an_element(::AbstractCentrallySymmetricPolytope))
 * [`dim`](@ref dim(::LazySet))
 * [`isempty`](@ref isempty(::LazySet))
-* [`isuniversal`](@ref isuniversal(::AbstractCentrallySymmetricPolytope, ::Val{W}=Val(false)) where {W})
 
 Inherited from [`AbstractZonotope`](@ref):
 * [`order`](@ref order(::AbstractZonotope))
@@ -139,6 +138,7 @@ Inherited from [`AbstractHyperrectangle`](@ref):
 * [`high`](@ref high(::LazySet, ::Int))
 * [`isflat`](@ref isflat(::Hyperrectangle))
 * [`isflat`](@ref isflat(::AbstractHyperrectangle, ::Int))
+* [`isuniversal`](@ref isuniversal(::AbstractHyperrectangle, ::Val{W}=Val(false)) where {W})
 * [`low`](@ref low(::LazySet))
 * [`low`](@ref low(::LazySet, ::Int))
 * [`ngens`](@ref ngens(::AbstractHyperrectangle))

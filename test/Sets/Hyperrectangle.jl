@@ -267,6 +267,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @inferred (Y -> isuniversal(Y, true))(H)  # `Bool` witness flag works and is type-stable
     res, w = @inferred isuniversal(H, Val(true))
     @test !res && w isa Vector{N} && w ∉ H
+    @static if isdefined(@__MODULE__, :StaticArrays)
+        Hs = Hyperrectangle(SA[N(1), N(-1)], SA[N(1), N(2)])
+        res, w = @inferred isuniversal(Hs, Val(true))
+        @test !res && w isa Vector{N} && w ∉ Hs
+    end
 
     # low
     res = @inferred low(H)

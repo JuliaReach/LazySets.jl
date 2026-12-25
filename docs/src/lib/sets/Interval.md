@@ -158,6 +158,7 @@ CurrentModule = LazySets.API
 * [`high`](@ref high(::LazySet, ::Int))
 * [`high`](@ref high(::LazySet))
 * [`isoperationtype`](@ref isoperationtype(::Type{<:LazySet}))
+* [`isuniversal`](@ref isuniversal(::LazySet))
 ```@meta
 CurrentModule = LazySets
 ```
@@ -229,7 +230,6 @@ Inherited from [`AbstractPolytope`](@ref):
 
 Inherited from [`AbstractCentrallySymmetricPolytope`](@ref):
 * [`isempty`](@ref isempty(::LazySet))
-* [`isuniversal`](@ref isuniversal(::AbstractCentrallySymmetricPolytope, ::Val{W}=Val(false)) where {W})
 
 Inherited from [`AbstractZonotope`](@ref):
 * [`order`](@ref order(::AbstractZonotope))

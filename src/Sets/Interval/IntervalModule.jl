@@ -12,11 +12,11 @@ using ReachabilityBase.Distribution: reseed!
 
 @reexport import ..API: affine_map, an_element, center, constraints_list,
                         convex_hull, diameter, dim, exponential_map, extrema,
-                        high, in, isoperationtype, linear_map, low, norm,
-                        permute, project, radius, rand, rectify, reflect, scale,
-                        ρ, σ, translate, vertices_list, volume, distance,
-                        isapprox, isdisjoint, isequivalent, ⊂, issubset,
-                        minkowski_sum
+                        high, in, isoperationtype, isuniversal, linear_map,
+                        low, norm, permute, project, radius, rand, rectify,
+                        reflect, scale, ρ, σ, translate, vertices_list, volume,
+                        distance, isapprox, isdisjoint, isequivalent, ⊂,
+                        issubset, minkowski_sum
 @reexport import ..LazySets: chebyshev_center_radius, generators, genmat,
                              isflat, ngens, radius_hyperrectangle, rationalize,
                              split
@@ -39,6 +39,7 @@ include("extrema.jl")
 include("high.jl")
 include("isflat.jl")
 include("isoperationtype.jl")
+include("isuniversal.jl")
 include("low.jl")
 include("norm.jl")
 include("radius.jl")
