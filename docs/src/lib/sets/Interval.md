@@ -181,6 +181,7 @@ CurrentModule = LazySets.API
 * [`scale`](@ref scale(::Real, ::LazySet))
 * [`ρ`](@ref ρ(::AbstractVector, ::LazySet))
 * [`σ`](@ref σ(::AbstractVector, ::LazySet))
+* [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
 * [`convex_hull`](@ref convex_hull(::LazySet, ::LazySet))
 * [`distance`](@ref distance(::LazySet, ::LazySet))
 * [`intersection`](@ref intersection(::LazySet, ::LazySet))
@@ -237,7 +238,6 @@ Inherited from [`AbstractZonotope`](@ref):
 Inherited from [`AbstractHyperrectangle`](@ref):
 * [`tosimplehrep`](@ref tosimplehrep(::AbstractHyperrectangle))
 * [`is_interior_point`](@ref is_interior_point(::AbstractVector, ::LazySet))
-* [`cartesian_product`](@ref cartesian_product(::LazySet, ::LazySet))
 
 Inherited from [`AbstractHyperrectangle`](@ref) but does not apply:
 * [`area`](@ref area(::LazySet))

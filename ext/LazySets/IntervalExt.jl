@@ -3,14 +3,15 @@ import LazySets
 using LazySets: @validate
 using LazySets.EmptySetModule: EmptySet
 using LazySets.HalfSpaceModule: HalfSpace
+using LazySets.HyperrectangleModule: Hyperrectangle
 using LazySets.IntervalModule: Interval, _center, _min, _max
 using LazySets.ZonotopeModule: Zonotope
 using LazySets: UnionSet
 using ReachabilityBase.Arrays: SingleEntryVector
 using ReachabilityBase.Comparison: isapproxzero
 import LazySets.IntervalModule: _constraints_list_Vector, _linear_map_zonotope
-import LazySets.API: complement, constraints_list, difference, intersection,
-                     minkowski_difference
+import LazySets.API: cartesian_product, complement, constraints_list,
+                     difference, intersection, minkowski_difference
 
 function complement(X::Interval)
     N = eltype(X)
@@ -34,6 +35,15 @@ function _constraints_list_Vector(X::Interval)
     @inbounds constraints[1] = HalfSpace([one(N)], _max(X))
     @inbounds constraints[2] = HalfSpace([-one(N)], -_min(X))
     return constraints
+end
+
+function cartesian_product(X::Interval, Y::Interval)
+    N = promote_type(eltype(X), eltype(Y))
+    l1, h1 = _min(X), _max(X)
+    l2, h2 = _min(Y), _max(Y)
+    c = N[(l1 + h1) / 2, (l2 + h2) / 2]
+    r = N[(h1 - l1) / 2, (h2 - l2) / 2]
+    return Hyperrectangle(c, r; check_bounds=false)
 end
 
 """
