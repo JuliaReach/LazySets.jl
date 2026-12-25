@@ -27,7 +27,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
                    HalfSpace(N[0, 1], N(0)), HalfSpace(N[0, -1], N(0))])
     Pnc = Polygon([N[0, 0], N[3, 0], N[1, 1], N[0, 3]])  # nonconvex
     Pc = VPolygon([N[0, 0], N[3, 0], N[0, 3]])  # convex hull of `Pnc`
-    Bb = BallInf(BigFloat[0, 0], BigFloat(1))  # nonempty BigFloat
+    Bb = BallInf(BigFloat[0, 0], BigFloat(1))  # promotion test set
 
     # constructor
     E = @inferred EmptySet{N}(2)
@@ -36,7 +36,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     E3 = EmptySet{N}(3)
     @test E3 isa EmptySet{N}
     @test E3.dim == 3
-    Eb = EmptySet{BigFloat}(2)  # empty BigFloat
+    Eb = EmptySet{BigFloat}(2)  # promotion test set
 
     # convert
     E2 = @inferred convert(EmptySet, Pe)
@@ -58,7 +58,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # complement
     U2 = @inferred complement(E)
-    @test U2 isa Universe{N} && dim(U2) == 2
+    @test isidentical(U2, U)
 
     # concretize
     E2 = @inferred concretize(E)
@@ -221,7 +221,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test isidentical(E2, E)
     E2 = @inferred affine_map(ones(N, 3, 2), E, N[1, 1, 3])
     @test isidentical(E2, E3)
-    # numeric type is promoted
+    # promotion
     for E2 in ((@inferred affine_map(ones(BigFloat, 2, 2), E, N[1, 1])),
                @inferred affine_map(ones(N, 2, 2), E, BigFloat[1, 1]))
         @test isidentical(E2, Eb)
@@ -234,9 +234,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
     for res in ((@inferred distance(E, x)), @inferred distance(x, E))
         @test res === N(Inf)
     end
-    x = BigFloat[0, 0]  # numeric type is promoted
+    x = BigFloat[0, 0]  # promotion
     for res in ((@inferred distance(E, x)), @inferred distance(x, E))
-        @test res isa BigFloat && res == Inf
+        @test isidentical(res, BigFloat(Inf))
     end
 
     # exponential_map
@@ -244,8 +244,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch exponential_map(ones(N, 3, 2), E)
     E2 = @inferred exponential_map(ones(N, 2, 2), E)
     @test isidentical(E2, E)
-    E2 = @inferred exponential_map(ones(BigFloat, 2, 2), E)  # numeric type is promoted
-    @test isidentical(E2, EmptySet{BigFloat}(2))
+    E2 = @inferred exponential_map(ones(BigFloat, 2, 2), E)  # promotion
+    @test isidentical(E2, Eb)
 
     # in
     @test_throws DimensionMismatch N[0] ∈ E
@@ -273,14 +273,14 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test isidentical(E2, E)
     E2 = @inferred linear_map(ones(N, 3, 2), E)  # higher dimension
     @test isidentical(E2, E3)
-    E2 = @inferred linear_map(ones(BigFloat, 2, 2), E)  # numeric type is promoted
-    @test isidentical(E2, EmptySet{BigFloat}(2))
+    E2 = @inferred linear_map(ones(BigFloat, 2, 2), E)  # promotion
+    @test isidentical(E2, Eb)
 
     # linear_map_inverse
     @test_throws AssertionError LazySets.linear_map_inverse(ones(N, 3, 2), E)
     E2 = @inferred LazySets.linear_map_inverse(ones(N, 2, 3), E)
     @test isidentical(E2, E3)
-    E2 = @inferred LazySets.linear_map_inverse(ones(BigFloat, 2, 2), E)  # numeric type is promoted
+    E2 = @inferred LazySets.linear_map_inverse(ones(BigFloat, 2, 2), E)  # promotion
     @test isidentical(E2, Eb)
 
     # permute
@@ -299,7 +299,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch project(E, [1, 3])
     @test_throws ArgumentError project(E, [1, 1])
     E2 = @inferred project(E, [2])
-    @test E2 isa EmptySet{N} && dim(E2) == 1
+    @test isidentical(E2, EmptySet{N}(1))
 
     # sample
     @test_throws ArgumentError sample(E, -1)
@@ -313,8 +313,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test isidentical(E2, E)
     E2 = @inferred scale(N(0), E)
     @test isidentical(E2, E)
-    E2 = @inferred scale(big(1.0), E)  # numeric type is promoted
-    @test isidentical(E2, EmptySet{BigFloat}(2))
+    E2 = @inferred scale(big(1.0), E)  # promotion
+    @test isidentical(E2, Eb)
     # scale!
     E2 = copy(E)
     @inferred scale!(N(2), E2)
@@ -327,8 +327,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     for x in (N[-1, 2], N[2, 0], N[0, 0])
         @test (@inferred ρ(x, E)) === N(-Inf)
     end
-    res = @inferred ρ(BigFloat[1, 0], E)  # numeric type is promoted
-    @test res isa BigFloat && res == -Inf
+    res = @inferred ρ(BigFloat[1, 0], E)  # promotion
+    @test isidentical(res, BigFloat(-Inf))
 
     # support_vector
     @test_throws DimensionMismatch σ(N[1], E)
@@ -340,8 +340,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch translate(E, N[1])
     E2 = @inferred translate(E, N[1, 2])
     @test isidentical(E2, E)
-    E2 = @inferred translate(E, BigFloat[1, 2])  # numeric type is promoted
-    @test isidentical(E2, EmptySet{BigFloat}(2))
+    E2 = @inferred translate(E, BigFloat[1, 2])  # promotion
+    @test isidentical(E2, Eb)
     # translate!
     @test_throws DimensionMismatch translate!(E, N[1])
     E2 = copy(E)
@@ -350,12 +350,12 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # cartesian_product
     for E2 in ((@inferred cartesian_product(E, E3)), @inferred cartesian_product(E3, E))
-        @test E2 isa EmptySet{N} && dim(E2) == 5
+        @test isidentical(E2, EmptySet{N}(5))
     end
     for E2 in ((@inferred cartesian_product(E, B)), @inferred cartesian_product(B, E))
-        @test E2 isa EmptySet{N} && dim(E2) == 4
+        @test isidentical(E2, EmptySet{N}(4))
     end
-    Eb1 = EmptySet{BigFloat}(1)  # numeric type is promoted
+    Eb1 = EmptySet{BigFloat}(1)  # promotion
     for E2 in ((@inferred cartesian_product(E, Eb1)), @inferred cartesian_product(Eb1, E))
         @test isidentical(E2, EmptySet{BigFloat}(3))
     end
@@ -364,10 +364,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch convex_hull(E, E3)
     E2 = @inferred convex_hull(E, E)
     @test isidentical(E2, E)
-    # numeric type is promoted
+    # promotion
     for E2 in ((@inferred convex_hull(E, Eb)), @inferred convex_hull(Eb, E))
         @test isidentical(E2, Eb)
     end
+    # nonconvex set
     for X in ((@inferred convex_hull(E, Pnc)), @inferred convex_hull(Pnc, E))
         @test X isa LazySet{N} && isequivalent(X, Pc)
     end
@@ -379,30 +380,28 @@ for N in @tN([Float64, Float32, Rational{Int}])
     for X in (B, U)
         E2 = @inferred difference(E, X)
         @test isidentical(E2, E)
+        Y = @inferred difference(X, E)
+        @test isidentical(Y, X)
     end
-    # numeric type is promoted
+    # promotion
     for E2 in ((@inferred difference(E, Eb)), (@inferred difference(Eb, E)),
                @inferred difference(E, Universe{BigFloat}(2)))
         @test isidentical(E2, Eb)
     end
-    X = @inferred difference(B, E)
-    @test X isa BallInf{N} && X == B
-    U2 = @inferred difference(U, E)
-    @test U2 isa Universe{N} && U2 == U
 
     # distance (between two sets)
     @test_throws DimensionMismatch distance(E, E3)
     @test_throws ArgumentError distance(E, E; p=N(1 // 2))
     v = @inferred distance(E, E)
     @test v === N(Inf)
-    # numeric type is promoted
-    for v in ((@inferred distance(E, Eb)), @inferred distance(Eb, E))
-        @test v isa BigFloat && v == Inf
-    end
     for X in (B1, U, B, Z)
         for v in ((@inferred distance(X, E)), @inferred distance(E, X))
             @test v === N(Inf)
         end
+    end
+    # promotion
+    for v in ((@inferred distance(E, Eb)), @inferred distance(Eb, E))
+        @test isidentical(v, BigFloat(Inf))
     end
 
     # exact_sum
@@ -410,7 +409,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     for E2 in ((@inferred exact_sum(E, E)), (@inferred exact_sum(E, B)), @inferred exact_sum(B, E))
         @test isidentical(E2, E)
     end
-    for E2 in ((@inferred exact_sum(E, Bb)), @inferred exact_sum(Bb, E))  # numeric type is promoted
+    for E2 in ((@inferred exact_sum(E, Bb)), @inferred exact_sum(Bb, E))  # promotion
         @test isidentical(E2, Eb)
     end
 
@@ -423,7 +422,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
             @test isidentical(E2, E)
         end
     end
-    for X in (Eb, Universe{BigFloat}(2))  # numeric type is promoted
+    for X in (Eb, Universe{BigFloat}(2))  # promotion
         for E2 in ((@inferred intersection(X, E)), @inferred intersection(E, X))
             @test isidentical(E2, Eb)
         end
@@ -447,7 +446,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
                      isdisjoint(E, Pnc, true), isdisjoint(Pnc, E, true))
         @test res && w isa Vector{N} && isempty(w)
     end
-    for (res, w) in (isdisjoint(E, Eb, true), isdisjoint(Eb, E, true))  # numeric type is promoted
+    for (res, w) in (isdisjoint(E, Eb, true), isdisjoint(Eb, E, true))  # promotion
         @test res && w isa Vector{BigFloat} && isempty(w)
     end
 
@@ -462,10 +461,6 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @inferred ((Y, Z) -> isequivalent(Y, Z, true))(E, E)  # `Bool` witness flag works and is type-stable
     res, w = @inferred isequivalent(E, E, Val(true))
     @test res && w isa Vector{N} && isempty(w)
-    for (res, w) in ((@inferred isequivalent(E, Eb, Val(true))),  # numeric type is promoted
-                     @inferred isequivalent(Eb, E, Val(true)))
-        @test res && w isa Vector{BigFloat} && isempty(w)
-    end
     for X in (B, U)
         @test !(@inferred isequivalent(E, X)) && !(@inferred isequivalent(X, E))
         @inferred ((Y, Z) -> isequivalent(Y, Z, true))(E, X)  # `Bool` witness flag works and is type-stable
@@ -473,6 +468,10 @@ for N in @tN([Float64, Float32, Rational{Int}])
                          @inferred isequivalent(X, E, Val(true)))
             @test !res && w isa Vector{N} && w ∈ X && w ∉ E
         end
+    end
+    for (res, w) in ((@inferred isequivalent(E, Eb, Val(true))),  # promotion
+                     @inferred isequivalent(Eb, E, Val(true)))
+        @test res && w isa Vector{BigFloat} && isempty(w)
     end
 
     # isstrictsubset
@@ -493,7 +492,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test !(E ⊂ Pe)
     res, w = ⊂(E, Pe, true)
     @test !res && w isa Vector{N} && isempty(w)
-    # numeric type is promoted
+    # promotion
     for (res, w) in ((@inferred ⊂(E, Eb, Val(true))), @inferred ⊂(Eb, E, Val(true)))
         @test !res && w isa Vector{BigFloat} && isempty(w)
     end
@@ -519,7 +518,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test @inferred Pe ⊆ E
     res, w = @inferred ⊆(Pe, E, Val(true))
     @test res && w isa Vector{N} && isempty(w)
-    for X in (Eb, Bb)  # numeric type is promoted
+    for X in (Eb, Bb)  # promotion
         res, w = @inferred ⊆(E, X, Val(true))
         @test res && w isa Vector{BigFloat} && isempty(w)
     end
@@ -537,7 +536,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
             @test isidentical(E2, E)
         end
     end
-    for X in (Eb, Bb)  # numeric type is promoted
+    for X in (Eb, Bb)  # promotion
         for E2 in ((@inferred linear_combination(X, E)), @inferred linear_combination(E, X))
             @test isidentical(E2, Eb)
         end
@@ -553,11 +552,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # universal difference (empty second set)
     for X in (E, B, U)
         U2 = @inferred minkowski_difference(X, E)
-        @test U2 isa Universe{N} && dim(U2) == 2
+        @test isidentical(U2, U)
     end
     U2 = minkowski_difference(E, Pe)
-    @test U2 isa Universe{N} && dim(U2) == 2
-    # numeric type is promoted
+    @test isidentical(U2, U)
+    # promotion
     for X in (Bb, Universe{BigFloat}(2), ZeroSet{BigFloat}(2))
         E2 = @inferred minkowski_difference(E, X)
         @test isidentical(E2, Eb)
@@ -578,7 +577,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
             @test isidentical(E2, E)
         end
     end
-    for X in (Eb, Bb, Universe{BigFloat}(2), ZeroSet{BigFloat}(2))  # numeric type is promoted
+    for X in (Eb, Bb, Universe{BigFloat}(2), ZeroSet{BigFloat}(2))  # promotion
         for E2 in ((@inferred minkowski_sum(E, X)), @inferred minkowski_sum(X, E))
             @test isidentical(E2, Eb)
         end
@@ -590,6 +589,6 @@ for N in @tN([Float64, Float32])
 
     # rationalize
     E2 = @inferred rationalize(E)
-    @test E2 isa EmptySet{Rational{Int}} && dim(E2) == 2
+    @test isidentical(E2, EmptySet{Rational{Int}}(2))
     @test_throws MethodError rationalize(E2)
 end

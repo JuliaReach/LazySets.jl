@@ -2,6 +2,9 @@
                             p::Real=2)
     n = dim(H1)
     N = promote_type(eltype(H1), eltype(H2))
+    if n == 1
+        return _distance_1d(H1, H2, N)
+    end
     d = Vector{N}(undef, n)
     @inbounds for i in 1:n
         # find relative position in dimension i
@@ -20,6 +23,20 @@
         end
     end
     return norm(d, p)
+end
+
+# in 1D, all p-norms coincide
+function _distance_1d(H1::AbstractHyperrectangle, H2::AbstractHyperrectangle, ::Type{N}) where {N}
+    l1, h1 = extrema(H1, 1)
+    l2, h2 = extrema(H2, 1)
+    l = max(l1, l2)
+    h = min(h1, h2)
+    # the general case computes a `norm`, which always returns a floating-point
+    # number; use `float` for the same result type (type stability)
+    if _leq(l, h)
+        return float(zero(N))
+    end
+    return float(N(l - h))
 end
 
 @validate_commutative function distance(S::AbstractSingleton, X::LazySet; p::Real=2)

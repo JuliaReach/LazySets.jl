@@ -37,6 +37,18 @@ isbounded(::UnionSet)
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
+isconvex(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+isconvex(::UnionSet)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
 isempty(::LazySet)
 ```
 ```@meta
@@ -132,6 +144,18 @@ CurrentModule = LazySets
 ```
 ```@docs
 isbounded(::UnionSetArray)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+isconvex(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+isconvex(::UnionSetArray)
 ```
 ```@meta
 CurrentModule = LazySets.API

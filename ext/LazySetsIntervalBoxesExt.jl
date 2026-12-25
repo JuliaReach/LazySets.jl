@@ -15,11 +15,12 @@ function convert(::Type{IntervalBox}, H::AbstractHyperrectangle)
 end
 
 function _difference(X::AbstractHyperrectangle, Y::AbstractHyperrectangle)
-    Xib = convert(IntervalBox, X)
-    Yib = convert(IntervalBox, Y)
+    N = promote_type(eltype(X), eltype(Y))
+    Xib = IntervalBox(interval.(N.(low(X)), N.(high(X)))...)
+    Yib = IntervalBox(interval.(N.(low(Y)), N.(high(Y)))...)
     Zibs = setdiff(Xib, Yib)
     if isempty(Zibs)
-        return EmptySet(dim(X))
+        return EmptySet{N}(dim(X))
     end
     return UnionSetArray(convert.(Hyperrectangle, Zibs))
 end

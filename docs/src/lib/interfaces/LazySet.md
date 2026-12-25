@@ -233,6 +233,18 @@ isboundedtype(::Type{<:LazySet})
 CurrentModule = LazySets.API
 ```
 ```@docs; canonical=false
+isconvex(::LazySet)
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+isconvex(::LazySet)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
 isconvextype(::Type{<:LazySet})
 ```
 ```@meta

@@ -3,22 +3,24 @@ module IntervalModule
 using Reexport: @reexport
 
 using ..LazySets: LazySet, AbstractHyperrectangle, _witness_result_empty,
-                  @validate
+                  @validate, @validate_commutative
 import IntervalArithmetic as IA
 using Random: AbstractRNG, GLOBAL_RNG
+using ReachabilityBase.Arrays: SingleEntryVector
 using ReachabilityBase.Comparison: isapproxzero, _isapprox, _leq
 using ReachabilityBase.Distribution: reseed!
 
 @reexport import ..API: affine_map, an_element, center, constraints_list,
                         convex_hull, diameter, dim, exponential_map, extrema,
-                        high, in, isoperationtype, linear_map, low, norm,
-                        permute, project, radius, rand, rectify, reflect, scale,
-                        ρ, σ, translate, vertices_list, volume, distance,
-                        isapprox, isdisjoint, isequivalent, ⊂, issubset,
-                        minkowski_sum
-@reexport import ..LazySets: chebyshev_center_radius, isflat, ngens,
-                             radius_hyperrectangle, rationalize, split
-import Base: ==, convert, min, max
+                        high, in, isoperationtype, isuniversal, linear_map,
+                        low, norm, permute, project, radius, rand, rectify,
+                        reflect, scale, ρ, σ, translate, vertices,
+                        vertices_list, volume, distance, isapprox, isdisjoint,
+                        isequivalent, ⊂, issubset, minkowski_sum
+@reexport import ..LazySets: chebyshev_center_radius, generators, genmat,
+                             isflat, ngens, radius_hyperrectangle, rationalize,
+                             split
+import Base: ==, convert, copy
 @reexport using ..API
 
 export Interval
@@ -30,12 +32,14 @@ include("center.jl")
 # include("complement.jl")
 include("constraints_list.jl")
 include("convex_hull.jl")
+include("copy.jl")
 include("diameter.jl")
 include("dim.jl")
 include("extrema.jl")
 include("high.jl")
 include("isflat.jl")
 include("isoperationtype.jl")
+include("isuniversal.jl")
 include("low.jl")
 include("norm.jl")
 include("radius.jl")
@@ -43,6 +47,7 @@ include("rand.jl")
 include("rationalize.jl")
 include("rectify.jl")
 include("reflect.jl")
+include("vertices.jl")
 include("vertices_list.jl")
 include("volume.jl")
 include("affine_map.jl")
@@ -67,6 +72,8 @@ include("issubset.jl")
 include("minkowski_sum.jl")
 
 include("chebyshev_center_radius.jl")
+include("generators.jl")
+include("genmat.jl")
 include("ngens.jl")
 include("radius_hyperrectangle.jl")
 include("split.jl")

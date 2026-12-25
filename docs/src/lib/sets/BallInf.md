@@ -126,7 +126,6 @@ Inherited from [`LazySet`](@ref):
 * [`ispolytopictype`](@ref ispolytopictype(::Type{<:LazySet}))
 * [`polyhedron`](@ref polyhedron(::LazySet))
 * [`rationalize`](@ref rationalize(::LazySet))
-* [`tosimplehrep`](@ref tosimplehrep(::LazySet))
 * [`triangulate`](@ref triangulate(::LazySet))
 * [`triangulate_faces`](@ref triangulate_faces(::LazySet))
 * [`vertices`](@ref vertices(::LazySet))
@@ -158,7 +157,6 @@ Inherited from [`AbstractCentrallySymmetricPolytope`](@ref):
 * [`center`](@ref center(::LazySet, ::Int))
 * [`dim`](@ref dim(::LazySet))
 * [`isempty`](@ref isempty(::LazySet))
-* [`isuniversal`](@ref isuniversal(::AbstractCentrallySymmetricPolytope, ::Val{W}=Val(false)) where {W})
 
 Inherited from [`AbstractZonotope`](@ref):
 * [`order`](@ref order(::AbstractZonotope))
@@ -178,8 +176,10 @@ Inherited from [`AbstractHyperrectangle`](@ref):
 * [`generators`](@ref generators(::AbstractHyperrectangle))
 * [`genmat`](@ref genmat(::AbstractHyperrectangle))
 * [`isflat`](@ref isflat(::AbstractHyperrectangle, ::Int))
+* [`isuniversal`](@ref isuniversal(::AbstractHyperrectangle, ::Val{W}=Val(false)) where {W})
 * [`norm`](@ref norm(::AbstractHyperrectangle, ::Real))
 * [`rectify`](@ref rectify(::AbstractHyperrectangle))
+* [`tosimplehrep`](@ref tosimplehrep(::AbstractHyperrectangle))
 * [`vertices_list`](@ref vertices_list(::AbstractHyperrectangle))
 * [`in`](@ref in(::AbstractVector, ::AbstractHyperrectangle))
 * [`is_interior_point`](@ref is_interior_point(::AbstractVector, ::LazySet))

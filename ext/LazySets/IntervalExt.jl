@@ -1,15 +1,18 @@
 import LazySets
 
-using LazySets: @validate
+using LazySets: @validate, radius
 using LazySets.EmptySetModule: EmptySet
 using LazySets.HalfSpaceModule: HalfSpace
+using LazySets.HyperrectangleModule: Hyperrectangle
 using LazySets.IntervalModule: Interval, _center, _min, _max
 using LazySets.ZonotopeModule: Zonotope
 using LazySets: UnionSet
 using ReachabilityBase.Arrays: SingleEntryVector
 using ReachabilityBase.Comparison: isapproxzero
-import LazySets.IntervalModule: _constraints_list_Vector, _linear_map_zonotope
-import LazySets.API: complement, constraints_list, difference, intersection,
+import LazySets.IntervalModule: _affine_map_zonotope, _constraints_list_Vector,
+                                _linear_map_zonotope
+import LazySets.API: cartesian_product, complement, constraints,
+                     constraints_list, difference, intersection,
                      minkowski_difference
 
 function complement(X::Interval)
@@ -17,6 +20,21 @@ function complement(X::Interval)
     L = HalfSpace(SingleEntryVector(1, 1, one(N)), _min(X))
     H = HalfSpace(SingleEntryVector(1, 1, -one(N)), -_max(X))
     return UnionSet(L, H)
+end
+
+# TODO use `IndexIterator` from ReachabilityBase once available (gives a proper `eltype`)
+function constraints(X::Interval)
+    return (_constraint(X, i) for i in 1:2)
+end
+
+# consistent with `constraints_list`
+@inline function _constraint(X::Interval, i::Int)
+    N = eltype(X)
+    if i == 1
+        return HalfSpace(SingleEntryVector(1, 1, one(N)), _max(X))
+    else
+        return HalfSpace(SingleEntryVector(1, 1, -one(N)), -_min(X))
+    end
 end
 
 function constraints_list(X::Interval)
@@ -34,6 +52,15 @@ function _constraints_list_Vector(X::Interval)
     @inbounds constraints[1] = HalfSpace([one(N)], _max(X))
     @inbounds constraints[2] = HalfSpace([-one(N)], -_min(X))
     return constraints
+end
+
+function cartesian_product(X::Interval, Y::Interval)
+    N = promote_type(eltype(X), eltype(Y))
+    l1, h1 = _min(X), _max(X)
+    l2, h2 = _min(Y), _max(Y)
+    c = N[(l1 + h1) / 2, (l2 + h2) / 2]
+    r = N[(h1 - l1) / 2, (h2 - l2) / 2]
+    return Hyperrectangle(c, r; check_bounds=false)
 end
 
 """
@@ -133,15 +160,30 @@ end
 function _linear_map_zonotope(M::AbstractMatrix, X::Interval)
     nout = size(M, 1)
     cx = _center(X)
-    gx = cx - _min(X)
+    gx = radius(X)
     N = promote_type(eltype(M), eltype(X))
     c = Vector{N}(undef, nout)
-    gen = Matrix{N}(undef, nout, 1)
+    G = Matrix{N}(undef, nout, 1)
     @inbounds for i in 1:nout
         c[i] = M[i, 1] * cx
-        gen[i] = M[i, 1] * gx
+        G[i] = M[i, 1] * gx
     end
-    return Zonotope(c, gen)
+    return Zonotope(c, G)
+end
+
+# same as `_linear_map_zonotope` but also adds `v` to the center
+function _affine_map_zonotope(M::AbstractMatrix, X::Interval, v::AbstractVector)
+    nout = size(M, 1)
+    cx = _center(X)
+    gx = radius(X)
+    N = promote_type(eltype(M), eltype(X), eltype(v))
+    c = Vector{N}(undef, nout)
+    G = Matrix{N}(undef, nout, 1)
+    @inbounds for i in 1:nout
+        c[i] = M[i, 1] * cx + v[i]
+        G[i] = M[i, 1] * gx
+    end
+    return Zonotope(c, G)
 end
 
 """

@@ -20,20 +20,20 @@ for N in @tN([Float64, Float32, Rational{Int}])
     B = BallInf(N[1], N(1))  # equivalent set
     Xnc = UnionSet(B, BallInf(N[4], N(1)))  # nonconvex set
 
+    # constructors
     # default constructor from IntervalArithmetic.Interval
     itv = IA.interval(N(0), N(2))
     X = @inferred Interval(itv)
     @test X isa Interval{N} && IA.isequal_interval(X.dat, itv)
-
     # constructors from two numbers, from a vector, and with promotion
     for Y in ((@inferred Interval(N(0), N(2))), (@inferred Interval(N[0, 2])),
               @inferred Interval(0, N(2)))
         @test isidentical(Y, X)
     end
-
     # constructor from a number
     X0 = @inferred Interval(N(0))
-    @test X0 isa Interval{N} && X0 == Interval(N(0), N(0))
+    @test isidentical(X0, Interval(N(0), N(0)))
+    Xb = Interval(BigFloat(1), BigFloat(3))  # promotion test set
 
     # unbounded intervals are caught
     @test_throws AssertionError Interval(-Inf, zero(N))
@@ -61,6 +61,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
     M = hcat(N[1])
     Y = @inferred convert(Interval, M * X)
     @test isidentical(Y, X)
+    # from convex union
+    Y = UnionSet(Interval(N(0), N(1)), Interval(N(1 // 2), N(2)))
+    @test isidentical(convert(Interval, Y), X)
+    Y = UnionSetArray([Interval(N(1), N(2)), Interval(N(0), N(1))])
+    @test isidentical(convert(Interval, Y), X)
     # from non-convex set
     Y = UnionSet(Interval(1, 2), Interval(3, 4))
     @test_throws AssertionError convert(Interval, Y)
@@ -74,14 +79,14 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # center
     c = @inferred center(X)
-    @test c isa Vector{N} && c == [N(1)]
+    @test isidentical(c, [N(1)])
     v = @inferred center(X, 1)
     @test v === N(1)
     @test_throws DimensionMismatch center(X, 2)
 
     # chebyshev_center_radius
     c, r = @inferred chebyshev_center_radius(X)
-    @test c isa Vector{N} && c == [N(1)]
+    @test isidentical(c, [N(1)])
     @test r === N(1)
 
     # complement
@@ -133,20 +138,19 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test res isa Tuple{N,N} && res[1] == N(0) && res[2] == N(2)
 
     # generators
-    @test collect(@inferred generators(X)) == [N[1]]
+    @test isidentical((@inferred generators(X)), [SingleEntryVector(1, 1, N(1))])
     # degenerate case
-    gens = collect(@inferred generators(X0))
-    @test gens isa Vector{SingleEntryVector{N}} && isempty(gens)
+    @test isidentical((@inferred generators(X0)), SingleEntryVector{N}[])
 
     # genmat
-    @test (@inferred genmat(X)) == hcat(N[1])
+    @test isidentical((@inferred genmat(X)), hcat(N[1]))
     # degenerate case
     gens = @inferred genmat(X0)
-    @test gens isa Matrix{N} && gens == Matrix{N}(undef, 1, 0)
+    @test isidentical(gens, Matrix{N}(undef, 1, 0))
 
     # high
     res = @inferred high(X)
-    @test res isa Vector{N} && res == N[2]
+    @test isidentical(res, N[2])
     @test_throws DimensionMismatch high(X, 2)
     res = @inferred high(X, 1)
     @test res === N(2)
@@ -202,7 +206,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # low
     res = @inferred low(X)
-    @test res isa Vector{N} && res == N[0]
+    @test isidentical(res, N[0])
     @test_throws DimensionMismatch low(X, 2)
     res = @inferred low(X, 1)
     @test res isa N && res == N(0)  # -0.0
@@ -242,7 +246,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # radius_hyperrectangle
     r = @inferred radius_hyperrectangle(X)
-    @test r isa Vector{N} && r == [N(1)]
+    @test isidentical(r, [N(1)])
     v = @inferred radius_hyperrectangle(X, 1)
     @test v === N(1)
 
@@ -267,17 +271,16 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # tosimplehrep
     A, b = @inferred tosimplehrep(X)
-    @test A isa Matrix{N} && b isa Vector{N}
-    @test (A == hcat(N[1, -1]) && b == N[2, 0]) || (A == hcat(N[-1, 1]) && b == N[0, 2])
+    @test isidentical(A, hcat(N[1, -1])) && isidentical(b, N[2, 0])
 
     # triangulate
     @static if isdefined(@__MODULE__, :MiniQhull)
-        Y = @inferred triangulate(X)  # TODO does it make sense to triangulate a set with two vertices?
+        Y = @inferred triangulate(X)
         @test Y isa UnionSetArray{N} && length(Y) == 1
-        Y = Y[1]
-        @test Y isa VPolytope{N}
-        res = vertices_list(Y)
-        @test ispermutation(res, [N[0], N[2]])
+        @test Y[1] isa VPolytope{N} && ispermutation(vertices_list(Y[1]), [N[0], N[2]])
+        # degenerate case
+        # TODO Qhull fails for flat sets ("not enough points to construct initial simplex")
+        @test_broken triangulate(X0) isa UnionSetArray{N}
     end
 
     # triangulate_faces
@@ -293,6 +296,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # vertices
     res = collect(@inferred vertices(X))
     @test res isa Vector{Vector{N}} && ispermutation(res, vertices_list(X))
+    res = collect(@inferred vertices(X0))
+    @test isidentical(res, [N[0]])
 
     # volume
     @test (@inferred volume(X)) == N(2)
@@ -304,15 +309,28 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test isidentical(Y, Interval(N(1), N(3)))
     Y = affine_map(ones(N, 2, 1), X, N[1, 2])
     @test Y isa LazySet{N} && isequivalent(Y, LineSegment(N[1, 2], N[3, 4]))
+    # promotion
+    Y = affine_map(ones(BigFloat, 1, 1), X, BigFloat[1])
+    @test isidentical(Y, Xb)
+    Y = affine_map(ones(BigFloat, 2, 1), X, BigFloat[1, 2])
+    @test Y isa LazySet{BigFloat} && isequivalent(Y, LineSegment(N[1, 2], N[3, 4]))
+    Y = affine_map(ones(N, 2, 1), X, BigFloat[1, 2])
+    @test Y isa LazySet{BigFloat} && isequivalent(Y, LineSegment(N[1, 2], N[3, 4]))
 
     # distance (between point and set)
     @test_throws DimensionMismatch distance(X, N[0, 0])
     @test_throws ArgumentError distance(X, N[0]; p=N(1 // 2))
-    for (x, v) in ((N[1], N(0)), (N[4], N(2)))
-        for res in ((@inferred distance(X, x)), @inferred distance(x, X))
-            @test res isa ((N <: AbstractFloat) ? N : Float64)
-            @test res == v
+    # inside, at the lower bound (`low(X)` is `-0.0`), right, left
+    for (x, v) in ((N[1], N(0)), (N[0], N(0)), (N[4], N(2)), (N[-1], N(1)))
+        for res in ((@inferred distance(X, x)), (@inferred distance(x, X)),
+                    @inferred distance(x, X; p=N(1)))
+            @test res === v
         end
+    end
+    # promotion
+    x = BigFloat[4]
+    for res in ((@inferred distance(X, x)), @inferred distance(x, X))
+        @test isidentical(res, BigFloat(2))
     end
 
     # exponential_map
@@ -324,6 +342,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test (@inferred N[1] ∈ X) && N[2] ∈ X && N[3] ∉ X
     # number in interval is invalid
     @test_throws MethodError N(1) ∈ X
+    # tolerance
+    if N == Float64
+        @test N[2 + 1e-9] ∈ X && N[-1e-9] ∈ X
+        @test N[2 + 1e-3] ∉ X && N[-1e-3] ∉ X
+    end
 
     # is_interior_point
     @test_throws DimensionMismatch is_interior_point(N[0, 0], X)
@@ -352,11 +375,16 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test isidentical(Y, Interval(N(0), N(4)))
     Y = linear_map(zeros(N, 1, 1), X)  # zero map
     @test Y isa Interval{N}
-    @test isequivalent(Y, Interval(N(0), N(0)))
+    @test isequivalent(Y, X0)
     Y = linear_map(ones(N, 2, 1), X)  # higher dimension
     @test Y isa LazySet{N} && isequivalent(Y, LineSegment(N[0, 0], N[2, 2]))
     Y = linear_map(zeros(N, 2, 1), X)  # zero map in higher dimension
     @test Y isa LazySet{N} && isequivalent(Y, ZeroSet{N}(2))
+    # promotion
+    Y = linear_map(2 * ones(BigFloat, 1, 1), X)
+    @test isidentical(Y, Interval(BigFloat(0), BigFloat(4)))
+    Y = linear_map(ones(BigFloat, 2, 1), X)
+    @test Y isa LazySet{BigFloat} && isequivalent(Y, LineSegment(N[0, 0], N[2, 2]))
 
     # linear_map_inverse
     @test_throws AssertionError LazySets.linear_map_inverse(ones(N, 2, 2), X)
@@ -365,6 +393,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
     Y = LazySets.linear_map_inverse(ones(N, 1, 2), X)
     Z = HPolyhedron([HalfSpace(N[1, 1], N(2)), HalfSpace(N[-1, -1], N(0))])
     @test Y isa LazySet{N} && isequivalent(Y, Z)
+    # promotion
+    Y = LazySets.linear_map_inverse(ones(BigFloat, 1, 1), X)
+    @test Y isa LazySet{BigFloat} && isequivalent(Y, X)
+    # TODO non-invertible matrix of another numeric type: `MethodError` in `_affine_map_inverse_hrep`
+    @test_broken LazySets.linear_map_inverse(ones(BigFloat, 1, 2), X) isa LazySet{BigFloat}
 
     # permute
     @test_throws DimensionMismatch permute(X, [1, 1])
@@ -392,6 +425,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # degenerate case
     Y = @inferred scale(N(0), X)
     @test isidentical(Y, X0)
+    # promotion
+    Y = @inferred scale(BigFloat(2), X)
+    @test isidentical(Y, Interval(BigFloat(0), BigFloat(4)))
     # scale!
     @test_throws MethodError scale!(N(2), X)
 
@@ -409,28 +445,40 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test res === N(4)
     res = @inferred ρ(N[-2], X)
     @test res === N(0)
+    # promotion
+    res = @inferred ρ(BigFloat[2], X)
+    @test isidentical(res, BigFloat(4))
 
     # support_vector
     @test_throws DimensionMismatch σ(N[1, 1], X)
     res = @inferred σ(N[2], X)
-    @test res isa Vector{N} && res == N[2]
+    @test isidentical(res, N[2])
     res = @inferred σ(N[-2], X)
-    @test res isa Vector{N} && res == N[0]
+    @test isidentical(res, N[0])
+    # direction of another numeric type: the witness is a point of `X`
+    res = @inferred σ(BigFloat[2], X)
+    @test isidentical(res, N[2])
 
     # translate
     @test_throws DimensionMismatch translate(X, N[1, 1])
     Y = @inferred translate(X, N[1])
     @test isidentical(Y, Interval(N(1), N(3)))
+    # promotion
+    Y = @inferred translate(X, BigFloat[1])
+    @test isidentical(Y, Xb)
     # translate!
-    @test_throws MethodError translate!(X, N[1, 1])  # TODO this should maybe change
-    @test_throws MethodError translate!(X, N[1])  # TODO this should maybe change
+    @test_throws MethodError translate!(X, N[1, 1])
+    @test_throws MethodError translate!(X, N[1])
 
     # cartesian_product
     Y = Interval(N(-3), N(1))
     Z = @inferred cartesian_product(X, Y)
-    @test Z isa Hyperrectangle{N} && Z == Hyperrectangle(N[1, -1], N[1, 2])
+    @test isidentical(Z, Hyperrectangle(N[1, -1], N[1, 2]))
     Z = @inferred cartesian_product(Y, X)
-    @test Z isa Hyperrectangle{N} && Z == Hyperrectangle(N[-1, 1], N[2, 1])
+    @test isidentical(Z, Hyperrectangle(N[-1, 1], N[2, 1]))
+    # promotion
+    Z = @inferred cartesian_product(X, Xb)
+    @test isidentical(Z, Hyperrectangle(BigFloat[1, 2], BigFloat[1, 1]))
 
     # convex_hull (binary)
     @test_throws DimensionMismatch convex_hull(X, S2)
@@ -442,10 +490,13 @@ for N in @tN([Float64, Float32, Rational{Int}])
     for W in ((@inferred convex_hull(X, Y)), @inferred convex_hull(Y, X))
         @test isidentical(W, Z)
     end
-    @test_broken @inferred convex_hull(X, Xnc)  # TODO make this type-stable
     Y = Interval(N(0), N(5))
     for Z in (convex_hull(X, Xnc), convex_hull(Xnc, X))
         @test isidentical(Z, Y)
+    end
+    # promotion
+    for W in ((@inferred convex_hull(X, Xb)), @inferred convex_hull(Xb, X))
+        @test isidentical(W, Interval(BigFloat(0), BigFloat(3)))
     end
 
     # difference
@@ -458,7 +509,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test isidentical(difference(X, Interval(N(1), N(2))), Interval(N(0), N(1)))
     # fully covered
     Y = difference(X, X)
-    @test Y isa EmptySet{N} && Y == EmptySet{N}(1)
+    @test isidentical(Y, EmptySet{N}(1))
     # cut out
     Y = difference(X, Interval(N(1 // 2), N(1)))
     @test Y isa UnionSet{N}
@@ -467,15 +518,30 @@ for N in @tN([Float64, Float32, Rational{Int}])
     Y = difference(X, Interval(N(1), N(1)))
     @test Y isa UnionSet{N}
     @test ispermutation(array(Y), [Interval(N(0), N(1)), Interval(N(1), N(2))])
+    # promotion
+    @test isidentical(difference(X, Xb), Interval(BigFloat(0), BigFloat(1)))
+    @test isidentical(difference(Xb, X), Interval(BigFloat(2), BigFloat(3)))
+    Y = difference(X, Interval(BigFloat(0), BigFloat(2)))
+    @test isidentical(Y, EmptySet{BigFloat}(1))
+    Y = difference(Interval(N(0), N(4)), Xb)
+    @test Y isa UnionSet{BigFloat}
+    @test ispermutation(array(Y),
+                        [Interval(BigFloat(0), BigFloat(1)), Interval(BigFloat(3), BigFloat(4))])
 
     # distance (between two sets)
     @test_throws DimensionMismatch distance(X, S2)
     @test_throws DimensionMismatch distance(S2, X)
     @test_throws ArgumentError distance(X, X; p=N(1 // 2))
-    for (Y, v) in ((Interval(N(-1), N(1)), N(0)), (Interval(N(4), N(5)), N(2)))
+    # overlapping, touching at the lower bound (`low(X)` is `-0.0`), disjoint
+    for (Y, v) in ((Interval(N(-1), N(1)), N(0)), (Interval(N(-1), N(0)), N(0)),
+                   (Interval(N(4), N(5)), N(2)))
         for res in ((@inferred distance(X, Y)), @inferred distance(Y, X))
             @test res === v
         end
+    end
+    # promotion
+    for res in ((@inferred distance(X, Xb)), @inferred distance(Xb, X))
+        @test isidentical(res, BigFloat(0))
     end
 
     # exact_sum
@@ -485,18 +551,28 @@ for N in @tN([Float64, Float32, Rational{Int}])
     for Z in ((@inferred exact_sum(X, Y)), @inferred exact_sum(Y, X))
         @test isidentical(Z, Interval(N(3), N(6)))
     end
+    # promotion
+    for Z in ((@inferred exact_sum(X, Xb)), @inferred exact_sum(Xb, X))
+        @test isidentical(Z, Interval(BigFloat(1), BigFloat(5)))
+    end
 
     # intersection
     @test_throws DimensionMismatch intersection(X, S2)
     @test_throws DimensionMismatch intersection(S2, X)
     # disjoint
     Y = intersection(X, Interval(N(3), N(4)))
-    @test Y isa EmptySet{N} && Y == EmptySet{N}(1)
+    @test isidentical(Y, EmptySet{N}(1))
     # overlapping
     Y = intersection(X, Interval(N(1), N(3)))
     @test isidentical(Y, Interval(N(1), N(2)))
     # nonconvex set
     @test_throws ArgumentError intersection(X, Complement(Interval(N(1), N(2))))
+    # promotion
+    for Y in (intersection(X, Xb), intersection(Xb, X))
+        @test isidentical(Y, Interval(BigFloat(1), BigFloat(2)))
+    end
+    Y = intersection(X, Interval(BigFloat(3), BigFloat(4)))
+    @test isidentical(Y, EmptySet{BigFloat}(1))
 
     # isapprox
     @test @inferred X ≈ X
@@ -528,13 +604,17 @@ for N in @tN([Float64, Float32, Rational{Int}])
         res, w = isdisjoint(Z, W, true)
         @test !res && w isa Vector{N} && w ∈ Z && w ∈ W
     end
+    # promotion
+    res, w = @inferred isdisjoint(X, Interval(BigFloat(3), BigFloat(4)), Val(true))
+    @test res && w isa Vector{BigFloat} && isempty(w)
+    res, w = @inferred isdisjoint(X, Xb, Val(true))
+    @test !res && w isa Vector{BigFloat} && w ∈ X && w ∈ Xb
     # tolerance
     if N == Float64
         Y = Interval(2.0 + 1e-9, 3.0)
         @test !(@inferred isdisjoint(X, Y))
         res, w = isdisjoint(X, Y, true)
-        # TODO ∈ and isdisjoint should be consistent
-        @test_broken !res && w isa Vector{N} && w ∈ X && w ∈ Y
+        @test !res && w isa Vector{N} && w ∈ X && w ∈ Y
         r = _rtol(N)
         @assert r > N(1e-10) "default tolerance changed; adapt test"
         set_rtol(N, N(1e-10))
@@ -565,6 +645,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
             @test !res && w isa Vector{N} && (w ∈ Y1) != (w ∈ Y2)
         end
     end
+    # promotion
+    res, w = isequivalent(X, Interval(BigFloat(0), BigFloat(2)), Val(true))
+    @test res && w isa Vector{BigFloat} && isempty(w)
 
     # isstrictsubset
     @test_throws DimensionMismatch X ⊂ S2
@@ -584,6 +667,15 @@ for N in @tN([Float64, Float32, Rational{Int}])
         res, w = ⊂(X, Y, true)
         @test res && w isa Vector{N} && w ∉ X && w ∈ Y
     end
+    # promotion
+    res, w = ⊂(X, Interval(BigFloat(0), BigFloat(2)), Val(true))
+    @test !res && w isa Vector{BigFloat} && isempty(w)
+    # tolerance
+    if N == Float64
+        for Y in (Interval(-1e-9, 2.0), Interval(0.0, 2 + 1e-9))
+            @test !(X ⊂ Y) && !(Y ⊂ X)
+        end
+    end
 
     # issubset
     @test_throws DimensionMismatch X ⊆ S2
@@ -592,12 +684,21 @@ for N in @tN([Float64, Float32, Rational{Int}])
         @test @inferred X ⊆ Y
         @inferred ((Y, Z) -> ⊆(Y, Z, true))(X, Y)  # `Bool` witness flag works and is type-stable
         res, w = @inferred ⊆(X, Y, Val(true))
-        @test res && w isa Vector{N} && w == N[]
+        @test res && isidentical(w, N[])
     end
     for Y in (Interval(N(0), N(1)), Interval(N(1), N(3)))
         @test X ⊈ Y
         res, w = ⊆(X, Y, true)
         @test !res && w isa Vector{N} && w ∈ X && w ∉ Y
+    end
+    # promotion
+    res, w = ⊆(X, Interval(BigFloat(-1), BigFloat(2)), Val(true))
+    @test res && w isa Vector{BigFloat} && isempty(w)
+    # tolerance
+    if N == Float64
+        for Y in (Interval(1e-9, 2.0), Interval(0.0, 2 - 1e-9))
+            @test X ⊆ Y
+        end
     end
 
     # linear_combination
@@ -605,7 +706,6 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch linear_combination(S2, X)
     Z = @inferred linear_combination(X, X)
     @test isidentical(Z, X)
-    @test_broken @inferred linear_combination(X, B)  # TODO make this type-stable
     for Z in (linear_combination(X, B), linear_combination(B, X))
         @test isidentical(Z, X)
     end
@@ -616,6 +716,10 @@ for N in @tN([Float64, Float32, Rational{Int}])
     for Z in ((@inferred linear_combination(X, Y)), @inferred linear_combination(Y, X))
         @test isidentical(Z, Interval(N(0), N(4)))
     end
+    # promotion
+    for Z in ((@inferred linear_combination(X, Xb)), @inferred linear_combination(Xb, X))
+        @test isidentical(Z, Interval(BigFloat(0), BigFloat(3)))
+    end
 
     # minkowski_difference
     @test_throws DimensionMismatch minkowski_difference(X, S2)
@@ -623,17 +727,22 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # empty difference
     Y = Interval(N(0), N(3))
     Z = minkowski_difference(X, Y)
-    @test Z isa EmptySet{N} && Z == EmptySet{N}(1)
+    @test isidentical(Z, EmptySet{N}(1))
     # nonempty difference
     Y = minkowski_difference(X, X)
-    @test isidentical(Y, Interval(N(0), N(0)))
+    @test isidentical(Y, X0)
     Y = Interval(N(1), N(3))
     Z = minkowski_difference(X, Y)
     @test isidentical(Z, Interval(N(-1), N(-1)))
     # equivalent sets
     for Y in (minkowski_difference(X, B), minkowski_difference(B, X))
-        @test isequivalent(Y, Interval(N(0), N(0)))
+        @test isequivalent(Y, X0)
     end
+    # promotion
+    Y = minkowski_difference(Interval(N(0), N(5)), Xb)
+    @test isidentical(Y, Interval(BigFloat(-1), BigFloat(2)))
+    Y = minkowski_difference(X, Interval(BigFloat(0), BigFloat(5)))
+    @test isidentical(Y, EmptySet{BigFloat}(1))
 
     # minkowski_sum
     @test_throws DimensionMismatch minkowski_sum(X, S2)
@@ -645,6 +754,10 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # general
     for Y in ((@inferred minkowski_sum(X, B)), @inferred minkowski_sum(B, X))
         @test Y isa LazySet{N} && isequivalent(Y, Z)
+    end
+    # promotion
+    for Y in ((@inferred minkowski_sum(X, Xb)), @inferred minkowski_sum(Xb, X))
+        @test isidentical(Y, Interval(BigFloat(1), BigFloat(5)))
     end
 end
 
@@ -663,4 +776,7 @@ for N in @tN([Float64, Float32])
     # exponential_map
     Y = @inferred exponential_map(ones(N, 1, 1), X)
     @test isidentical(Y, Interval(N(0), N(exp(1)) * N(2)))
+    # promotion
+    Y = @inferred exponential_map(ones(BigFloat, 1, 1), X)
+    @test Y isa Interval{BigFloat} && Y ≈ Interval(BigFloat(0), exp(BigFloat(1)) * 2)
 end

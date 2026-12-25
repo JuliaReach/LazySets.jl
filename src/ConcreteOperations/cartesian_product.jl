@@ -126,7 +126,7 @@ function cartesian_product(H1::AbstractHyperrectangle,
                            H2::AbstractHyperrectangle)
     c = vcat(center(H1), center(H2))
     r = vcat(radius_hyperrectangle(H1), radius_hyperrectangle(H2))
-    return Hyperrectangle(c, r)
+    return Hyperrectangle(c, r; check_bounds=false)
 end
 
 function cartesian_product(P::AbstractPolyhedron, U::Universe)

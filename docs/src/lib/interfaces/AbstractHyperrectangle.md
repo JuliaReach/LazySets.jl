@@ -38,6 +38,18 @@ constraints_list(::AbstractHyperrectangle)
 isflat(::AbstractHyperrectangle)
 isflat(::AbstractHyperrectangle, ::Int)
 ```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+isuniversal(::LazySet, ::Union{Val,Bool}=Val(false))
+```
+```@meta
+CurrentModule = LazySets
+```
+```@docs
+isuniversal(::AbstractHyperrectangle, ::Val{W}=Val(false)) where {W}
+```
 ```@docs; canonical=false
 ngens(::AbstractZonotope)
 ```
@@ -92,6 +104,12 @@ CurrentModule = LazySets
 ```
 ```@docs
 reflect(::AbstractHyperrectangle)
+```
+```@docs; canonical=false
+tosimplehrep(::LazySet)
+```
+```@docs
+tosimplehrep(::AbstractHyperrectangle)
 ```
 ```@meta
 CurrentModule = LazySets.API
@@ -268,7 +286,6 @@ Inherited from [`LazySet`](@ref):
 * [`ispolytopictype`](@ref ispolytopictype(::Type{<:LazySet}))
 * [`polyhedron`](@ref polyhedron(::LazySet))
 * [`rationalize`](@ref rationalize(::LazySet))
-* [`tosimplehrep`](@ref tosimplehrep(::LazySet))
 * [`triangulate`](@ref triangulate(::LazySet))
 * [`triangulate_faces`](@ref triangulate_faces(::LazySet))
 * [`vertices`](@ref vertices(::LazySet))
@@ -301,7 +318,6 @@ Inherited from [`AbstractCentrallySymmetricPolytope`](@ref):
 * [`center`](@ref center(::LazySet, ::Int))
 * [`dim`](@ref dim(::LazySet))
 * [`isempty`](@ref isempty(::LazySet))
-* [`isuniversal`](@ref isuniversal(::AbstractCentrallySymmetricPolytope, ::Val{W}=Val(false)) where {W})
 
 Inherited from [`AbstractZonotope`](@ref):
 * [`order`](@ref order(::AbstractZonotope))

@@ -267,6 +267,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @inferred (Y -> isuniversal(Y, true))(H)  # `Bool` witness flag works and is type-stable
     res, w = @inferred isuniversal(H, Val(true))
     @test !res && w isa Vector{N} && w ∉ H
+    @static if isdefined(@__MODULE__, :StaticArrays)
+        Hs = Hyperrectangle(SA[N(1), N(-1)], SA[N(1), N(2)])
+        res, w = @inferred isuniversal(Hs, Val(true))
+        @test !res && w isa Vector{N} && w ∉ Hs
+    end
 
     # low
     res = @inferred low(H)
@@ -340,8 +345,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # tosimplehrep
     A, b = @inferred tosimplehrep(H)
-    @test A isa Matrix{N} && b isa Vector{N} && size(A) == (4, 2) && length(b) == 4
-    # no precise test here; the `tosimplehrep` implementation is tested elsewhere
+    @test isidentical(A, N[1 0; 0 1; -1 0; 0 -1]) && isidentical(b, N[2, 1, 0, 3])
 
     # triangulate_faces
     @test_throws DimensionMismatch triangulate_faces(H)
@@ -398,6 +402,17 @@ for N in @tN([Float64, Float32, Rational{Int}])
                   @inferred distance(x, y; p=p)
         end
     end
+    # 1D case (result is a floating-point number, as in higher dimensions)
+    T = float(N)
+    for (x, d) in [(N[3], 2), (N[-2], 1), (N[0], 0), (N[1], 0), (N[-1], 0)]
+        @test isidentical((@inferred distance(x, H1)), T(d))
+        @test isidentical((@inferred distance(H1, x; p=N(1))), T(d))
+    end
+    # promotion
+    @test isidentical((@inferred distance([5, 1], H)), T(3))
+    @test isidentical((@inferred distance(BigFloat[5, 1], H; p=N(1))), BigFloat(3))
+    @test isidentical((@inferred distance([3], H1)), T(2))
+    @test isidentical((@inferred distance(BigFloat[3], H1)), BigFloat(2))
 
     # exponential_map
     @test_throws DimensionMismatch exponential_map(ones(N, 1, 1), H)
@@ -612,6 +627,13 @@ for N in @tN([Float64, Float32, Rational{Int}])
     for p in N[1, 2, Inf]
         @test (@inferred distance(H, H2; p=p)) == (@inferred distance(H2, H; p=p)) ==
               @inferred distance(x, y; p=p)
+    end
+    # 1D case (result is a floating-point number, as in higher dimensions)
+    T = float(N)
+    for (c, d) in [(N(4), 2), (N(-5), 3), (N(2), 0), (N(1), 0), (N(0), 0)]
+        H1b = Hyperrectangle([c], N[1])
+        @test isidentical((@inferred distance(H1, H1b)), T(d))
+        @test isidentical((@inferred distance(H1b, H1; p=N(1))), T(d))
     end
 
     # exact_sum

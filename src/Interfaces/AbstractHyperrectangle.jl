@@ -282,6 +282,54 @@ function constraints_list(H::AbstractHyperrectangle)
     return _constraints_list_hyperrectangle(H)
 end
 
+"""
+# Extended help
+
+    tosimplehrep(H::AbstractHyperrectangle)
+
+### Output
+
+The tuple `(A, b)` where `A` is the dense ``2n × n`` matrix ``[I; -I]`` and `b`
+is the vector ``[h; -l]``, where ``l`` and ``h`` are the lower and upper bounds
+of `H` and ``n`` is the dimension of `H`. The order of the constraints is the
+same as in `constraints_list`.
+"""
+function tosimplehrep(H::AbstractHyperrectangle)
+    N = eltype(H)
+    n = dim(H)
+    A = zeros(N, 2 * n, n)
+    b = Vector{N}(undef, 2 * n)
+    @inbounds for i in 1:n
+        A[i, i] = one(N)
+        A[i + n, i] = -one(N)
+        b[i] = high(H, i)
+        b[i + n] = -low(H, i)
+    end
+    return (A, b)
+end
+
+"""
+# Extended help
+
+    isuniversal(H::AbstractHyperrectangle, [witness]::Val{W}=Val(false)) where {W}
+
+### Algorithm
+
+A witness is obtained by copying the center and moving it beyond the upper
+bound in the first dimension.
+"""
+function isuniversal(H::AbstractHyperrectangle, ::Val{W}=Val(false)) where {W}
+    if W
+        N = eltype(H)
+        # copy into a `Vector`, which also works for immutable (e.g., static) centers
+        w = copyto!(Vector{N}(undef, dim(H)), center(H))
+        @inbounds w[1] += radius_hyperrectangle(H, 1) + one(N)
+        return (false, w)
+    else
+        return false
+    end
+end
+
 function _constraints_list_hyperrectangle(H::LazySet{N}) where {N}
     n = dim(H)
     constraints = Vector{HalfSpace{N,SingleEntryVector{N}}}(undef, 2 * n)
@@ -639,30 +687,30 @@ end
 end
 
 @validate_commutative function distance(x::AbstractVector, H::AbstractHyperrectangle; p::Real=2)
-    # compute closest point
-    y = similar(x)
-    outside = false
+    if dim(H) == 1
+        return _distance_1d(x, H)
+    end
+
+    # compute the distance to `H` in each dimension
+    N = promote_type(eltype(x), eltype(H))
+    d = similar(x, N)
     @inbounds for i in eachindex(x)
-        ci = center(H, i)
-        ri = radius_hyperrectangle(H, i)
-        d = x[i] - ci
-        if abs(d) <= ri
-            # point is inside in the projection → y[i] is x[i]
-            y[i] = x[i]
-        else
-            # point is outside in the projection → y[i] is on the border
-            y[i] = ci + sign_cadlag(d) * ri
-            outside = true
-        end
+        di = abs(x[i] - center(H, i)) - radius_hyperrectangle(H, i)
+        d[i] = max(di, zero(N))
     end
+    return norm(d, p)
+end
 
-    if !outside
-        # point is inside
-        N = eltype(norm(x, p))  # help with type inference; TODO get inferred type w/o function call
-        return zero(N)
-    end
-
-    return distance(x, y; p=p)
+# in 1D, all p-norms coincide
+function _distance_1d(x::AbstractVector, H::AbstractHyperrectangle)
+    v = @inbounds x[1]
+    l, h = extrema(H, 1)
+    d = max(l - v, v - h)
+    # `max` also turns `-0.0` into `0.0`
+    d = max(d, zero(d))
+    # the general case computes a `norm`, which always returns a floating-point
+    # number; use `float` for the same result type (type stability)
+    return float(d)
 end
 
 """

@@ -22,13 +22,12 @@ end
 for N in @tN([Float64, Float32, Rational{Int}])
     # auxiliary sets
     B = BallInf(ones(N, 2), N(1))
-    Bb = BallInf(ones(BigFloat, 2), BigFloat(1))
-    Ub = Universe{BigFloat}(2)
     E = EmptySet{N}(2)
     Z = ZeroSet{N}(2)
     Pnc = Polygon([N[0, 0], N[3, 0], N[1, 1], N[0, 3]])  # nonconvex
     Pe = HPolygon([HalfSpace(N[1, 0], N(0)), HalfSpace(N[-1, 0], N(-1)),  # empty
                    HalfSpace(N[0, 1], N(0)), HalfSpace(N[0, -1], N(0))])
+    Bb = BallInf(ones(BigFloat, 2), BigFloat(1))  # promotion test set
 
     # constructor
     U = @inferred Universe{N}(2)
@@ -37,6 +36,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     U3 = Universe{N}(3)
     @test U3 isa Universe{N}
     @test U3.dim == 3
+    Ub = Universe{BigFloat}(2)  # promotion test set
 
     # an_element
     x = @inferred an_element(U)
@@ -54,7 +54,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # complement
     E2 = @inferred complement(U)
-    @test E2 isa EmptySet{N} && dim(E2) == 2
+    @test isidentical(E2, E)
 
     # concretize
     U2 = @inferred concretize(U)
@@ -102,7 +102,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # high
     x = @inferred high(U)
-    @test x isa Vector{N} && x == N[Inf, Inf]
+    @test isidentical(x, N[Inf, Inf])
     @test_throws DimensionMismatch high(U, 0)
     @test_throws DimensionMismatch high(U, 3)
     @test (@inferred high(U, 1)) === N(Inf)
@@ -151,7 +151,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # low
     x = @inferred low(U)
-    @test x isa Vector{N} && x == N[-Inf, -Inf]
+    @test isidentical(x, N[-Inf, -Inf])
     @test_throws DimensionMismatch low(U, 0)
     @test_throws DimensionMismatch low(U, 3)
     @test (@inferred low(U, 1)) === N(-Inf)
@@ -195,7 +195,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # tosimplehrep
     C, d = @inferred tosimplehrep(U)
-    @test C isa Matrix{N} && d isa Vector{N} && size(C) == (0, 2) && isempty(d)
+    @test isidentical(C, Matrix{N}(undef, 0, 2)) && isidentical(d, N[])
 
     # triangulate
     @test_throws ArgumentError triangulate(U)
@@ -219,7 +219,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch affine_map(ones(N, 2, 2), U, N[1])
     U2 = affine_map(N[1 0; 0 1], U, N[1, 1])
     @test isidentical(U2, U)
-    # numeric type is promoted
+    # promotion
     for U2 in (affine_map(BigFloat[1 0; 0 1], U, N[1, 1]),
                affine_map(N[1 0; 0 1], U, BigFloat[1, 1]))
         @test isidentical(U2, Ub)
@@ -232,9 +232,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
     for res in ((@inferred distance(U, x)), @inferred distance(x, U))
         @test res === N(0)
     end
-    x = BigFloat[0, 0]  # numeric type is promoted
+    x = BigFloat[0, 0]  # promotion
     for res in ((@inferred distance(U, x)), @inferred distance(x, U))
-        @test res isa BigFloat && res == 0
+        @test isidentical(res, BigFloat(0))
     end
 
     # exponential_map
@@ -266,14 +266,14 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch linear_map(ones(N, 2, 1), U)
     U2 = linear_map(N[1 0; 0 1], U)
     @test isidentical(U2, U)
-    U2 = linear_map(BigFloat[1 0; 0 1], U)  # numeric type is promoted
+    U2 = linear_map(BigFloat[1 0; 0 1], U)  # promotion
     @test isidentical(U2, Ub)
 
     # linear_map_inverse
     @test_throws AssertionError LazySets.linear_map_inverse(ones(N, 3, 2), U)
     U2 = @inferred LazySets.linear_map_inverse(ones(N, 2, 3), U)
     @test isidentical(U2, U3)
-    U2 = @inferred LazySets.linear_map_inverse(ones(BigFloat, 2, 2), U)  # numeric type is promoted
+    U2 = @inferred LazySets.linear_map_inverse(ones(BigFloat, 2, 2), U)  # promotion
     @test isidentical(U2, Ub)
 
     # permute
@@ -292,7 +292,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch project(U, [1, 3])
     @test_throws ArgumentError project(U, [1, 1])
     U2 = @inferred project(U, [2])
-    @test U2 isa Universe{N} && dim(U2) == 1
+    @test isidentical(U2, Universe{N}(1))
 
     # sample
     x = @inferred sample(U)
@@ -308,7 +308,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test isidentical(U2, U)
     X = scale(N(0), U)
     @test isidentical(X, Z)
-    # numeric type is promoted
+    # promotion
     U2 = scale(BigFloat(2), U)
     @test isidentical(U2, Ub)
     X = scale(BigFloat(0), U)
@@ -327,25 +327,25 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test v === N(Inf)
     v = @inferred ρ(N[0, 0], U)
     @test v === N(0)
-    v = @inferred ρ(BigFloat[-1, 2], U)  # numeric type is promoted
-    @test v isa BigFloat && v == Inf
+    v = @inferred ρ(BigFloat[-1, 2], U)  # promotion
+    @test isidentical(v, BigFloat(Inf))
 
     # support_vector
     @test_throws DimensionMismatch σ(N[1], U)
     x = @inferred σ(N[-1, 2], U)
-    @test x isa Vector{N} && x == N[-Inf, Inf]
+    @test isidentical(x, N[-Inf, Inf])
     x = @inferred σ(N[2, 0], U)
-    @test x isa Vector{N} && x == N[Inf, 0]
+    @test isidentical(x, N[Inf, 0])
     x = @inferred σ(N[0, 0], U)
-    @test x isa Vector{N} && x == N[0, 0]
-    x = @inferred σ(BigFloat[-1, 2], U)  # numeric type is promoted
-    @test x isa Vector{BigFloat} && x == [-Inf, Inf]
+    @test isidentical(x, N[0, 0])
+    x = @inferred σ(BigFloat[-1, 2], U)  # promotion
+    @test isidentical(x, BigFloat[-Inf, Inf])
 
     # translate
     @test_throws DimensionMismatch translate(U, N[1])
     U2 = @inferred translate(U, N[1, 2])
     @test isidentical(U2, U)
-    U2 = @inferred translate(U, BigFloat[1, 2])  # numeric type is promoted
+    U2 = @inferred translate(U, BigFloat[1, 2])  # promotion
     @test isidentical(U2, Ub)
     # translate!
     @test_throws DimensionMismatch translate!(U, N[1])
@@ -355,9 +355,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # cartesian_product
     for U2 in ((@inferred cartesian_product(U, U3)), @inferred cartesian_product(U3, U))
-        @test U2 isa Universe{N} && dim(U2) == 5
+        @test isidentical(U2, Universe{N}(5))
     end
-    # numeric type is promoted
+    # promotion
     for U2 in ((@inferred cartesian_product(U, Ub)), @inferred cartesian_product(Ub, U))
         @test isidentical(U2, Universe{BigFloat}(4))
     end
@@ -372,7 +372,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
         U2 = @inferred convex_hull(X, U)
         @test isidentical(U2, U)
     end
-    # numeric type is promoted
+    # promotion
     for X in (Ub, Bb, EmptySet{BigFloat}(2))
         for U2 in ((@inferred convex_hull(U, X)), @inferred convex_hull(X, U))
             @test isidentical(U2, Ub)
@@ -382,17 +382,17 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # difference
     @test_throws DimensionMismatch difference(U, U3)
     for E2 in ((@inferred difference(U, U)), @inferred difference(B, U))
-        @test E2 isa EmptySet{N} && dim(E2) == 2
+        @test isidentical(E2, E)
     end
-    # numeric type is promoted
+    X = @inferred difference(U, B)
+    @test X isa UnionSetArray{N,<:HalfSpace} && length(array(X)) == 4 && X == complement(B)
+    # promotion
     for E2 in ((@inferred difference(U, Ub)), (@inferred difference(Ub, U)),
                @inferred difference(Bb, U))
         @test isidentical(E2, EmptySet{BigFloat}(2))
     end
     U2 = @inferred difference(U, EmptySet{BigFloat}(2))
     @test isidentical(U2, Ub)
-    X = @inferred difference(U, B)
-    @test X isa UnionSetArray{N,<:HalfSpace} && length(array(X)) == 4 && X == complement(B)
 
     # distance (between two sets)
     @test_throws DimensionMismatch distance(U, U3)
@@ -408,10 +408,10 @@ for N in @tN([Float64, Float32, Rational{Int}])
     for v in ((@inferred distance(U, Pe)), @inferred distance(Pe, U))
         @test v === N(Inf)
     end
-    # numeric type is promoted
+    # promotion
     for v in ((@inferred distance(U, Ub)), (@inferred distance(Ub, U)),
               (@inferred distance(U, Bb)), @inferred distance(Bb, U))
-        @test v isa BigFloat && v == 0
+        @test isidentical(v, BigFloat(0))
     end
 
     # exact_sum
@@ -419,7 +419,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     for U2 in ((@inferred exact_sum(U, U)), (@inferred exact_sum(U, B)), @inferred exact_sum(B, U))
         @test isidentical(U2, U)
     end
-    # numeric type is promoted
+    # promotion
     for X in (Ub, Bb)
         for U2 in ((@inferred exact_sum(U, X)), @inferred exact_sum(X, U))
             @test isidentical(U2, Ub)
@@ -430,14 +430,15 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch intersection(U, U3)
     U2 = @inferred intersection(U, U)
     @test isidentical(U2, U)
-    for U2 in ((@inferred intersection(U, Ub)), @inferred intersection(Ub, U))  # numeric type is promoted
-        @test isidentical(U2, Ub)
-    end
     for X in ((@inferred intersection(U, B)), @inferred intersection(B, U))
-        @test X isa BallInf{N} && X == B
+        @test isidentical(X, B)
     end
     for X in ((@inferred intersection(U, Pnc)), @inferred intersection(Pnc, U))
-        @test X isa Polygon{N} && X == Pnc
+        @test isidentical(X, Pnc)
+    end
+    # promotion
+    for U2 in ((@inferred intersection(U, Ub)), @inferred intersection(Ub, U))
+        @test isidentical(U2, Ub)
     end
 
     # isapprox
@@ -529,9 +530,9 @@ for N in @tN([Float64, Float32, Rational{Int}])
         @test isidentical(U2, U)
     end
     for E2 in (linear_combination(U, Pe), linear_combination(Pe, U))
-        @test E2 isa HPolygon{N} && E2 == Pe
+        @test isidentical(E2, Pe)
     end
-    # numeric type is promoted
+    # promotion
     for X in (Ub, Bb)
         for U2 in ((@inferred linear_combination(U, X)), @inferred linear_combination(X, U))
             @test isidentical(U2, Ub)
@@ -542,7 +543,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test_throws DimensionMismatch minkowski_difference(U, U3)
     # empty difference
     E2 = @inferred minkowski_difference(B, U)
-    @test E2 isa EmptySet{N} && dim(E2) == 2
+    @test isidentical(E2, E)
     # Universe
     for X in (U, B, Z)
         U2 = @inferred minkowski_difference(U, X)
@@ -551,7 +552,7 @@ for N in @tN([Float64, Float32, Rational{Int}])
     X = LinearMap(N[1 0; 0 1], U)
     U2 = minkowski_difference(X, U)
     @test isidentical(U2, U)
-    # numeric type is promoted
+    # promotion
     for U2 in ((@inferred minkowski_difference(U, Ub)), (@inferred minkowski_difference(Ub, U)),
                (@inferred minkowski_difference(U, Bb)),
                minkowski_difference(LinearMap(N[1 0; 0 1], Ub), U))
@@ -567,17 +568,17 @@ for N in @tN([Float64, Float32, Rational{Int}])
         @test isidentical(U2, U)
     end
     for X in (minkowski_sum(U, Pe), minkowski_sum(Pe, U))
-        @test X isa HPolygon{N} && X == Pe
+        @test isidentical(X, Pe)
     end
     for X in (Z, B)
         for U2 in ((@inferred minkowski_sum(U, X)), @inferred minkowski_sum(X, U))
-            @test U2 isa Universe{N} && U2 == U
+            @test isidentical(U2, U)
         end
     end
     for U2 in (minkowski_sum(U, Pnc), minkowski_sum(Pnc, U))
-        @test U2 isa Universe{N} && U2 == U
+        @test isidentical(U2, U)
     end
-    # numeric type is promoted
+    # promotion
     for X in (Ub, Bb)
         for U2 in ((@inferred minkowski_sum(U, X)), @inferred minkowski_sum(X, U))
             @test isidentical(U2, Ub)
@@ -590,7 +591,7 @@ for N in @tN([Float64, Float32])
 
     # rationalize
     U2 = @inferred rationalize(U)
-    @test U2 isa Universe{Rational{Int}} && dim(U2) == 2
+    @test isidentical(U2, Universe{Rational{Int}}(2))
     @test_throws MethodError rationalize(U2)
 
     # affine_map (part 2)
@@ -600,7 +601,7 @@ for N in @tN([Float64, Float32])
     # exponential_map
     U2 = @inferred exponential_map(ones(N, 2, 2), U)
     @test isidentical(U2, U)
-    U2 = @inferred exponential_map(ones(BigFloat, 2, 2), U)  # numeric type is promoted
+    U2 = @inferred exponential_map(ones(BigFloat, 2, 2), U)  # promotion
     @test isidentical(U2, Universe{BigFloat}(2))
 
     # linear_map (part 2)
