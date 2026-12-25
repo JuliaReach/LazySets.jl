@@ -11,14 +11,30 @@ using ReachabilityBase.Arrays: SingleEntryVector
 using ReachabilityBase.Comparison: isapproxzero
 import LazySets.IntervalModule: _affine_map_zonotope, _constraints_list_Vector,
                                 _linear_map_zonotope
-import LazySets.API: cartesian_product, complement, constraints_list,
-                     difference, intersection, minkowski_difference
+import LazySets.API: cartesian_product, complement, constraints,
+                     constraints_list, difference, intersection,
+                     minkowski_difference
 
 function complement(X::Interval)
     N = eltype(X)
     L = HalfSpace(SingleEntryVector(1, 1, one(N)), _min(X))
     H = HalfSpace(SingleEntryVector(1, 1, -one(N)), -_max(X))
     return UnionSet(L, H)
+end
+
+# TODO use `IndexIterator` from ReachabilityBase once available (gives a proper `eltype`)
+function constraints(X::Interval)
+    return (_constraint(X, i) for i in 1:2)
+end
+
+# consistent with `constraints_list`
+@inline function _constraint(X::Interval, i::Int)
+    N = eltype(X)
+    if i == 1
+        return HalfSpace(SingleEntryVector(1, 1, one(N)), _max(X))
+    else
+        return HalfSpace(SingleEntryVector(1, 1, -one(N)), -_min(X))
+    end
 end
 
 function constraints_list(X::Interval)

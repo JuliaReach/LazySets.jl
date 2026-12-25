@@ -296,6 +296,8 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # vertices
     res = collect(@inferred vertices(X))
     @test res isa Vector{Vector{N}} && ispermutation(res, vertices_list(X))
+    res = collect(@inferred vertices(X0))
+    @test isidentical(res, [N[0]])
 
     # volume
     @test (@inferred volume(X)) == N(2)

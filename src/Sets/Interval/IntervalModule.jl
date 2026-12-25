@@ -14,9 +14,9 @@ using ReachabilityBase.Distribution: reseed!
                         convex_hull, diameter, dim, exponential_map, extrema,
                         high, in, isoperationtype, isuniversal, linear_map,
                         low, norm, permute, project, radius, rand, rectify,
-                        reflect, scale, ρ, σ, translate, vertices_list, volume,
-                        distance, isapprox, isdisjoint, isequivalent, ⊂,
-                        issubset, minkowski_sum
+                        reflect, scale, ρ, σ, translate, vertices,
+                        vertices_list, volume, distance, isapprox, isdisjoint,
+                        isequivalent, ⊂, issubset, minkowski_sum
 @reexport import ..LazySets: chebyshev_center_radius, generators, genmat,
                              isflat, ngens, radius_hyperrectangle, rationalize,
                              split
@@ -47,6 +47,7 @@ include("rand.jl")
 include("rationalize.jl")
 include("rectify.jl")
 include("reflect.jl")
+include("vertices.jl")
 include("vertices_list.jl")
 include("volume.jl")
 include("affine_map.jl")

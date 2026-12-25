@@ -141,6 +141,7 @@ Undocumented implementations:
 * [`center`](@ref center(::LazySet))
 * [`center`](@ref center(::LazySet, ::Int))
 * [`complement`](@ref complement(::LazySet))
+* [`constraints`](@ref constraints(::LazySet))
 * [`constraints_list`](@ref constraints_list(::LazySet))
 * `copy(::Interval)`
 * [`diameter`](@ref diameter(::LazySet, ::Real=Inf))
@@ -172,6 +173,7 @@ CurrentModule = LazySets.API
 * [`radius`](@ref radius(::LazySet, ::Real))
 * [`rationalize`](@ref rationalize(::LazySet))
 * [`reflect`](@ref reflect(::LazySet))
+* [`vertices`](@ref vertices(::LazySet))
 * [`volume`](@ref volume(::LazySet))
 * [`affine_map`](@ref affine_map(::AbstractMatrix, ::LazySet, ::AbstractVector))
 * [`distance`](@ref distance(::AbstractVector, ::LazySet))
@@ -199,7 +201,6 @@ CurrentModule = LazySets
 
 Inherited from [`LazySet`](@ref):
 * [`concretize`](@ref concretize(::LazySet))
-* [`constraints`](@ref constraints(::LazySet))
 * [`convex_hull`](@ref convex_hull(::LazySet))
 * [`eltype`](@ref eltype(::Type{<:LazySet}))
 * [`isconvex`](@ref isconvex(::LazySet))
@@ -209,7 +210,6 @@ Inherited from [`LazySet`](@ref):
 * [`ispolytopictype`](@ref ispolytopictype(::Type{<:LazySet}))
 * [`polyhedron`](@ref polyhedron(::LazySet))
 * [`triangulate`](@ref triangulate(::LazySet))
-* [`vertices`](@ref vertices(::LazySet))
 * [`sample`](@ref sample(::LazySet, ::Int))
 * [`exact_sum`](@ref exact_sum(::LazySet, ::LazySet))
 
