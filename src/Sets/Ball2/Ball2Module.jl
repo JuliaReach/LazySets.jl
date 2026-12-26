@@ -3,6 +3,7 @@ module Ball2Module
 using Reexport: @reexport
 
 using ..LazySets: AbstractBallp, _witness_result_empty, @validate
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using LinearAlgebra: dot, axpby!
 using Random: AbstractRNG, GLOBAL_RNG
 using ReachabilityBase.Comparison: _leq, isapproxzero

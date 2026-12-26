@@ -3,6 +3,7 @@ module SingletonModule
 using Reexport: @reexport
 
 using ..LazySets: AbstractSingleton, @validate
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using Random: AbstractRNG, GLOBAL_RNG
 using ReachabilityBase.Distribution: reseed!
 

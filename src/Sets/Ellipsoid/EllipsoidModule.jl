@@ -3,6 +3,7 @@ module EllipsoidModule
 using Reexport: @reexport
 
 using ..LazySets: AbstractCentrallySymmetric, @validate
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using LinearAlgebra: dot, I, checksquare, isposdef
 using Random: AbstractRNG, GLOBAL_RNG
 using ReachabilityBase.Arrays: inner

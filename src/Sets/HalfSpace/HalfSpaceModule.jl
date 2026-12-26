@@ -4,6 +4,7 @@ using Reexport: @reexport
 
 using ..LazySets: AbstractPolyhedron, LazySet, default_lp_solver, is_lp_optimal,
                   linprog, @validate, @validate_commutative
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 import LinearAlgebra
 using LinearAlgebra: dot
 using Random: AbstractRNG, GLOBAL_RNG

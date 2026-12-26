@@ -4,6 +4,7 @@ using Reexport: @reexport
 
 using ..LazySets: AbstractHyperrectangle, _ρ_sev_hyperrectangle,
                   _σ_sev_hyperrectangle, @validate
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 import IntervalArithmetic as IA
 using LinearAlgebra: dot
 using Random: AbstractRNG, GLOBAL_RNG

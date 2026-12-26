@@ -3,6 +3,7 @@ module TetrahedronModule
 using Reexport: @reexport
 
 using ..LazySets: AbstractPolytope, @validate
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using LinearAlgebra: dot, cross
 using ReachabilityBase.Comparison: isapproxzero
 

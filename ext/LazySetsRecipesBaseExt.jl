@@ -2,6 +2,7 @@ module LazySetsRecipesBaseExt
 
 using LazySets
 using LazySets: plot_vlist, _plot_recipe_3d_polytope
+using LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using ReachabilityBase.Comparison: isapproxzero, _ztol
 using RecipesBase: AbstractPlot, @recipe, @series
 import LazySets: plot_recipe

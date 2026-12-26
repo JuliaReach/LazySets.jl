@@ -5,7 +5,7 @@ using SafeTestsets
 
     ignores_all_explicit_imports_are_public = (:GLOBAL_RNG, :SamplerType, :product, :checksquare,
                                                :Arrays,
-                                               Symbol("@assert"),
+                                               Symbol("@assert"), :are_assertions_enabled,
                                                # package extensions
                                                # LazySetsExt
                                                :AbstractLinearMapAlgorithm, :HPoly, :LinearMapVRep,
@@ -95,13 +95,17 @@ using SafeTestsets
                                                # LazySetsTaylorModelsExt
                                                :default_space, :in_base, :numtype, :sym_box,
                                                :sym_itv, :zero_box, :zero_itv)
-    ignores_all_explicit_imports_via_owners = (:BasicSymbolic,)
+    ignores_all_explicit_imports_via_owners = (:BasicSymbolic,
+                                               # imported from LazySets in package extensions on purpose
+                                               Symbol("@assert"))
     ignores_all_qualified_accesses_are_public = (:EXACT, :SIMPLEX, :Assertions, :Commutative,
                                                  :Comparison, :Ellipsoid, :Optimizer, :commutative,
                                                  :get_degrees, :uniontypes,
                                                  # fixed in versions after v"1.10"
                                                  :get_extension, :parse)
     ignores_no_stale_explicit_imports = (
+                                         # used in macro expansions
+                                         Symbol("@assert"), :are_assertions_enabled,
                                          # required for documentation
                                          :apply_recipe,
                                          # LazySetsIntervalConstraintProgrammingExt

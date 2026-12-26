@@ -4,6 +4,7 @@ using Reexport: @reexport
 
 using ..LazySets: LazySet, ConvexSet, _witness_result, _witness_result_empty,
                   @validate, @validate_commutative
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using Random: AbstractRNG, GLOBAL_RNG
 using ReachabilityBase.Comparison: _rtol
 using ReachabilityBase.Distribution: reseed!

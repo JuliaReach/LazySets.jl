@@ -4,6 +4,7 @@ using Reexport: @reexport
 
 using ..LazySets: AbstractZonotope, right_turn, _sort_constraints,
                   _witness_result_empty, @validate
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using LinearAlgebra: dot
 using Random: AbstractRNG, GLOBAL_RNG
 using ReachabilityBase.Comparison: _isapprox, isapproxzero, _leq

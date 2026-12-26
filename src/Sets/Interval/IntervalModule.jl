@@ -4,6 +4,7 @@ using Reexport: @reexport
 
 using ..LazySets: LazySet, AbstractHyperrectangle, _witness_result_empty,
                   @validate, @validate_commutative
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 import IntervalArithmetic as IA
 using Random: AbstractRNG, GLOBAL_RNG
 using ReachabilityBase.Arrays: SingleEntryVector

@@ -3,6 +3,7 @@ module LazySetsJavisExt
 using Javis: Background, Object, Video, background, poly, render, sethue
 using Javis.Luxor: Point
 using LazySets: HPolygon, LazySet, dim, overapproximate, vertices_list
+using LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 import Javis: animate
 
 export ground,

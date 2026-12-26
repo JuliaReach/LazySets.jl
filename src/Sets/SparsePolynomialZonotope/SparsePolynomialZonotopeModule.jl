@@ -6,6 +6,7 @@ using ..LazySets: AbstractSparsePolynomialZonotope, AbstractReductionMethod,
                   GIR05, order, _remove_redundant_generators_polyzono,
                   MatrixZonotope, MatrixZonotopeProduct, ngens, generators,
                   factors, @validate
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 import IntervalArithmetic as IA
 import LazySets: _indexvector
 using LinearAlgebra: I

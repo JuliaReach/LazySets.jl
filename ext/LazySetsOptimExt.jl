@@ -1,6 +1,7 @@
 module LazySetsOptimExt
 
 using LazySets: HalfSpace, Hyperplane, LazySet, Line2D, isconvex, ρ
+using LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using Optim: Brent, optimize
 import LazySets: _line_search_optim
 

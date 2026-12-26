@@ -4,6 +4,7 @@ using GLPK: EXACT, Optimizer
 using LazySets: GLPK_ON, LazySet, LinearMapElimination, default_cddlib_backend,
                 default_polyhedra_backend, isboundedtype, ispolytopic,
                 tosimplehrep, _witness_result_empty
+using LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using LazySets.HalfSpaceModule: HalfSpace
 using LazySets.HPolyhedronModule: HPoly
 using LinearAlgebra: I, norm

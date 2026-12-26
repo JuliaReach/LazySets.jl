@@ -1,6 +1,7 @@
 module LazySetsMiniQhullExt
 
 using MiniQhull: delaunay
+using LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 import LazySets: EmptySet, LazySet, UnionSetArray, VPolytope, dim, ispolytopic,
                  plot_recipe, vertices_list, _plot_recipe_3d_polytope,
                  _triangulate_delaunay
