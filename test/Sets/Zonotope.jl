@@ -380,7 +380,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
             @test res === N(6)
         end
     else
-        @test_broken @inferred radius(Z)  # TODO make this type-stable
+        @static if VERSION >= v"1.12"
+            @test (@inferred radius(Z)) === N(6)
+        else
+            @test_broken @inferred radius(Z)  # TODO make this type-stable
+        end
         for res in (radius(Z), radius(Z, Inf))
             @test res === N(6)
         end
