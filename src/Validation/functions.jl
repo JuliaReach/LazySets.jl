@@ -14,10 +14,14 @@ const VALIDATE_DICT = Dict{Symbol,Tuple{Function,Any}}()
 function validate_area(X::LazySet)
     n = dim(X)
     if n != 2 && n != 3
-        throw(DimensionMismatch("`area` requires a set of dimension 2 or 3 " *
-                                "but received a $n-dimensional set"))
+        _throw_area_error(n)
     end
     return true
+end
+
+@noinline function _throw_area_error(n)
+    return throw(DimensionMismatch("`area` requires a set of dimension 2 or 3 " *
+                                   "but received a $n-dimensional set"))
 end
 push!(VALIDATE_DICT, :area => (validate_area, args1))
 
@@ -75,12 +79,16 @@ push!(VALIDATE_DICT, :radius_hyperrectangle => (validate_radius_hyperrectangle, 
 function validate_triangulate_faces(X::LazySet)
     n = dim(X)
     if n != 3
-        throw(DimensionMismatch("`triangulate_faces` requires a set of dimension 3 " *
-                                "but received a $n-dimensional set"))
+        _throw_triangulate_faces_error(n)
     elseif !ispolytopic(X)
         throw(ArgumentError("`triangulate_faces` requires a polytopic set"))
     end
     return true
+end
+
+@noinline function _throw_triangulate_faces_error(n)
+    return throw(DimensionMismatch("`triangulate_faces` requires a set of dimension 3 " *
+                                   "but received a $n-dimensional set"))
 end
 push!(VALIDATE_DICT, :triangulate_faces => (validate_triangulate_faces, args1))
 
@@ -105,11 +113,15 @@ push!(VALIDATE_DICT, :vertices_list => (validate_vertices_list, args1))
 function validate_affine_map(M::AbstractMatrix, X::LazySet, v::AbstractVector)
     m = size(M, 1)
     if m != length(v)
-        throw(DimensionMismatch("`affine_map` requires compatible matrix and vector dimensions " *
-                                "but received a matrix of size $m and a vector of " *
-                                "size $(length(v))"))
+        _throw_affine_map_error(m, length(v))
     end
     return validate_map_dim(M, X; fun=affine_map)
+end
+
+@noinline function _throw_affine_map_error(m, n)
+    return throw(DimensionMismatch("`affine_map` requires compatible matrix and vector " *
+                                   "dimensions but received a matrix of size $m and a vector " *
+                                   "of size $n"))
 end
 push!(VALIDATE_DICT, :affine_map => (validate_affine_map, args123))
 
@@ -121,10 +133,14 @@ push!(VALIDATE_DICT, :distance => (validate_distance, (1, 2, :p)))
 function validate_exponential_map(M::AbstractMatrix, X::LazySet)
     m, n = size(M)
     if m != n
-        throw(DimensionMismatch("`exponential_map` requires a square matrix " *
-                                "but received a matrix of size $m × $n"))
+        _throw_exponential_map_error(m, n)
     end
     return validate_map_dim(M, X; fun=exponential_map)
+end
+
+@noinline function _throw_exponential_map_error(m, n)
+    return throw(DimensionMismatch("`exponential_map` requires a square matrix " *
+                                   "but received a matrix of size $m × $n"))
 end
 push!(VALIDATE_DICT, :exponential_map => (validate_exponential_map, args12))
 
@@ -136,10 +152,14 @@ push!(VALIDATE_DICT, :in => (validate_in, args12))
 function validate_is_interior_point(x::AbstractVector, X::LazySet, p::Real, ε::Number)
     validate_same_dim(x, X; fun=is_interior_point) && validate_pnorm(p; fun=is_interior_point)
     if ε <= zero(ε)
-        throw(ArgumentError("`is_interior_point` requires a strictly positive tolerance but " *
-                            "received $ε"))
+        _throw_is_interior_point_error(ε)
     end
     return true
+end
+
+@noinline function _throw_is_interior_point_error(ε)
+    return throw(ArgumentError("`is_interior_point` requires a strictly positive tolerance but " *
+                               "received $ε"))
 end
 push!(VALIDATE_DICT, :is_interior_point => (validate_is_interior_point, (1, 2, :p, :ε)))
 
@@ -156,19 +176,27 @@ push!(VALIDATE_DICT, :permute => (validate_permute, args12))
 function validate_project(X::LazySet, block::AbstractVector{Int})
     n = dim(X)
     if isempty(block) || length(block) > n
-        throw(DimensionMismatch("`project` requires an index vector for " *
-                                "dimension $n but received a vector of length $(length(block))"))
+        _throw_project_error(length(block), n)
     end
     return validate_index_vector(block, X; fun=project)
+end
+
+@noinline function _throw_project_error(m, n)
+    return throw(DimensionMismatch("`project` requires an index vector for " *
+                                   "dimension $n but received a vector of length $m"))
 end
 push!(VALIDATE_DICT, :project => (validate_project, args12))
 
 function validate_sample(X::LazySet, m::Int)
     if m < 0
-        throw(ArgumentError("`sample` requires a nonnegative number of samples but " *
-                            "received $m"))
+        _throw_sample_error(m)
     end
     return true
+end
+
+@noinline function _throw_sample_error(m)
+    return throw(ArgumentError("`sample` requires a nonnegative number of samples but " *
+                               "received $m"))
 end
 push!(VALIDATE_DICT, :sample => (validate_sample, args12))
 
