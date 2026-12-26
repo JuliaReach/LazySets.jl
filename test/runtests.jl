@@ -327,6 +327,14 @@ end
         include("Approximations/underapproximate.jl")
     end
 
+    # ==========
+    # Assertions
+    # ==========
+
+    @safetestset "assertions" begin
+        include("Utils/assertions.jl")
+    end
+
     # ====================
     # Solver functionality
     # ====================

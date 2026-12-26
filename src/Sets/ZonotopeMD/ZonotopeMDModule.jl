@@ -3,6 +3,7 @@ module ZonotopeMDModule
 using Reexport: @reexport
 
 using ..LazySets: AbstractZonotope, generators_fallback
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using LinearAlgebra: isdiag, diag
 using SparseArrays: blockdiag, sparse, spdiagm
 using Random: AbstractRNG, GLOBAL_RNG

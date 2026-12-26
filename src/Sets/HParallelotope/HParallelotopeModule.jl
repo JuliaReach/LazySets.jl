@@ -4,6 +4,7 @@ using Reexport: @reexport
 
 using ..LazySets: AbstractZonotope, generators_fallback, order,
                   _constraints_list_zonotope
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using LinearAlgebra: checksquare, det
 using Random: AbstractRNG, GLOBAL_RNG
 using ReachabilityBase.Arrays: to_negative_vector

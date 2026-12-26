@@ -4,6 +4,7 @@ using Reexport: @reexport
 
 using ..LazySets: AbstractSparsePolynomialZonotope, ngens_dep, nparams,
                   _remove_redundant_generators_polyzono, @validate
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using LinearAlgebra: dot, I
 using Random: AbstractRNG, GLOBAL_RNG
 using ReachabilityBase.Distribution: reseed!

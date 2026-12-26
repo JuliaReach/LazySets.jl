@@ -38,8 +38,8 @@ using ..LazySets
 using ..LazySets: ACS, _isbounded_stiemke, require, linprog, is_lp_optimal,
                   default_lp_solver, default_nln_solver, default_sdp_solver,
                   _normal_Vector, get_exponential_backend, _expmv, second,
-                  @assert, _box_radius, _extrema_lowhigh,
-                  _intersection_line2d_point
+                  _box_radius, _extrema_lowhigh, _intersection_line2d_point
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using ..LazySets.JuMP: Model, set_silent, @variable, @constraint, optimize!,
                        value, @NLobjective
 using ..LazySets.MatrixZonotopeModule: _rowwise_zonotope_norm

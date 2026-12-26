@@ -3,6 +3,7 @@ module PolygonModule
 using Reexport: @reexport
 
 using ..LazySets: LazySet, @validate
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 
 @reexport import ..API: an_element, dim, isconvextype, isbounded, isboundedtype,
                         isempty, isoperationtype, isuniversal, scale, scale!,

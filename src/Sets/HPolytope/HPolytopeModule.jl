@@ -5,6 +5,7 @@ using Reexport: @reexport
 using ..LazySets: AbstractPolytope, LazySet, AbstractLinearMapAlgorithm,
                   vertices_list_1d, _linear_map_hrep,
                   _minkowski_sum_hrep_preprocess, _normal_Vector, @validate
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using ..HalfSpaceModule: HalfSpace
 using ReachabilityBase.Require: require
 

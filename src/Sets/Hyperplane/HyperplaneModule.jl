@@ -3,6 +3,7 @@ module HyperplaneModule
 using Reexport: @reexport
 
 using ..LazySets: AbstractPolyhedron, @validate
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using LinearAlgebra: dot
 using Random: AbstractRNG, GLOBAL_RNG
 using ReachabilityBase.Arrays: nonzero_indices

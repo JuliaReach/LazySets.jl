@@ -1,6 +1,7 @@
 module LazySetsSymEngineExt
 
 using LazySets: LazySet
+using LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 import SymEngine
 using SymEngine: Basic, subs
 import SymEngine: free_symbols

@@ -7,6 +7,7 @@ using ..LazySets: LazySets, AbstractPolyhedron, LazySet, default_lp_solver,
                   is_lp_optimal, is_lp_unbounded, has_lp_infeasibility_ray,
                   linprog, tosimplehrep, _isempty_polyhedron, _normal_Vector,
                   @validate
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using ..HalfSpaceModule: HalfSpace
 using ..HPolytopeModule: HPolytope
 using LinearAlgebra: dot

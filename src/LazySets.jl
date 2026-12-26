@@ -44,6 +44,7 @@ using SparseArrays: AbstractSparseMatrix, AbstractSparseVector, SparseVector,
 import ReachabilityBase
 using ReachabilityBase.Assertions: @assert
 include("Utils/assertions.jl")
+activate_assertions()  # activate by default; must come before submodules
 
 using ReachabilityBase.Arrays: At_ldiv_B, At_mul_B, DEFAULT_COND_TOL,
                                SingleEntryVector, abs_sum, append_zeros,
@@ -382,11 +383,6 @@ export plot3d, plot3d!
 
 include("Plotting/paraview.jl")
 export writevtk
-
-# ==============================
-# Activate assertions by default
-# ==============================
-activate_assertions()
 
 # ===============================================
 # Load fake package extension for LazySets itself

@@ -3,6 +3,7 @@ module StarModule
 using Reexport: @reexport
 
 using ..LazySets: AbstractPolyhedron, @validate
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using LinearAlgebra: I, dot
 using ReachabilityBase.Arrays: At_mul_B, to_matrix
 

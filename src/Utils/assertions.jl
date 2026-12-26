@@ -1,12 +1,12 @@
 # convenience functions to (de)activate assertions
+#
+# NOTE: All submodules and package extensions share the switch of `LazySets`. For this, they need to
+# import both `@assert` and `are_assertions_enabled` (used by `@assert`) from `LazySets`. This is
+# also required if they only use `@validate`, which expands to `@assert`.
 function activate_assertions()
-    for m in [LazySets, Approximations]
-        ReachabilityBase.Assertions.activate_assertions(m)
-    end
+    return ReachabilityBase.Assertions.activate_assertions(LazySets)
 end
 
 function deactivate_assertions()
-    for m in [LazySets, Approximations]
-        ReachabilityBase.Assertions.deactivate_assertions(m)
-    end
+    return ReachabilityBase.Assertions.deactivate_assertions(LazySets)
 end

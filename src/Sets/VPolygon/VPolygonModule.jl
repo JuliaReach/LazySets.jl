@@ -6,6 +6,7 @@ using ..LazySets: AbstractPolygon, LazySet, is_right_turn,
                   remove_redundant_vertices!, _area_vlist_2D, _extrema_vlist,
                   _high_vlist, _linear_map_vrep, _low_vlist,
                   _minkowski_sum_vrep_2d, _to_colVector, @validate
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using ..HPolygonModule: HPolygon
 using LinearAlgebra: dot
 using Random: AbstractRNG, GLOBAL_RNG, shuffle

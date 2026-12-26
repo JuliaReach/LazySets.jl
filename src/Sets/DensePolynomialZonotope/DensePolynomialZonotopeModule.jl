@@ -3,6 +3,7 @@ module DensePolynomialZonotopeModule
 using Reexport: @reexport
 
 using ..LazySets: AbstractPolynomialZonotope, @validate
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 
 @reexport import ..API: center, isoperationtype, linear_map, scale, scale!
 @reexport import ..LazySets: ngens_dep, ngens_indep, polynomial_order

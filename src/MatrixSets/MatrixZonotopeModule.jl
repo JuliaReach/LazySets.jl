@@ -5,6 +5,7 @@ using Reexport: @reexport
 using Random: AbstractRNG, GLOBAL_RNG
 using ReachabilityBase.Distribution: reseed!
 using ..LazySets: Zonotope, genmat, AbstractReductionMethod, dim, GIR05
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 
 @reexport import ..API: center, scale, scale!, rand, norm, linear_map, minkowski_sum
 @reexport import ..LazySets: generators, ngens, order, remove_redundant_generators,

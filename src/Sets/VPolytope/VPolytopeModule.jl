@@ -6,6 +6,7 @@ using ..LazySets: LazySets, AbstractPolytope, LazySet, LinearMapVRep,
                   default_lp_solver, is_lp_infeasible, is_lp_optimal, linprog,
                   _extrema_vlist, _high_vlist, _low_vlist,
                   _minkowski_sum_vrep_nd, @validate
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using LinearAlgebra: dot
 using Random: AbstractRNG, GLOBAL_RNG
 using ReachabilityBase.Comparison: _isapprox

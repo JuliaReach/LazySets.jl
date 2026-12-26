@@ -6,6 +6,7 @@
 module LazySetsExt
 
 import LazySets
+using LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 
 include("LazySets/Ball1Ext.jl")
 include("LazySets/BallpExt.jl")

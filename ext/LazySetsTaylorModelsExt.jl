@@ -2,6 +2,7 @@ module LazySetsTaylorModelsExt
 
 using IntervalArithmetic: Interval, inf, mid, sup
 import LazySets
+using LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using LazySets.HyperrectangleModule: Hyperrectangle
 using LazySets.ZonotopeModule: Zonotope
 using TaylorModels: TaylorModel1, TaylorModelN, domain, polynomial, remainder

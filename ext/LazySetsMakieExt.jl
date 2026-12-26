@@ -2,6 +2,7 @@ module LazySetsMakieExt
 
 using LazySets: LazySet, constraints_list, default_polyhedra_backend, dim,
                 isbounded, polyhedron, remove_redundant_constraints!
+using LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using LazySets.HPolytopeModule: HPolytope
 using Makie: mesh, mesh!
 using Makie: Automatic  # NOTE: this is an internal function

@@ -2,6 +2,7 @@ module LazySetsGeometryBasicsExt
 
 using LazySets: LazySet, polyhedron, triangulate_faces, _area_triangle_3D!,
                 @validate
+using LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using GeometryBasics: coordinates, faces
 using Polyhedra: Mesh
 import LazySets: triangulate_faces, _area_polytope_3D

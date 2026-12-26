@@ -3,6 +3,7 @@ module Line2DModule
 using Reexport: @reexport
 using ..LazySets: AbstractPolyhedron, _intersection_line2d,
                   _witness_result_empty, @validate
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 using LinearAlgebra: dot
 using Random: AbstractRNG, GLOBAL_RNG
 using ReachabilityBase.Arrays: nonzero_indices, right_turn

@@ -3,6 +3,7 @@ module LineModule
 using Reexport: @reexport
 
 using ..LazySets: AbstractPolyhedron, @validate, @validate_commutative, _witness_result_empty
+using ..LazySets: are_assertions_enabled, @assert  # for using `@assert` switch
 import LinearAlgebra
 using LinearAlgebra: dot
 using Random: AbstractRNG, GLOBAL_RNG
