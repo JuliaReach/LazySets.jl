@@ -33,10 +33,10 @@ julia> σ(ones(3), T)
 struct Tetrahedron{N,VN<:AbstractVector{N},VT<:AbstractVector{VN}} <: AbstractPolytope{N}
     vertices::VT
 
-    function Tetrahedron(vertices::VT) where {N,VN<:AbstractVector{N},VT<:AbstractVector{VN}}
+    function Tetrahedron(vertices::AbstractVector{VN}) where {N,VN<:AbstractVector{N}}
         @assert length(vertices) == 4 "a tetrahedron requires four vertices"
         @assert all(v -> length(v) == 3, vertices) "a tetrahedron requires 3D vertices"
-        return new{N,VN,VT}(vertices)
+        return new{N,VN,typeof(vertices)}(vertices)
     end
 end
 

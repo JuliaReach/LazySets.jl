@@ -45,6 +45,10 @@ julia> P.vertices
 """
 struct VPolytope{N,VN<:AbstractVector{N},VT<:AbstractVector{VN}} <: AbstractPolytope{N}
     vertices::VT
+
+    function VPolytope(vertices::AbstractVector{VN}) where {N,VN<:AbstractVector{N}}
+        return new{N,VN,typeof(vertices)}(vertices)
+    end
 end
 
 # constructor with empty vertices list

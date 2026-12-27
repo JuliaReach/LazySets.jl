@@ -41,7 +41,7 @@ function LazySets.concretize(sih::SymmetricIntervalHull)
     return symmetric_interval_hull(sih.X)
 end
 
-function symmetric_interval_hull(H::AbstractHyperrectangle{N}) where {N}
+function symmetric_interval_hull(H::AbstractHyperrectangle{N}) where {N<:Number}
     n = dim(H)
     r = Vector{N}(undef, n)
     @inbounds for i in 1:n
@@ -54,7 +54,7 @@ end
 
 symmetric_interval_hull(∅::EmptySet) = ∅
 
-function symmetric_interval_hull(S::AbstractSingleton{N}) where {N}
+function symmetric_interval_hull(S::AbstractSingleton{N}) where {N<:Number}
     n = dim(S)
     r = abs.(center(S))
     return Hyperrectangle(zeros(N, n), r)

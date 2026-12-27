@@ -150,7 +150,7 @@ end
 # 1 times ∑_i x_i ≥ ∑_i e_i
 # Note: constraints are sorted CCW in 2D
 # Note: code is similar to `_infeasible_constraints_list`
-function _constraints_list_singleton_Vector(e::AbstractVector{N}) where {N}
+function _constraints_list_singleton_Vector(e::AbstractVector{N}) where {N<:Number}
     n = length(e)
     clist = Vector{HalfSpace{N,Vector{N}}}(undef, n + 1)
     @inbounds for i in 1:n
