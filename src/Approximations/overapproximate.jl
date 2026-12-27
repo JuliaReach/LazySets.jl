@@ -790,7 +790,6 @@ function overapproximate(lm::LinearMap{N,S,NM,MAT},
     P = set(lm)
     MZ = matrix(lm)
     n = dim(P)
-    T = promote_type(N, NM)
 
     SP = SparsePolynomialZonotope(center(P), genmat_dep(P), zeros(N, n, 0), expmat(P),
                                   indexvector(P))
@@ -800,7 +799,7 @@ function overapproximate(lm::LinearMap{N,S,NM,MAT},
         return Pd # fallback to linear_map
     end
 
-    Z = Zonotope(zeros(T, n), genmat_indep(P))
+    Z = Zonotope(zeros(N, n), genmat_indep(P))
     Zi = overapproximate(MZ * Z, Zonotope)
 
     return SparsePolynomialZonotope(center(Pd), genmat_dep(Pd), genmat(Zi), expmat(Pd),
