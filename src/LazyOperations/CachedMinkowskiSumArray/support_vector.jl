@@ -24,7 +24,8 @@ for the new sets.
         else
             # has only stored the support vector of the first k sets
             @assert k < l "invalid cache index"
-            svec = svec1 + _σ_msum_array(d, @view arr[(k + 1):l])
+            arr_new = view(arr, (k + 1):l)::AbstractVector{<:LazySet}  # help JET with inference
+            svec = svec1 + _σ_msum_array(d, arr_new)
         end
     else
         # first-time computation of support vector

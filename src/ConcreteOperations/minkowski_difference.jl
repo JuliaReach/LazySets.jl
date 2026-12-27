@@ -205,7 +205,7 @@ function _minkowski_difference_nd(Z1::AbstractZonotope, Z2::AbstractZonotope)
 
     constraints = Vector{HalfSpace{N,Vector{N}}}()
     for columns in StrictlyIncreasingIndices(p, n - 1)
-        c⁺ = cross_product(view(Gm, :, columns))
+        c⁺ = cross_product(view(Gm, :, columns))::AbstractVector  # help JET with inference
         iszero(c⁺) && continue
         normalize!(c⁺, 2)
 

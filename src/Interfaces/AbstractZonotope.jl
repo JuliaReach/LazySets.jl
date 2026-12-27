@@ -423,11 +423,11 @@ end
 
 function _vertices_list_zonotope_2D_positive(c::AbstractVector{N}, G::AbstractMatrix{N};
                                              apply_convex_hull::Bool) where {N}
-    n, p = size(G)
+    p = size(G, 2)
 
     sorted_G = sortslices(G; dims=2, by=x -> atan(x[2], x[1]))
     index = ones(N, p, 2 * p)
-    @inbounds for i in 1:p
+    @inbounds for i in axes(G, 2)
         index[i, (i + 1):(i + p - 1)] .= -one(N)
     end
     index[:, 1] .= -one(N)
@@ -1216,7 +1216,7 @@ end
 function _interval_hull(G::AbstractMatrix{N}, indices) where {N<:Number}
     n = size(G, 1)
     Lred = zeros(N, n, n)
-    @inbounds for i in 1:n
+    @inbounds for i in axes(G, 1)
         for j in indices
             Lred[i, i] += abs(G[i, j])
         end

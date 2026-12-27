@@ -296,7 +296,7 @@ same as in `constraints_list`.
 """
 function tosimplehrep(H::AbstractHyperrectangle)
     N = eltype(H)
-    n = dim(H)
+    n = dim(H)::Integer  # help JET with inference
     A = zeros(N, 2 * n, n)
     b = Vector{N}(undef, 2 * n)
     @inbounds for i in 1:n
