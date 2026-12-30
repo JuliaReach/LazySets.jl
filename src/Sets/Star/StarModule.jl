@@ -8,7 +8,8 @@ using LinearAlgebra: I, dot
 using ReachabilityBase.Arrays: At_mul_B, to_matrix
 
 @reexport import ..API: an_element, center, dim, isempty, isoperationtype,
-                        affine_map, in, linear_map, ρ, σ
+                        affine_map, in, linear_map, ρ, σ, translate,
+                        translate!
 import Base: convert
 @reexport using ..API
 
@@ -32,6 +33,7 @@ include("in.jl")
 include("linear_map.jl")
 include("support_function.jl")
 include("support_vector.jl")
+include("translate.jl")
 
 include("basis.jl")
 include("predicate.jl")

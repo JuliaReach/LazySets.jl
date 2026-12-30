@@ -34,6 +34,18 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # membership
     @test zeros(N, 3) ∈ T
 
+    # translate / translate!
+    v = N[1, 2, 3]
+    X = Tetrahedron(deepcopy(vertices))
+    X2 = Tetrahedron([x + v for x in vertices])
+    Y = translate(X, v)
+    @test Y isa Tetrahedron{N} && Y == X2
+    @test X == Tetrahedron(deepcopy(vertices))
+    Y = translate!(X, v)
+    @test Y === X && X == X2
+    @test_throws DimensionMismatch translate(X, N[1])
+    @test_throws DimensionMismatch translate!(X, N[1])
+
     # ispolyhedral
     @test ispolyhedral(T)
 

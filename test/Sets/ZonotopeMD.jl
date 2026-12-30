@@ -58,6 +58,18 @@ for N in @tN([Float64, Float32, Rational{Int}])
     res = low(Z1, 1)
     @test res === N(-2)
 
+    # translate / translate!
+    v = N[1, 2]
+    X = ZonotopeMD(copy(c), M, d)
+    X2 = ZonotopeMD(c + v, M, d)
+    Y = translate(X, v)
+    @test Y isa ZonotopeMD{N} && Y == X2
+    @test X == ZonotopeMD(copy(c), M, d)
+    Y = translate!(X, v)
+    @test Y === X && X == X2
+    @test_throws DimensionMismatch translate(X, N[1])
+    @test_throws DimensionMismatch translate!(X, N[1])
+
     # cartesian_product
     c2 = [N(3), N(4)]
     M2 = [N(2) N(0); N(0) N(2)]
