@@ -70,6 +70,18 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test isa(am, Star)
     @test isequivalent(am, Star(v, M, B))
 
+    # translate / translate!
+    v = N[1, 2]
+    X = Star(N[3, 4], M, B)
+    X2 = Star(N[4, 6], M, B)
+    Y = translate(X, v)
+    @test Y isa Star{N} && Y == X2
+    @test X == Star(N[3, 4], M, B)
+    Y = translate!(X, v)
+    @test Y === X && X == X2
+    @test_throws DimensionMismatch translate(X, N[1])
+    @test_throws DimensionMismatch translate!(X, N[1])
+
     # an_element and ∈
     e = an_element(S)
     @test e ∈ B && e ∈ S

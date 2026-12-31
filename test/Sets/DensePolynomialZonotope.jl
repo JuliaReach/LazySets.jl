@@ -46,6 +46,18 @@ for N in @tN([Float64, Float32, Rational{Int}])
     minkowski_sum(P, z)
     minkowski_sum(z, P)
 
+    # translate / translate!
+    v = N[1, 2]
+    X = DensePolynomialZonotope(copy(c), E, F, G)
+    X2 = DensePolynomialZonotope(c + v, E, F, G)
+    Y = translate(X, v)
+    @test Y isa DensePolynomialZonotope{N} && Y == X2
+    @test X == DensePolynomialZonotope(copy(c), E, F, G)
+    Y = translate!(X, v)
+    @test Y === X && X == X2
+    @test_throws DimensionMismatch translate(X, N[1])
+    @test_throws DimensionMismatch translate!(X, N[1])
+
     # isoperationtype
     @test !isoperationtype(DensePolynomialZonotope)
 end
