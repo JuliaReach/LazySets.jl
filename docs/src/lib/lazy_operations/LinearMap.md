@@ -97,6 +97,7 @@ Inherited from [`LazySet`](@ref):
 Inherited from [`AbstractAffineMap`](@ref):
 * [`isempty`](@ref isempty(::AbstractAffineMap))
 * [`isbounded`](@ref isbounded(::AbstractAffineMap))
+* [`translate`](@ref translate(::LazySet, ::AbstractVector))
 
 The lazy projection of a set can be conveniently constructed using `Projection`.
 

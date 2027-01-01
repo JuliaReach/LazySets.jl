@@ -301,6 +301,38 @@ for N in @tN([Float64, Float32, Rational{Int}])
     cms = CachedMinkowskiSumArray([B, B])
     @test concretize(cms) == minkowski_sum(B, B)
 
+    # translate
+    X = BallInf(N[1, 2], N(1))
+    Y = Ball1(N[3, 4], N(1))
+    v = N[1, 2]
+    d = N[1, 2]
+    dv = ρ(d, Singleton(v))
+    cms = CachedMinkowskiSumArray([X, Y])
+    # empty cache
+    cms2 = translate(cms, v)
+    @test cms2 isa CachedMinkowskiSumArray{N} && length(array(cms2)) == 2
+    r = ρ(d, MinkowskiSumArray([X, Y]))
+    @test ρ(d, cms2) == r + dv
+    @test isempty(cms.cache)  # original is not modified
+    # nonempty cache
+    svec = copy(σ(d, cms))
+    @test σ(d, translate(cms, v)) == svec + v
+    @test σ(d, cms) == svec
+    # cached direction for only some of the sets
+    cms = CachedMinkowskiSumArray(LazySet{N}[X])
+    σ(d, cms)
+    push!(array(cms), Y)
+    @test σ(d, translate(cms, v)) == svec + v
+    # forgotten sets are preserved
+    σ(d, cms)
+    forget_sets!(cms)
+    @test_throws DimensionMismatch translate(cms, v)  # no sets left
+    push!(array(cms), X)
+    svec = σ(d, MinkowskiSumArray([X, Y, X]))
+    @test σ(d, translate(cms, v)) == svec + v
+    @test σ(d, cms) == svec
+    @test_throws DimensionMismatch translate(cms, N[1])
+
     # ================
     # common functions
     # ================

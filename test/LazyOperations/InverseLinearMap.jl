@@ -32,6 +32,13 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test σ(d, lm1) == N[3, -2]
     @test ρ(d, lm1) == N(5)
 
+    # translate
+    v = N[1, 2]
+    am = translate(lm1, v)
+    @test am isa AffineMap{N} && matrix(am) == inv(M) && vector(am) == v
+    @test ρ(d, am) == N(4)
+    @test_throws DimensionMismatch translate(lm1, N[1])
+
     # scalar multiplication and concretize
     b = BallInf(N[0, 0, 0], N(2))
     ilm1 = InverseLinearMap(N(5), b)

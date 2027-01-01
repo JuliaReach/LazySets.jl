@@ -19,4 +19,11 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test LazySets.concrete_function(ExactSum) == exact_sum
     @test concretize(ES) == exact_sum(P1, P2)
     @test dim(ES) == 2
+
+    # translate
+    v = N[1, 2]
+    ES2 = translate(ES, v)
+    @test ES2 isa ExactSum{N}
+    @test concretize(ES2) == translate(concretize(ES), v)
+    @test_throws DimensionMismatch translate(ES, N[1])
 end

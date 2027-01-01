@@ -72,6 +72,13 @@ for N in @tN([Float64, Float32])
             # passing a sparse matrix automatically converts to SparseMatrixExp
             @test emap == ExponentialMap(m, b)
 
+            # translate
+            v = ones(N, n)
+            am = translate(emap, v)
+            @test am isa AffineMap{N} && vector(am) == v
+            @test ρ(v, am) ≈ ρ(v, emap) + n
+            @test_throws DimensionMismatch translate(emap, N[1])
+
             # absorbing elements
             for neutral in [ZeroSet{N}(6), EmptySet{N}(6)]
                 @test me * neutral == neutral
@@ -166,6 +173,12 @@ for N in @tN([Float64, Float32])
 
             # isempty
             @test !isempty(projmap)
+
+            # translate
+            v = ones(N, nb)
+            am = translate(projmap, v)
+            @test am isa AffineMap{N} && vector(am) == v
+            @test ρ(v, am) ≈ ρ(v, projmap) + nb
 
             # support vector and support function
             d = N[3 // 20, 11 // 50]
