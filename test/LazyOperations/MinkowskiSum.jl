@@ -156,6 +156,17 @@ for N in @tN([Float64, Float32, Rational{Int}])
     Z = linear_map(M, X + Y)  # identity
     @test isequivalent(X + Y, Z)
 
+    # translate
+    @test_throws DimensionMismatch translate(X + Y, N[1])
+    X = BallInf(N[1, 2], N(1))
+    Y = Ball1(N[3, 4], N(1))
+    v = N[1, 2]
+    ms2 = translate(X + Y, v)
+    @test ms2 isa MinkowskiSum{N} && center(ms2) == N[5, 8]
+    for d in (N[1, 0], N[-1, 0], N[1, 2])
+        @test ρ(d, ms2) == ρ(d, X + Y) + ρ(d, Singleton(v))
+    end
+
     # tohrep/tovrep
     X = Singleton(N[1, 1])
     Y = Singleton(N[2, 3])
@@ -214,6 +225,21 @@ for N in @tN([Float64, Float32, Rational{Int}])
 
     # center
     @test center(msa) == N[0, 5]
+
+    # translate
+    @test_throws DimensionMismatch translate(MinkowskiSumArray(LazySet{N}[]), v)
+    X = BallInf(N[1, 2], N(1))
+    Y = Ball1(N[3, 4], N(1))
+    v = N[1, 2]
+    for sets in ([X], [X, Y, X], [ZeroSet{N}(2), X, Y])
+        msa = MinkowskiSumArray(sets)
+        msa2 = translate(msa, v)
+        @test msa2 isa MinkowskiSumArray{N} && length(msa2) == length(msa)
+        for d in (N[1, 0], N[-1, 0], N[1, 2])
+            @test ρ(d, msa2) == ρ(d, msa) + ρ(d, Singleton(v))
+        end
+        @test_throws DimensionMismatch translate(msa, N[1])
+    end
 
     # convert m-sum of m-sum array to m-sum array (#1678)
     s = Singleton(N[1, 2, 3])
