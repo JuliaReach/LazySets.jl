@@ -70,6 +70,30 @@ CurrentModule = LazySets.HParallelotopeModule
 ```@docs
 volume(::HParallelotope)
 ```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+translate(::LazySet, ::AbstractVector)
+```
+```@meta
+CurrentModule = LazySets.HParallelotopeModule
+```
+```@docs
+translate(::HParallelotope, ::AbstractVector)
+```
+```@meta
+CurrentModule = LazySets.API
+```
+```@docs; canonical=false
+translate!(::LazySet, ::AbstractVector)
+```
+```@meta
+CurrentModule = LazySets.HParallelotopeModule
+```
+```@docs
+translate!(::HParallelotope, ::AbstractVector)
+```
 
 ```@meta
 CurrentModule = LazySets.API
@@ -121,8 +145,6 @@ Inherited from [`LazySet`](@ref):
 * [`permute`](@ref permute(::LazySet, ::AbstractVector{Int}))
 * [`sample`](@ref sample(::LazySet, ::Int=1))
 * [`scale`](@ref scale(::Real, ::LazySet))
-* [`translate`](@ref translate(::LazySet, ::AbstractVector))
-* [`translate!`](@ref translate!(::LazySet, ::AbstractVector))
 * [`convex_hull`](@ref convex_hull(::LazySet, ::LazySet))
 * [`exact_sum`](@ref exact_sum(::LazySet, ::LazySet))
 * [`isapprox`](@ref isapprox(::LazySet, ::LazySet))

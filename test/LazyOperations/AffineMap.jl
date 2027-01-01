@@ -56,6 +56,10 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test (an_element(am) - am.v) ∈ (am.M * am.X)
     @test an_element(am) ∈ am.M * am.X ⊕ am.v
 
+    # translate
+    @test translate(am, N[1, 2, 3]) == AffineMap(M, B, N[2, 2, 3])
+    @test_throws DimensionMismatch translate(am, N[1])
+
     # emptiness check
     @test !isempty(am)
     @test isempty(AffineMap(M, EmptySet{N}(2), v))

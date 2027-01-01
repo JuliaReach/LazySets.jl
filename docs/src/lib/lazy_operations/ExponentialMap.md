@@ -86,6 +86,7 @@ Inherited from [`AbstractAffineMap`](@ref):
 * [`isempty`](@ref isempty(::AbstractAffineMap))
 * [`constraints_list`](@ref constraints_list(::AbstractAffineMap))
 * [`linear_map`](@ref linear_map(::AbstractMatrix, ::LazySet))
+* [`translate`](@ref translate(::LazySet, ::AbstractVector))
 
 ### Sparse matrix exponential
 
@@ -158,6 +159,7 @@ Inherited from [`AbstractAffineMap`](@ref):
 * [`vertices_list`](@ref vertices_list(::AbstractAffineMap))
 * [`constraints_list`](@ref constraints_list(::AbstractAffineMap))
 * [`linear_map`](@ref linear_map(::AbstractMatrix, ::LazySet))
+* [`translate`](@ref translate(::LazySet, ::AbstractVector))
 
 ### Projection of a sparse matrix exponential
 

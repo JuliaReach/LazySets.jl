@@ -122,6 +122,22 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # concretize
     @test concretize(L) == linear_map(M, b)
 
+    # translate
+    M = N[2 3; 1 2; 0 1]
+    L = LinearMap(M, BallInf(N[1, 2], N(1)))
+    v = N[1, 2, 3]
+    @test translate(L, v) == AffineMap(M, BallInf(N[1, 2], N(1)), v)
+    @test_throws DimensionMismatch translate(L, N[1, 2])
+    # different numeric types of matrix and set
+    L = LinearMap([2 3; 1 2; 0 1], BallInf(N[1, 2], N(1)))
+    @test translate(L, v) == AffineMap(M, BallInf(N[1, 2], N(1)), v)
+    # matrix zonotope
+    MZ = MatrixZonotope(N[1 0; 0 1], [N[1 0; 0 0]])
+    L = LinearMap(MZ, BallInf(N[1, 2], N(1)))
+    L2 = translate(L, N[1, 2])
+    @test L2 isa Translation{N} && L2 == Translation(L, N[1, 2])
+    @test set(L2) == L && vector(L2) == N[1, 2]
+
     # containment
     L = LineSegment(N[1, 0], N[2, 0])
     # well-conditioned square matrix

@@ -155,7 +155,10 @@ end
 Translation(tr::Translation{N}, v::AbstractVector{N}) where {N} = Translation(tr.X, tr.v + v)
 
 # the translation of a lazy linear map is a (lazy) affine map
-Translation(lm::LinearMap, v::AbstractVector) = AffineMap(lm.M, lm.X, v)
+# (`AffineMap` does not support matrix zonotopes)
+function Translation(lm::LinearMap{N,S,NM,<:AbstractMatrix}, v::AbstractVector) where {N,S,NM}
+    return AffineMap(lm.M, lm.X, v)
+end
 
 # the linear map of a translation is a (lazy) affine map:
 # M * (X ⊕ v) = (M * X) ⊕ (M * v)

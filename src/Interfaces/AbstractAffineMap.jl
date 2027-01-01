@@ -308,6 +308,18 @@ end
     return affine_map(M * matrix(am), set(am), M * vector(am))
 end
 
+@validate function translate(am::AbstractAffineMap, v::AbstractVector)
+    M = matrix(am)
+    if !(M isa AbstractMatrix)
+        # `AffineMap` does not support matrix sets
+        return Translation(am, v)
+    end
+    w = vector(am) + v
+    # `AffineMap` requires that the matrix and the vector have the same numeric type
+    N = promote_type(eltype(M), eltype(w))
+    return AffineMap(convert(AbstractMatrix{N}, M), set(am), convert(AbstractVector{N}, w))
+end
+
 """
 # Extended help
 

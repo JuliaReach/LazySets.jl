@@ -70,6 +70,20 @@ for N in @tN([Float64, Float32, Rational{Int}])
     # vertices list
     @test ispermutation(vertices_list(P),
                         [N[1, 1], N[1, -1], N[-1, 1], N[-1, -1]])
+
+    # translate / translate!
+    v = N[1, 2]
+    D = N[1 1; 0 2]
+    X = HParallelotope(D, N[1, 2, 3, 4])
+    X2 = HParallelotope(D, N[4, 6, 0, 0])
+    Y = translate(X, v)
+    @test Y isa HParallelotope{N} && Y == X2
+    @test center(Y) == center(X) + v
+    @test X == HParallelotope(D, N[1, 2, 3, 4])
+    Y = translate!(X, v)
+    @test Y === X && X == X2
+    @test_throws DimensionMismatch translate(X, N[1])
+    @test_throws DimensionMismatch translate!(X, N[1])
 end
 
 for N in @tN([Float64, Float32])

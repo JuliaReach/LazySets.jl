@@ -61,6 +61,15 @@ for N in @tN([Float64, Float32, Rational{Int}])
     @test matrix(rm) == Diagonal(N[0, 1, 0])
     @test vector(rm) == sparsevec([1], N[4], 3)
 
+    # translate
+    v = N[1, 2, 3]
+    am = translate(rm, v)
+    @test am isa AffineMap{N} && matrix(am) == matrix(rm) && vector(am) == N[5, 2, 3]
+    for d in (N[1, 1, 1], N[-1, 2, 0])
+        @test ρ(d, am) == ρ(d, rm) + ρ(d, Singleton(v))
+    end
+    @test_throws DimensionMismatch translate(rm, N[1])
+
     # constraints_list
     @static if isdefined(@__MODULE__, :Polyhedra)
         p = HPolytope(constraints_list(rm))

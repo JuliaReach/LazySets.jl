@@ -11,3 +11,4 @@ ExactSum
 Undocumented implementations:
 
 * [`concretize`](@ref concretize(::LazySet))
+* [`translate`](@ref translate(::LazySet, ::AbstractVector))

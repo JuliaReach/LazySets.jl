@@ -36,3 +36,4 @@ second(ES::ExactSum) = ES.Y
 @declare_binary_operation(ExactSum)
 
 include("isoperationtype.jl")
+include("translate.jl")
